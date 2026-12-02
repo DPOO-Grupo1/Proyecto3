@@ -1,0 +1,45 @@
+package presentacion;
+
+import controlador.Controlador;
+import presentacion.deportes.FEquiposAdministrador;
+
+/**
+ * Ventana principal del administrador.
+ */
+@SuppressWarnings("serial")
+public class FAdministrador extends FRol {
+
+	public static final String EQUIPOS = "Equipos y jugadores";
+	public static final String COMPETENCIAS = "Competencias externas";
+	public static final String ACADEMIAS = "Academias y reservas";
+	public static final String INVENTARIO = "Inventario de tienda y cafetería";
+	public static final String PERSONAL = "Turnos y sugerencias del personal";
+	public static final String REPORTES = "Reportes y mensualidades";
+	public static final String TORNEOS = "Torneos internos";
+	public static final String GRAFICAS = "Gráficas del club";
+
+	public FAdministrador(Controlador controlador) {
+		super(controlador, "Club Deportivo Séneca: administrador");
+	}
+
+	@Override
+	protected void crearAreas() {
+		this.agregarArea(EQUIPOS);
+		this.agregarArea(COMPETENCIAS);
+		this.agregarArea(ACADEMIAS);
+		this.agregarArea(INVENTARIO);
+		this.agregarArea(PERSONAL);
+		this.agregarArea(REPORTES);
+		this.agregarArea(TORNEOS);
+		this.agregarArea(GRAFICAS);
+	}
+
+	@Override
+	protected FArea crearVentana(String area) {
+		if (EQUIPOS.equals(area)) {
+			return new FEquiposAdministrador(this.controlador);
+		}
+		// Las demás áreas devuelven su ventana cuando esté lista
+		return null;
+	}
+}

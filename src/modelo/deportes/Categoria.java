@@ -58,4 +58,10 @@ public class Categoria {
 		LocalDate inicioDeAnio = LocalDate.of(fecha.getYear(), 1, 1);
 		return admiteEdad(socio.getEdad(inicioDeAnio));
 	}
+
+	// Lo que muestran las listas de la interfaz
+	@Override
+	public String toString() {
+		return nombre;
+	}
 }

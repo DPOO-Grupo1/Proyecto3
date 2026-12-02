@@ -31,4 +31,10 @@ public abstract class Usuario {
 	public String getNombreCompleto() {
 		return login;
 	}
+
+	// Lo que muestran las listas de la interfaz
+	@Override
+	public String toString() {
+		return getNombreCompleto() + " (" + login + ")";
+	}
 }

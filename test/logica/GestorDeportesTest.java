@@ -9,7 +9,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -22,6 +24,8 @@ import excepciones.JugadorNoHabilitadoException;
 import excepciones.NoEncontradoException;
 import excepciones.PermisoDenegadoException;
 import excepciones.ReglaDeportivaException;
+import modelo.competencias.Competencia;
+import modelo.competencias.Liga;
 import modelo.deportes.Equipo;
 import modelo.deportes.JugadorEquipo;
 import modelo.deportes.Suspension;
@@ -253,5 +257,81 @@ public class GestorDeportesTest {
 		assertThrows(PermisoDenegadoException.class, () -> gestor.consultarPartidosDe(datos.s1, a1));
 		assertThrows(PermisoDenegadoException.class, () -> gestor.consultarInformacion(datos.admin));
 		assertTrue(datos.s1.getParticipaciones().isEmpty());
+	}
+
+	// Gráficas: datos que calcula la lógica para que la interfaz solo los dibuje
+
+	@Test
+	public void graficaPastelCuentaVictoriasEmpatesYDerrotasSegunElFiltro() throws Exception {
+		// Internos: Águilas gana 2-1 y empata 1-1; un tercer partido sin jugar no cuenta
+		gestor.registrarResultadoInterno(datos.e1, programarAguilasLobos(EN_UNA_SEMANA), 2, 1);
+		PartidoInterno empate = gestor.programarPartidoInterno(datos.e1, "Lobos FC", "Águilas FC", EN_DOS_SEMANAS,
+				"práctica");
+		gestor.registrarResultadoInterno(datos.e1, empate, 1, 1);
+		programarAguilasLobos(EN_DOS_SEMANAS.plusDays(7));
+
+		// Competencia: Águilas pierde 0-2 con un rival externo
+		GestorCompetencias competencias = new GestorCompetencias(datos.club);
+		Competencia liga = competencias.crearCompetencia(datos.admin, "Liga", "Liga Bogotá", 2026, datos.futbol,
+				datos.mayores, 7, 2, new Liga(false));
+		List<Integer> nomina = new ArrayList<Integer>();
+		for (int numero = 1; numero <= 7; numero++) {
+			nomina.add(numero);
+		}
+		competencias.inscribirEquipo(datos.admin, liga, "Águilas FC", nomina, null);
+		competencias.agregarRival(datos.admin, liga, "Andes", "Universidad de los Andes", null);
+		competencias.registrarResultado(datos.admin,
+				competencias.programarPartido(datos.admin, liga, "Águilas FC", "Andes", EN_UNA_SEMANA, "Cancha", "Fecha 1"),
+				0, 2);
+
+		Map<String, Integer> todos = gestor.consultarResultados(datos.admin, datos.aguilas, null, false);
+		assertEquals(1, todos.get(GestorDeportes.VICTORIAS));
+		assertEquals(1, todos.get(GestorDeportes.EMPATES));
+		assertEquals(1, todos.get(GestorDeportes.DERROTAS));
+
+		Map<String, Integer> internos = gestor.consultarResultados(datos.admin, datos.aguilas, null, true);
+		assertEquals(0, internos.get(GestorDeportes.DERROTAS));
+
+		Map<String, Integer> enLiga = gestor.consultarResultados(datos.admin, datos.aguilas, liga, false);
+		assertEquals(0, enLiga.get(GestorDeportes.VICTORIAS));
+		assertEquals(1, enLiga.get(GestorDeportes.DERROTAS));
+
+		// Desde el otro lado: Lobos perdió y empató
+		Map<String, Integer> lobos = gestor.consultarResultados(datos.admin, datos.lobos, null, false);
+		assertEquals(1, lobos.get(GestorDeportes.DERROTAS));
+		assertEquals(1, lobos.get(GestorDeportes.EMPATES));
+	}
+
+	@Test
+	public void graficaBarrasSumaElDatoElegidoDeCadaJugadorDelEquipo() throws Exception {
+		JugadorEquipo a1 = datos.jugador(datos.aguilas, 1);
+		JugadorEquipo a2 = datos.jugador(datos.aguilas, 2);
+		JugadorEquipo l1 = datos.jugador(datos.lobos, 1);
+		PartidoInterno primero = programarAguilasLobos(EN_UNA_SEMANA);
+		PartidoInterno segundo = programarAguilasLobos(EN_DOS_SEMANAS);
+		gestor.registrarEstadistica(datos.e1, primero, a1, new EstadisticaFutbol(a1, 2, 1, 0, 0));
+		gestor.registrarEstadistica(datos.e1, segundo, a1, new EstadisticaFutbol(a1, 1, 0, 0, 0));
+		gestor.registrarEstadistica(datos.e1, primero, a2, new EstadisticaFutbol(a2, 0, 3, 0, 0));
+		gestor.registrarEstadistica(datos.e1, primero, l1, new EstadisticaFutbol(l1, 5, 0, 0, 0));
+
+		assertEquals(EstadisticaFutbol.DATOS, gestor.consultarNombresDatos(datos.aguilas));
+		assertEquals(EstadisticaBaloncesto.DATOS, gestor.consultarNombresDatos(datos.titanes));
+
+		String nombreA1 = a1.getSocio().getNombreCompleto() + " #1";
+		String nombreA2 = a2.getSocio().getNombreCompleto() + " #2";
+		Map<String, Integer> goles = gestor.consultarDatoPorJugador(datos.admin, datos.aguilas, 0, null, false);
+		assertEquals(8, goles.size(), "aparecen todos los jugadores activos, aunque tengan 0");
+		assertEquals(3, goles.get(nombreA1));
+		assertEquals(0, goles.get(nombreA2));
+		assertFalse(goles.containsKey(l1.getSocio().getNombreCompleto() + " #1"), "los de Lobos no cuentan");
+
+		Map<String, Integer> asistencias = gestor.consultarDatoPorJugador(datos.admin, datos.aguilas, 1, null, false);
+		assertEquals(3, asistencias.get(nombreA2));
+
+		// Filtrando por una competencia sin partidos, todos quedan en 0
+		GestorCompetencias competencias = new GestorCompetencias(datos.club);
+		Competencia liga = competencias.crearCompetencia(datos.admin, "Liga", "Liga Bogotá", 2026, datos.futbol,
+				datos.mayores, 7, 2, new Liga(false));
+		assertEquals(0, gestor.consultarDatoPorJugador(datos.admin, datos.aguilas, 0, liga, false).get(nombreA1));
 	}
 }

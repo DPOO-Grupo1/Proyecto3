@@ -38,6 +38,11 @@ public class PartidoInterno extends Partido {
 	}
 
 	@Override
+	public boolean esLocal(Equipo equipo) {
+		return equipo == local;
+	}
+
+	@Override
 	public boolean mismoContexto(Partido otro) {
 		return otro instanceof PartidoInterno;
 	}

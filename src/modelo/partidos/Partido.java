@@ -87,6 +87,25 @@ public abstract class Partido {
 	public abstract boolean participa(Equipo equipo);
 
 	/**
+	 * Si el equipo juega de local. Sirve para saber cuál marcador es el suyo.
+	 */
+	public abstract boolean esLocal(Equipo equipo);
+
+	/**
+	 * Goles, puntos o sets que anotó el equipo en este partido.
+	 */
+	public int getMarcadorDe(Equipo equipo) {
+		return esLocal(equipo) ? marcadorLocal : marcadorVisitante;
+	}
+
+	/**
+	 * Goles, puntos o sets que le anotaron al equipo en este partido.
+	 */
+	public int getMarcadorRivalDe(Equipo equipo) {
+		return esLocal(equipo) ? marcadorVisitante : marcadorLocal;
+	}
+
+	/**
 	 * Sirve para saber dónde aplica una suspensión: los internos con los internos,
 	 * y los de competencia con los de su misma competencia.
 	 */

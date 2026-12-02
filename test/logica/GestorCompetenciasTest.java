@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -275,5 +276,31 @@ public class GestorCompetenciasTest {
 		assertEquals(1, gestor.consultarCompetencias(datos.e1, "fútbol", null).size());
 		assertTrue(gestor.consultarCompetencias(datos.e1, "Voleibol", null).isEmpty());
 		assertTrue(gestor.consultarCompetencias(datos.e1, null, "Sub-17").isEmpty());
+	}
+
+	// Gráfica complementaria: evolución de la tabla
+
+	@Test
+	public void graficaEvolucionAcumulaLosPuntosFechaPorFechaEnOrden() throws Exception {
+		Competencia liga = crearLigaConParticipantes();
+		LocalDate segunda = FECHA.plusDays(7);
+		// Se programan en desorden para revisar que las fechas salgan ordenadas
+		PartidoCompetencia empate = gestor.programarPartido(datos.admin, liga, "Javeriana", "Águilas FC", segunda,
+				"Cancha 2", "Fecha 2");
+		gestor.registrarResultado(datos.admin, empate, 1, 1);
+		jugar(liga, "Águilas FC", "Andes", 2, 0);
+		gestor.programarPartido(datos.admin, liga, "Andes", "Javeriana", segunda.plusDays(7), "Cancha 3", "Fecha 3");
+
+		Map<String, Map<String, Integer>> evolucion = gestor.consultarEvolucionPuntos(datos.admin, liga);
+
+		assertEquals(3, evolucion.size(), "una línea por participante");
+		Map<String, Integer> aguilas = evolucion.get("Águilas FC");
+		assertEquals(2, aguilas.size(), "solo las fechas con partidos jugados");
+		assertEquals(FECHA.toString(), aguilas.keySet().iterator().next());
+		assertEquals(3, aguilas.get(FECHA.toString()));
+		assertEquals(4, aguilas.get(segunda.toString()));
+		assertEquals(0, evolucion.get("Javeriana").get(FECHA.toString()));
+		assertEquals(1, evolucion.get("Javeriana").get(segunda.toString()));
+		assertEquals(0, evolucion.get("Andes").get(segunda.toString()));
 	}
 }

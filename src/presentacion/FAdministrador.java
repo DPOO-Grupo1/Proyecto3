@@ -3,6 +3,7 @@ package presentacion;
 import controlador.Controlador;
 import presentacion.deportes.FCompetenciasAdministrador;
 import presentacion.deportes.FEquiposAdministrador;
+import presentacion.graficas.FGraficas;
 import presentacion.torneos.FTorneosAdministrador;
 
 /**
@@ -46,6 +47,9 @@ public class FAdministrador extends FRol {
 		}
 		if (TORNEOS.equals(area)) {
 			return new FTorneosAdministrador(this.controlador);
+		}
+		if (GRAFICAS.equals(area)) {
+			return new FGraficas(this.controlador);
 		}
 		// Las demás áreas devuelven su ventana cuando esté lista
 		return null;

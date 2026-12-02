@@ -66,6 +66,11 @@ public class PartidoCompetencia extends Partido {
 	}
 
 	@Override
+	public boolean esLocal(Equipo equipo) {
+		return local.representa(equipo);
+	}
+
+	@Override
 	public boolean mismoContexto(Partido otro) {
 		if (!(otro instanceof PartidoCompetencia)) {
 			return false;

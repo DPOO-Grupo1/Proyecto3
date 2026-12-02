@@ -2,7 +2,9 @@ package logica;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import excepciones.DatoInvalidoException;
 import excepciones.DuplicadoException;
@@ -363,5 +365,60 @@ public class GestorCompetencias extends Gestor {
 			}
 		}
 		return ordenadas;
+	}
+
+	// Gráfica complementaria
+
+	/**
+	 * Puntos acumulados de cada participante después de cada fecha con partidos jugados,
+	 * para ver cómo cambió la tabla a lo largo de la competencia.
+	 * Mapa: participante, y dentro, fecha (en orden) y puntos que llevaba ese día.
+	 */
+	public Map<String, Map<String, Integer>> consultarEvolucionPuntos(Usuario quien, Competencia competencia) {
+		List<LocalDate> fechas = new ArrayList<LocalDate>();
+		for (PartidoCompetencia partido : competencia.getPartidos()) {
+			if (partido.isJugado()) {
+				insertarEnOrden(fechas, partido.getFecha());
+			}
+		}
+
+		Map<String, Integer> acumulado = new LinkedHashMap<String, Integer>();
+		Map<String, Map<String, Integer>> evolucion = new LinkedHashMap<String, Map<String, Integer>>();
+		for (ParticipanteCompetencia participante : competencia.getParticipantes()) {
+			acumulado.put(participante.getNombre(), 0);
+			evolucion.put(participante.getNombre(), new LinkedHashMap<String, Integer>());
+		}
+
+		DeporteEquipo deporte = competencia.getDeporte();
+		for (LocalDate fecha : fechas) {
+			for (PartidoCompetencia partido : competencia.getPartidos()) {
+				if (partido.isJugado() && partido.getFecha().equals(fecha)) {
+					int local = partido.getMarcadorLocal();
+					int visitante = partido.getMarcadorVisitante();
+					sumarPuntos(acumulado, partido.getLocal().getNombre(), deporte.puntosPara(local, visitante));
+					sumarPuntos(acumulado, partido.getVisitante().getNombre(), deporte.puntosPara(visitante, local));
+				}
+			}
+			for (String nombre : evolucion.keySet()) {
+				evolucion.get(nombre).put(fecha.toString(), acumulado.get(nombre));
+			}
+		}
+		return evolucion;
+	}
+
+	private void sumarPuntos(Map<String, Integer> acumulado, String nombre, int puntos) {
+		acumulado.put(nombre, acumulado.get(nombre) + puntos);
+	}
+
+	// Deja la lista ordenada de menor a mayor y sin repetidas
+	private void insertarEnOrden(List<LocalDate> fechas, LocalDate fecha) {
+		if (fechas.contains(fecha)) {
+			return;
+		}
+		int posicion = 0;
+		while (posicion < fechas.size() && fechas.get(posicion).isBefore(fecha)) {
+			posicion++;
+		}
+		fechas.add(posicion, fecha);
 	}
 }

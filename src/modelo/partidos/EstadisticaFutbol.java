@@ -9,6 +9,7 @@ import modelo.deportes.Suspension;
 public class EstadisticaFutbol extends Estadistica {
 
 	public static final String DEPORTE = "Fútbol";
+	public static final String[] DATOS = { "Goles", "Asistencias", "Amarillas", "Rojas" };
 
 	private int goles;
 	private int asistencias;
@@ -61,6 +62,20 @@ public class EstadisticaFutbol extends Estadistica {
 	@Override
 	public int valorDestacado() {
 		return asistencias;
+	}
+
+	@Override
+	public int getDato(int indice) {
+		if (indice == 0) {
+			return goles;
+		}
+		if (indice == 1) {
+			return asistencias;
+		}
+		if (indice == 2) {
+			return amarillas;
+		}
+		return rojas;
 	}
 
 	@Override

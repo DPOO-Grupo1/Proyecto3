@@ -26,4 +26,10 @@ public abstract class Estadistica {
 	 * Lo que cuenta para el jugador destacado: asistencias, puntos o aces.
 	 */
 	public abstract int valorDestacado();
+
+	/**
+	 * El dato número i, en el orden de los nombres del deporte (por ejemplo, DATOS de EstadisticaFutbol).
+	 * Lo usa la gráfica de barras para comparar a los jugadores.
+	 */
+	public abstract int getDato(int indice);
 }

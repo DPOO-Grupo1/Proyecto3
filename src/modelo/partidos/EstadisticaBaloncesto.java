@@ -8,6 +8,7 @@ import modelo.deportes.JugadorEquipo;
 public class EstadisticaBaloncesto extends Estadistica {
 
 	public static final String DEPORTE = "Baloncesto";
+	public static final String[] DATOS = { "Puntos", "Rebotes" };
 
 	private int puntos;
 	private int rebotes;
@@ -34,6 +35,11 @@ public class EstadisticaBaloncesto extends Estadistica {
 	@Override
 	public int valorDestacado() {
 		return puntos;
+	}
+
+	@Override
+	public int getDato(int indice) {
+		return indice == 0 ? puntos : rebotes;
 	}
 
 	@Override

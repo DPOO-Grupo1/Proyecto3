@@ -2,7 +2,9 @@ package logica;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import excepciones.CupoExcedidoException;
 import excepciones.DatoInvalidoException;
@@ -12,14 +14,18 @@ import excepciones.JugadorNoHabilitadoException;
 import excepciones.NoEncontradoException;
 import excepciones.PermisoDenegadoException;
 import excepciones.ReglaDeportivaException;
+import modelo.competencias.Competencia;
 import modelo.deportes.Categoria;
 import modelo.deportes.DeporteEquipo;
 import modelo.deportes.Equipo;
 import modelo.deportes.JugadorEquipo;
 import modelo.deportes.Suspension;
 import modelo.partidos.Estadistica;
+import modelo.partidos.EstadisticaBaloncesto;
 import modelo.partidos.EstadisticaFutbol;
+import modelo.partidos.EstadisticaVoleibol;
 import modelo.partidos.Partido;
+import modelo.partidos.PartidoCompetencia;
 import modelo.partidos.PartidoInterno;
 import modelo.usuarios.Empleado;
 import modelo.usuarios.Entrenador;
@@ -321,6 +327,101 @@ public class GestorDeportes extends Gestor {
 	}
 
 	// El equipo no conoce sus partidos, por eso esto se busca en el club.
+	// Gráficas: la lógica calcula los datos y la interfaz solo los dibuja.
+	// Filtro de partidos: si soloInternos es true, solo los internos; si no y hay competencia,
+	// solo los de esa competencia; si no, todos.
+
+	public static final String VICTORIAS = "Victorias";
+	public static final String EMPATES = "Empates";
+	public static final String DERROTAS = "Derrotas";
+
+	/**
+	 * Gráfica de pastel: cuántos partidos jugados ganó, empató y perdió el equipo.
+	 */
+	public Map<String, Integer> consultarResultados(Usuario quien, Equipo equipo, Competencia competencia,
+			boolean soloInternos) {
+		Map<String, Integer> resultados = new LinkedHashMap<String, Integer>();
+		resultados.put(VICTORIAS, 0);
+		resultados.put(EMPATES, 0);
+		resultados.put(DERROTAS, 0);
+		for (Partido partido : partidosDe(equipo, competencia, soloInternos)) {
+			if (partido.isJugado()) {
+				int propios = partido.getMarcadorDe(equipo);
+				int rival = partido.getMarcadorRivalDe(equipo);
+				String clave = DERROTAS;
+				if (propios > rival) {
+					clave = VICTORIAS;
+				} else if (propios == rival) {
+					clave = EMPATES;
+				}
+				resultados.put(clave, resultados.get(clave) + 1);
+			}
+		}
+		return resultados;
+	}
+
+	/**
+	 * Nombres de los datos de la estadística del deporte del equipo, en el orden de Estadistica.getDato.
+	 */
+	public String[] consultarNombresDatos(Equipo equipo) {
+		String deporte = equipo.getDeporte().getNombre();
+		if (deporte.equalsIgnoreCase(EstadisticaFutbol.DEPORTE)) {
+			return EstadisticaFutbol.DATOS;
+		}
+		if (deporte.equalsIgnoreCase(EstadisticaBaloncesto.DEPORTE)) {
+			return EstadisticaBaloncesto.DATOS;
+		}
+		if (deporte.equalsIgnoreCase(EstadisticaVoleibol.DEPORTE)) {
+			return EstadisticaVoleibol.DATOS;
+		}
+		return new String[0];
+	}
+
+	/**
+	 * Gráfica de barras: el total de un dato (goles, puntos, aces...) de cada jugador activo del equipo.
+	 * Los jugadores sin estadísticas aparecen con 0.
+	 */
+	public Map<String, Integer> consultarDatoPorJugador(Usuario quien, Equipo equipo, int indiceDato,
+			Competencia competencia, boolean soloInternos) {
+		Map<String, Integer> totales = new LinkedHashMap<String, Integer>();
+		for (JugadorEquipo jugador : equipo.getJugadoresActivos()) {
+			totales.put(nombreEnGrafica(jugador), 0);
+		}
+		for (Partido partido : partidosDe(equipo, competencia, soloInternos)) {
+			for (Estadistica estadistica : partido.getEstadisticas()) {
+				String nombre = nombreEnGrafica(estadistica.getJugador());
+				if (totales.containsKey(nombre)) {
+					totales.put(nombre, totales.get(nombre) + estadistica.getDato(indiceDato));
+				}
+			}
+		}
+		return totales;
+	}
+
+	// Nombre y número, porque dos jugadores pueden llamarse igual
+	private String nombreEnGrafica(JugadorEquipo jugador) {
+		return jugador.getSocio().getNombreCompleto() + " #" + jugador.getNumeroCamiseta();
+	}
+
+	private List<Partido> partidosDe(Equipo equipo, Competencia competencia, boolean soloInternos) {
+		List<Partido> partidos = new ArrayList<Partido>();
+		for (Partido partido : club.getPartidosDe(equipo)) {
+			boolean sirve;
+			if (soloInternos) {
+				sirve = partido instanceof PartidoInterno;
+			} else if (competencia != null) {
+				sirve = partido instanceof PartidoCompetencia
+						&& ((PartidoCompetencia) partido).getCompetencia() == competencia;
+			} else {
+				sirve = true;
+			}
+			if (sirve) {
+				partidos.add(partido);
+			}
+		}
+		return partidos;
+	}
+
 	private boolean tieneCompromisosPendientes(Equipo equipo) {
 		for (Partido partido : club.getPartidosDe(equipo)) {
 			if (!partido.isJugado()) {

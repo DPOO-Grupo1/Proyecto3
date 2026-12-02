@@ -113,6 +113,7 @@ public class GestorEntrenamiento extends Gestor {
 
 		instalacion.agregarSesion(sesion);
 		club.agregarSesion(sesion);
+		notificar("planearSesion");
 		return sesion;
 	}
 
@@ -190,6 +191,7 @@ public class GestorEntrenamiento extends Gestor {
 
 		instalacion.agregarSesion(sesion);
 		club.agregarSesion(sesion);
+		notificar("planearSesionEquipo");
 		return sesion;
 	}
 
@@ -220,6 +222,7 @@ public class GestorEntrenamiento extends Gestor {
 		}
 
 		conv.registrarAsistencia(estado);
+		notificar("registrarAsistencia");
 	}
 
 	/**
@@ -243,6 +246,7 @@ public class GestorEntrenamiento extends Gestor {
 
 		Evaluacion eval = new Evaluacion(nota, comentario);
 		conv.asignarEvaluacion(eval);
+		notificar("registrarEvaluacion");
 	}
 
 	/**
@@ -253,6 +257,7 @@ public class GestorEntrenamiento extends Gestor {
 		SesionEntrenamiento sesion = club.buscarSesion(idSesion);
 		verificarResponsableSesion(quien, sesion);
 		sesion.finalizar();
+		notificar("finalizarSesion");
 	}
 
 	// Consultas

@@ -67,6 +67,7 @@ public class GestorAcademias extends Gestor {
 		Inscripcion inscripcion = new Inscripcion(socio, disciplina, nivel, Inscripcion.ELO_INICIAL);
 		socio.agregarInscripcion(inscripcion);
 		disciplina.agregarInscripcion(inscripcion);
+		notificar("inscribirEnAcademia");
 		return inscripcion;
 	}
 
@@ -160,6 +161,7 @@ public class GestorAcademias extends Gestor {
 		club.agregarReserva(reserva);
 		instalacion.agregarReserva(reserva);
 		titular.agregarReserva(reserva);
+		notificar("reservar");
 		return reserva;
 	}
 
@@ -184,6 +186,7 @@ public class GestorAcademias extends Gestor {
 					+ reserva.getInstalacion().getNombre());
 		}
 
+		notificar("registrarIngreso");
 		return true;
 	}
 
@@ -214,6 +217,7 @@ public class GestorAcademias extends Gestor {
 		}
 
 		reserva.cancelar();
+		notificar("cancelarReserva");
 	}
 
 	public void cancelarReserva(Usuario quien, String idReserva)
@@ -297,6 +301,7 @@ public class GestorAcademias extends Gestor {
 		PartidoPractica partido = new PartidoPractica(idPartido, reserva, participantes);
 		club.agregarPartidoPractica(partido);
 		reserva.setPartido(partido);
+		notificar("programarPartidoPractica");
 		return partido;
 	}
 
@@ -312,6 +317,7 @@ public class GestorAcademias extends Gestor {
 			ReglaDeportivaException, DatoInvalidoException {
 		PartidoPractica partido = club.buscarPartidoPractica(idPartido);
 		partido.registrarResultado(quien, stats);
+		notificar("registrarResultadoPractica");
 	}
 
 	// RF11: Consultar historial de partidos

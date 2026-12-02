@@ -64,6 +64,7 @@ public class GestorTorneos extends Gestor {
 
 		TorneoConjunto torneo = new TorneoConjunto(nombre.trim(), fecha, cupos, tipo, formato, deporte, categoria);
 		club.agregarTorneo(torneo);
+		notificar("crearTorneoConjunto");
 		return torneo;
 	}
 
@@ -80,6 +81,7 @@ public class GestorTorneos extends Gestor {
 		TorneoIndividual torneo = new TorneoIndividual(nombre.trim(), fecha, cupos, tipo, formato, disciplina, nivel,
 				modalidad);
 		club.agregarTorneo(torneo);
+		notificar("crearTorneoIndividual");
 		return torneo;
 	}
 
@@ -127,6 +129,7 @@ public class GestorTorneos extends Gestor {
 		ParticipanteExterno externo = new ParticipanteExterno(login.trim(), password, nombre.trim(), apellidos.trim(),
 				documento.trim(), estudiante);
 		club.agregarUsuario(externo);
+		notificar("registrarParticipanteExterno");
 		return externo;
 	}
 
@@ -172,6 +175,7 @@ public class GestorTorneos extends Gestor {
 		InscripcionIndividual inscripcion = new InscripcionIndividual(quien, pareja, club.getFechaActual(), preferencial);
 		inscripcion.setValorPagado(torneo.getTipo().tarifaPara(inscripcion));
 		torneo.agregarInscripcion(inscripcion);
+		notificar("inscribirIndividual");
 		return inscripcion;
 	}
 
@@ -263,6 +267,7 @@ public class GestorTorneos extends Gestor {
 		InscripcionEquipo inscripcion = new InscripcionEquipo(equipo, club.getFechaActual(), preferencial);
 		inscripcion.setValorPagado(torneo.getTipo().tarifaPara(inscripcion));
 		torneo.agregarInscripcion(inscripcion);
+		notificar("inscribirEquipo");
 		return inscripcion;
 	}
 
@@ -380,6 +385,7 @@ public class GestorTorneos extends Gestor {
 		verificarAbierto(torneo);
 
 		torneo.retirarInscripcion(inscripcion);
+		notificar("retirarInscripcion");
 	}
 
 	// HU_T6: liberar los cupos preferenciales
@@ -396,6 +402,7 @@ public class GestorTorneos extends Gestor {
 		}
 
 		torneo.liberarCuposPreferenciales();
+		notificar("liberarCuposPreferenciales");
 	}
 
 	// HU_T7: iniciar el torneo
@@ -415,6 +422,7 @@ public class GestorTorneos extends Gestor {
 		List<EncuentroTorneo> encuentros = torneo.getFormato().crearEncuentrosIniciales(torneo);
 		torneo.agregarEncuentros(encuentros);
 		torneo.setEstado(EstadoTorneo.EN_CURSO);
+		notificar("iniciarTorneo");
 		return encuentros;
 	}
 
@@ -458,6 +466,7 @@ public class GestorTorneos extends Gestor {
 				club.agregarBono(bono);
 			}
 		}
+		notificar("registrarResultado");
 		return bonos;
 	}
 

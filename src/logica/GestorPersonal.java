@@ -48,6 +48,7 @@ public class GestorPersonal extends Gestor {
         SolicitudCambioTurno solicitud = new SolicitudCambioTurno(turno, club.getFechaActual(),
                 nuevoDia, inicio, fin);
         turno.agregarSolicitud(solicitud);
+        notificar("solicitarCambio");
         return solicitud;
     }
 
@@ -76,6 +77,7 @@ public class GestorPersonal extends Gestor {
         Sugerencia sugerencia = new Sugerencia(empleado, nombre, tipo, descripcion, club.getFechaActual());
         club.agregarSugerencia(sugerencia);
         empleado.agregarSugerencia(sugerencia);
+        notificar("sugerirProducto");
         return sugerencia;
     }
 
@@ -95,6 +97,7 @@ public class GestorPersonal extends Gestor {
             }
             sugerencia.rechazar(motivo);
         }
+        notificar("resolverSugerencia");
     }
 
     // RF33: publicar turnos
@@ -119,6 +122,7 @@ public class GestorPersonal extends Gestor {
         for (Turno t : turnos) {
             t.getEmpleado().agregarTurno(t);
         }
+        notificar("publicarTurnos");
     }
 
     // RF33: resolver solicitud de cambio de turno
@@ -133,6 +137,7 @@ public class GestorPersonal extends Gestor {
 
         if (!aprobar) {
             solicitud.rechazar();
+            notificar("resolverSolicitud");
             return;
         }
 
@@ -152,6 +157,7 @@ public class GestorPersonal extends Gestor {
         solicitud.getTurno().cambiar(solicitud.getNuevoDia(), solicitud.getNuevaHoraInicio(),
                 solicitud.getNuevaHoraFin());
         solicitud.aprobar();
+        notificar("resolverSolicitud");
     }
 
     // privados

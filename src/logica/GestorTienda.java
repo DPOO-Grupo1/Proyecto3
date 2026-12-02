@@ -120,6 +120,7 @@ public class GestorTienda extends Gestor {
         // 6. registrar
         club.agregarVenta(venta);
         cliente.agregarCompra(venta);
+        notificar("comprarEnTienda");
         return venta;
     }
     
@@ -210,6 +211,7 @@ public class GestorTienda extends Gestor {
         // 6. registrar
         club.agregarVenta(venta);
         cliente.agregarCompra(venta);
+        notificar("comprarEnCafeteria");
         return venta;
     }
     
@@ -251,6 +253,7 @@ public class GestorTienda extends Gestor {
             club.agregarExistencia(existencia);
         }
         existencia.sumar(cantidad);
+        notificar("reabastecer");
     }
 
     // RF31: registrar producto nuevo
@@ -276,6 +279,7 @@ public class GestorTienda extends Gestor {
         Ubicacion u = club.buscarUbicacion(ubicacion);
         club.agregarProducto(producto);
         club.agregarExistencia(new Existencia(producto, u, cantidadInicial));
+        notificar("registrarProducto");
     }
 
     // RF29: consultar inventario
@@ -318,6 +322,7 @@ public class GestorTienda extends Gestor {
 
         exOrigen.descontar(cantidad);
         exDestino.sumar(cantidad);
+        notificar("moverProductos");
     }
     
   // privado: la venta queda con la fecha del club y la hora actual

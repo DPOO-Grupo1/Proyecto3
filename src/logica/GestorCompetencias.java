@@ -59,6 +59,7 @@ public class GestorCompetencias extends Gestor {
 		Competencia competencia = new Competencia(nombre, entidad, temporada, deporte, categoria, nominaMinima,
 				amarillasParaSuspension, formato);
 		club.agregarCompetencia(competencia);
+		notificar("crearCompetencia");
 		return competencia;
 	}
 
@@ -77,6 +78,7 @@ public class GestorCompetencias extends Gestor {
 
 		EquipoExterno rival = new EquipoExterno(nombre, institucion, grupo);
 		competencia.agregarParticipante(rival);
+		notificar("agregarRival");
 		return rival;
 	}
 
@@ -132,6 +134,7 @@ public class GestorCompetencias extends Gestor {
 
 		EquipoInscrito inscrito = new EquipoInscrito(equipo, nomina, grupo, club.getFechaActual());
 		competencia.agregarParticipante(inscrito);
+		notificar("inscribirEquipo");
 		return inscrito;
 	}
 
@@ -155,6 +158,7 @@ public class GestorCompetencias extends Gestor {
 		PartidoCompetencia partido = new PartidoCompetencia(club.siguienteIdPartido(), fecha, competencia, local,
 				visitante, escenario, fase);
 		competencia.agregarPartido(partido);
+		notificar("programarPartido");
 		return partido;
 	}
 
@@ -181,6 +185,7 @@ public class GestorCompetencias extends Gestor {
 
 		partido.registrarResultado(local, visitante);
 		cumplirSuspensiones(partido);
+		notificar("registrarResultado");
 	}
 
 	/**
@@ -226,6 +231,7 @@ public class GestorCompetencias extends Gestor {
 			}
 			acumularAmarillas(competencia, jugador, partido);
 		}
+		notificar("registrarEstadistica");
 	}
 
 	// RF2: consultas

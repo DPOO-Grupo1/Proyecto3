@@ -56,6 +56,7 @@ public class GestorDeportes extends Gestor {
 
 		Equipo equipo = new Equipo(nombre, deporte, categoria, cupo);
 		club.agregarEquipo(equipo);
+		notificar("crearEquipo");
 		return equipo;
 	}
 
@@ -73,6 +74,7 @@ public class GestorDeportes extends Gestor {
 		}
 
 		equipo.setEntrenador((Entrenador) empleado);
+		notificar("asignarEntrenador");
 	}
 
 	// RF23: inscribir jugadores
@@ -115,6 +117,7 @@ public class GestorDeportes extends Gestor {
 		JugadorEquipo jugador = new JugadorEquipo(socio, equipo, numero, posicion);
 		equipo.agregarJugador(jugador);
 		socio.agregarParticipacion(jugador);
+		notificar("inscribirJugador");
 		return jugador;
 	}
 
@@ -138,6 +141,7 @@ public class GestorDeportes extends Gestor {
 		}
 
 		equipo.desactivar();
+		notificar("darDeBajaEquipo");
 	}
 
 	/**
@@ -151,6 +155,7 @@ public class GestorDeportes extends Gestor {
 		JugadorEquipo jugador = equipo.buscarJugador(numero);
 
 		jugador.desactivar();
+		notificar("retirarJugador");
 	}
 
 	// RF12: programar partidos internos
@@ -195,6 +200,7 @@ public class GestorDeportes extends Gestor {
 		verificarMinimoHabilitados(visitante, partido);
 
 		club.agregarPartidoInterno(partido);
+		notificar("programarPartidoInterno");
 		return partido;
 	}
 
@@ -222,6 +228,7 @@ public class GestorDeportes extends Gestor {
 
 		partido.registrarResultado(local, visitante);
 		cumplirSuspensiones(partido);
+		notificar("registrarResultadoInterno");
 	}
 
 	/**
@@ -264,6 +271,7 @@ public class GestorDeportes extends Gestor {
 				jugador.agregarSuspension(new Suspension(motivo, partido));
 			}
 		}
+		notificar("registrarEstadistica");
 	}
 
 	// RF1: información deportiva

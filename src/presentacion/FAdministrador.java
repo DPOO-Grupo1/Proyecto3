@@ -1,7 +1,9 @@
 package presentacion;
 
 import controlador.Controlador;
+import presentacion.deportes.FCompetenciasAdministrador;
 import presentacion.deportes.FEquiposAdministrador;
+import presentacion.torneos.FTorneosAdministrador;
 
 /**
  * Ventana principal del administrador.
@@ -38,6 +40,12 @@ public class FAdministrador extends FRol {
 	protected FArea crearVentana(String area) {
 		if (EQUIPOS.equals(area)) {
 			return new FEquiposAdministrador(this.controlador);
+		}
+		if (COMPETENCIAS.equals(area)) {
+			return new FCompetenciasAdministrador(this.controlador);
+		}
+		if (TORNEOS.equals(area)) {
+			return new FTorneosAdministrador(this.controlador);
 		}
 		// Las demás áreas devuelven su ventana cuando esté lista
 		return null;

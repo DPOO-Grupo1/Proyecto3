@@ -2,6 +2,8 @@ package presentacion;
 
 import controlador.Controlador;
 import modelo.usuarios.Socio;
+import presentacion.deportes.FDeportesSocio;
+import presentacion.torneos.FTorneosJugador;
 
 /**
  * Ventana principal del socio. Los participantes externos también entran aquí,
@@ -31,6 +33,12 @@ public class FSocio extends FRol {
 
 	@Override
 	protected FArea crearVentana(String area) {
+		if (DEPORTES.equals(area)) {
+			return new FDeportesSocio(this.controlador);
+		}
+		if (TORNEOS.equals(area)) {
+			return new FTorneosJugador(this.controlador);
+		}
 		// Cada área devuelve su ventana cuando esté lista, por ejemplo: return new FTiendaSocio(this.controlador);
 		return null;
 	}

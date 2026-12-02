@@ -2,6 +2,7 @@ package presentacion;
 
 import controlador.Controlador;
 import modelo.usuarios.Entrenador;
+import presentacion.torneos.FTorneosJugador;
 
 /**
  * Ventana principal de los empleados. Los entrenadores ven además sus equipos y entrenamientos.
@@ -32,6 +33,9 @@ public class FEmpleado extends FRol {
 
 	@Override
 	protected FArea crearVentana(String area) {
+		if (TORNEOS.equals(area)) {
+			return new FTorneosJugador(this.controlador);
+		}
 		// Cada área devuelve su ventana cuando esté lista
 		return null;
 	}

@@ -38,6 +38,11 @@ public class EstadisticaVoleibol extends Estadistica {
 	}
 
 	@Override
+	public int getCantidadDatos() {
+		return DATOS.length;
+	}
+
+	@Override
 	public int getDato(int indice) {
 		return indice == 0 ? aces : bloqueos;
 	}

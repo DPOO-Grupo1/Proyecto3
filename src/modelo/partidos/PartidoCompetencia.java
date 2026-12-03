@@ -4,7 +4,9 @@ import java.time.LocalDate;
 
 import modelo.competencias.Competencia;
 import modelo.competencias.ParticipanteCompetencia;
+import modelo.deportes.DeporteEquipo;
 import modelo.deportes.Equipo;
+import modelo.deportes.JugadorEquipo;
 
 /**
  * Partido oficial de una competencia. Puede ser incluso entre dos rivales externos.
@@ -58,6 +60,28 @@ public class PartidoCompetencia extends Partido {
 			return visitante;
 		}
 		return null;
+	}
+
+	// En un partido oficial solo juegan los de la nómina inscrita
+	@Override
+	public boolean estaEnNomina(JugadorEquipo jugador) {
+		ParticipanteCompetencia participante = getParticipanteDe(jugador.getEquipo());
+		return participante != null && participante.estaEnNomina(jugador);
+	}
+
+	@Override
+	public DeporteEquipo getDeporte() {
+		return competencia.getDeporte();
+	}
+
+	@Override
+	public String getNombreLocal() {
+		return local.getNombre();
+	}
+
+	@Override
+	public String getNombreVisitante() {
+		return visitante.getNombre();
 	}
 
 	@Override

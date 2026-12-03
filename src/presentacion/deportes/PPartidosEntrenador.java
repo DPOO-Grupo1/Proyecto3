@@ -12,37 +12,38 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 
-import modelo.partidos.PartidoInterno;
+import modelo.partidos.Partido;
 
 /**
- * Partidos internos del club. El entrenador selecciona aquí el partido para registrar
- * su resultado o una estadística. Observa al gestor de deportes.
+ * Partidos del entrenador: los internos y los oficiales de los que es responsable.
+ * Aquí se selecciona el partido para la alineación, el resultado o una estadística.
+ * Observa a los gestores de deportes y de competencias.
  */
 @SuppressWarnings({ "serial", "deprecation" })
-public class PPartidosInternos extends JPanel implements Observer {
+public class PPartidosEntrenador extends JPanel implements Observer {
 
 	private FEquiposEntrenador ventana;
 
-	private DefaultListModel<PartidoInterno> modelo;
-	private JList<PartidoInterno> liPartidos;
+	private DefaultListModel<Partido> modelo;
+	private JList<Partido> liPartidos;
 
-	public PPartidosInternos(FEquiposEntrenador ventana) {
+	public PPartidosEntrenador(FEquiposEntrenador ventana) {
 		this.ventana = ventana;
 		this.setLayout(new BorderLayout());
-		this.setBorder(BorderFactory.createTitledBorder("Partidos internos"));
+		this.setBorder(BorderFactory.createTitledBorder("Partidos internos y oficiales a mi cargo"));
 
-		this.modelo = new DefaultListModel<PartidoInterno>();
-		this.liPartidos = new JList<PartidoInterno>(this.modelo);
+		this.modelo = new DefaultListModel<Partido>();
+		this.liPartidos = new JList<Partido>(this.modelo);
 		this.liPartidos.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		JScrollPane scroll = new JScrollPane(this.liPartidos);
-		scroll.setPreferredSize(new Dimension(380, 380));
+		scroll.setPreferredSize(new Dimension(420, 380));
 		this.add(scroll, BorderLayout.CENTER);
 	}
 
 	public void actualizar() {
-		PartidoInterno seleccionado = this.getSeleccionado();
+		Partido seleccionado = this.getSeleccionado();
 		this.modelo.clear();
-		for (PartidoInterno partido : this.ventana.getPartidosInternos()) {
+		for (Partido partido : this.ventana.getPartidos()) {
 			this.modelo.addElement(partido);
 		}
 		if (seleccionado != null) {
@@ -50,7 +51,7 @@ public class PPartidosInternos extends JPanel implements Observer {
 		}
 	}
 
-	public PartidoInterno getSeleccionado() {
+	public Partido getSeleccionado() {
 		return this.liPartidos.getSelectedValue();
 	}
 

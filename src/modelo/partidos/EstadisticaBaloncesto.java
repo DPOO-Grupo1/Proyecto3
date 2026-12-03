@@ -38,6 +38,11 @@ public class EstadisticaBaloncesto extends Estadistica {
 	}
 
 	@Override
+	public int getCantidadDatos() {
+		return DATOS.length;
+	}
+
+	@Override
 	public int getDato(int indice) {
 		return indice == 0 ? puntos : rebotes;
 	}

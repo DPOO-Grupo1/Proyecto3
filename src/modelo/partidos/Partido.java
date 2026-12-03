@@ -4,8 +4,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import modelo.deportes.DeporteEquipo;
 import modelo.deportes.Equipo;
 import modelo.deportes.JugadorEquipo;
+import modelo.usuarios.Entrenador;
 
 /**
  * Partido de un deporte de conjunto. Puede ser interno o de competencia.
@@ -18,6 +20,10 @@ public abstract class Partido {
 	protected int marcadorVisitante;
 	protected boolean jugado;
 	protected List<Estadistica> estadisticas;
+	// Entrenador a cargo: en un interno, quien lo programó; en uno oficial, el responsable
+	protected Entrenador entrenador;
+	// Jugadores alineados de los dos equipos (cada uno sabe de qué equipo es)
+	protected List<JugadorEquipo> alineados;
 
 	public Partido(int id, LocalDate fecha) {
 		this.id = id;
@@ -26,6 +32,8 @@ public abstract class Partido {
 		this.marcadorVisitante = 0;
 		this.jugado = false;
 		this.estadisticas = new ArrayList<Estadistica>();
+		this.entrenador = null;
+		this.alineados = new ArrayList<JugadorEquipo>();
 	}
 
 	public int getId() {
@@ -84,7 +92,61 @@ public abstract class Partido {
 	/**
 	 * Cada tipo de partido sabe qué equipos lo juegan.
 	 */
+	public Entrenador getEntrenador() {
+		return entrenador;
+	}
+
+	public void setEntrenador(Entrenador entrenador) {
+		this.entrenador = entrenador;
+	}
+
+	// Alineación (HU-T05)
+
+	/**
+	 * Reemplaza la alineación del equipo por estos jugadores. La del otro equipo no cambia.
+	 */
+	public void definirAlineacion(Equipo equipo, List<JugadorEquipo> jugadores) {
+		List<JugadorEquipo> otros = new ArrayList<JugadorEquipo>();
+		for (JugadorEquipo jugador : alineados) {
+			if (jugador.getEquipo() != equipo) {
+				otros.add(jugador);
+			}
+		}
+		otros.addAll(jugadores);
+		alineados = otros;
+	}
+
+	public List<JugadorEquipo> getAlineacion(Equipo equipo) {
+		List<JugadorEquipo> alineacion = new ArrayList<JugadorEquipo>();
+		for (JugadorEquipo jugador : alineados) {
+			if (jugador.getEquipo() == equipo) {
+				alineacion.add(jugador);
+			}
+		}
+		return alineacion;
+	}
+
+	public List<JugadorEquipo> getAlineados() {
+		return alineados;
+	}
+
+	public boolean estaAlineado(JugadorEquipo jugador) {
+		return alineados.contains(jugador);
+	}
+
+	/**
+	 * Si el jugador puede ser alineado según las reglas del partido: en uno oficial
+	 * tiene que estar en la nómina; en uno interno basta con ser del equipo.
+	 */
+	public abstract boolean estaEnNomina(JugadorEquipo jugador);
+
 	public abstract boolean participa(Equipo equipo);
+
+	public abstract DeporteEquipo getDeporte();
+
+	public abstract String getNombreLocal();
+
+	public abstract String getNombreVisitante();
 
 	/**
 	 * Si el equipo juega de local. Sirve para saber cuál marcador es el suyo.

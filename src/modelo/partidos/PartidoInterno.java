@@ -2,7 +2,9 @@ package modelo.partidos;
 
 import java.time.LocalDate;
 
+import modelo.deportes.DeporteEquipo;
 import modelo.deportes.Equipo;
+import modelo.deportes.JugadorEquipo;
 
 /**
  * Partido entre dos equipos del club, de práctica o de evaluación.
@@ -30,6 +32,27 @@ public class PartidoInterno extends Partido {
 
 	public Equipo getVisitante() {
 		return visitante;
+	}
+
+	// En un partido interno puede jugar cualquier jugador del equipo
+	@Override
+	public boolean estaEnNomina(JugadorEquipo jugador) {
+		return participa(jugador.getEquipo());
+	}
+
+	@Override
+	public DeporteEquipo getDeporte() {
+		return local.getDeporte();
+	}
+
+	@Override
+	public String getNombreLocal() {
+		return local.getNombre();
+	}
+
+	@Override
+	public String getNombreVisitante() {
+		return visitante.getNombre();
 	}
 
 	@Override

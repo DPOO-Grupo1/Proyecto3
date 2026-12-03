@@ -17,6 +17,8 @@ import modelo.partidos.EstadisticaBaloncesto;
 import modelo.partidos.EstadisticaFutbol;
 import modelo.partidos.EstadisticaVoleibol;
 import modelo.partidos.Partido;
+import modelo.usuarios.Empleado;
+import modelo.usuarios.Entrenador;
 
 /**
  * Lo que comparten PersistenciaDeportes y PersistenciaCompetencias: guardar y cargar
@@ -53,6 +55,17 @@ public abstract class PersistenciaPartidos implements IPersistenciaArea {
 			}
 		}
 		jp.put("suspensiones", suspensiones);
+
+		// Entrenador a cargo y alineación (HU-T05, HU-T06 y HU-A19)
+		jp.put("entrenador", partido.getEntrenador() == null ? JSONObject.NULL : partido.getEntrenador().getIdEmpleado());
+		JSONArray alineacion = new JSONArray();
+		for (JugadorEquipo jugador : partido.getAlineados()) {
+			JSONObject ja = new JSONObject();
+			ja.put("equipo", jugador.getEquipo().getNombre());
+			ja.put("socioID", jugador.getSocio().getSocioID());
+			alineacion.put(ja);
+		}
+		jp.put("alineacion", alineacion);
 		return jp;
 	}
 
@@ -118,6 +131,26 @@ public abstract class PersistenciaPartidos implements IPersistenciaArea {
 			JSONObject je = estadisticas.getJSONObject(i);
 			JugadorEquipo jugador = buscarJugador(je, club);
 			partido.agregarEstadistica(crearEstadistica(je, jugador, deporte));
+		}
+		cargarEntrenadorYAlineacion(jp, partido, club);
+	}
+
+	// Los dos datos son opcionales, porque los archivos del Proyecto 2 no los tienen
+	private void cargarEntrenadorYAlineacion(JSONObject jp, Partido partido, Club club)
+			throws NoEncontradoException, PersistenciaException {
+		if (jp.has("entrenador") && !jp.isNull("entrenador")) {
+			Empleado empleado = club.buscarEmpleado(jp.getInt("entrenador"));
+			if (!(empleado instanceof Entrenador)) {
+				throw new PersistenciaException("El empleado " + empleado.getIdEmpleado() + " del partido #"
+						+ partido.getId() + " no es entrenador");
+			}
+			partido.setEntrenador((Entrenador) empleado);
+		}
+		if (jp.has("alineacion")) {
+			JSONArray alineacion = jp.getJSONArray("alineacion");
+			for (int i = 0; i < alineacion.length(); i++) {
+				partido.getAlineados().add(buscarJugador(alineacion.getJSONObject(i), club));
+			}
 		}
 	}
 

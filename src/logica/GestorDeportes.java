@@ -27,6 +27,8 @@ import modelo.partidos.EstadisticaVoleibol;
 import modelo.partidos.Partido;
 import modelo.partidos.PartidoCompetencia;
 import modelo.partidos.PartidoInterno;
+import modelo.competencias.ParticipanteCompetencia;
+import modelo.usuarios.Administrador;
 import modelo.usuarios.Empleado;
 import modelo.usuarios.Entrenador;
 import modelo.usuarios.Socio;
@@ -49,9 +51,12 @@ public class GestorDeportes extends Gestor {
 	 * al mínimo de habilitados del deporte.
 	 */
 	public Equipo crearEquipo(Usuario quien, String nombre, DeporteEquipo deporte, Categoria categoria, int cupo)
-			throws PermisoDenegadoException, DuplicadoException, CupoExcedidoException {
+			throws PermisoDenegadoException, DuplicadoException, CupoExcedidoException, DatoInvalidoException {
 		verificarAdministrador(quien);
 
+		if (nombre == null || nombre.trim().isEmpty() || deporte == null || categoria == null) {
+			throw new DatoInvalidoException("Faltan datos del equipo: nombre, deporte y categoría son obligatorios");
+		}
 		if (club.existeEquipo(nombre)) {
 			throw new DuplicadoException("Ya existe un equipo llamado '" + nombre + "'");
 		}
@@ -103,6 +108,10 @@ public class GestorDeportes extends Gestor {
 		if (!equipo.estaActivo()) {
 			throw new EstadoInvalidoException("El equipo " + equipo.getNombre() + " está inactivo");
 		}
+		if (posicion == null || !equipo.getDeporte().admitePosicion(posicion)) {
+			throw new DatoInvalidoException("La posición '" + posicion + "' no existe en "
+					+ equipo.getDeporte().getNombre() + ". Las posiciones son: " + equipo.getDeporte().getPosiciones());
+		}
 		if (!equipo.tieneCupo()) {
 			throw new CupoExcedidoException("El equipo " + equipo.getNombre() + " tiene el cupo lleno ("
 					+ equipo.getCupoMaximo() + " jugadores activos)");
@@ -145,6 +154,11 @@ public class GestorDeportes extends Gestor {
 			throw new EstadoInvalidoException("El equipo " + equipo.getNombre()
 					+ " tiene partidos sin jugar, internos o de competencia");
 		}
+		List<String> enCurso = competenciasEnCursoDe(equipo, null);
+		if (!enCurso.isEmpty()) {
+			throw new EstadoInvalidoException("El equipo " + equipo.getNombre()
+					+ " está inscrito en competencias en curso: " + enCurso);
+		}
 
 		equipo.desactivar();
 		notificar("darDeBajaEquipo");
@@ -154,11 +168,17 @@ public class GestorDeportes extends Gestor {
 	 * RF24. Retira a un jugador de un equipo y deja libre su número. Solo el administrador.
 	 */
 	public void retirarJugador(Usuario quien, String nombreEquipo, int numero)
-			throws PermisoDenegadoException, NoEncontradoException {
+			throws PermisoDenegadoException, NoEncontradoException, EstadoInvalidoException {
 		verificarAdministrador(quien);
 
 		Equipo equipo = club.buscarEquipo(nombreEquipo);
+		// Solo se buscan los activos: uno que ya fue dado de baja no se encuentra
 		JugadorEquipo jugador = equipo.buscarJugador(numero);
+		List<String> enCurso = competenciasEnCursoDe(equipo, jugador);
+		if (!enCurso.isEmpty()) {
+			throw new EstadoInvalidoException(jugador.getSocio().getNombreCompleto()
+					+ " está en la nómina de competencias en curso: " + enCurso);
+		}
 
 		jugador.desactivar();
 		notificar("retirarJugador");
@@ -205,6 +225,8 @@ public class GestorDeportes extends Gestor {
 		verificarMinimoHabilitados(local, partido);
 		verificarMinimoHabilitados(visitante, partido);
 
+		// El entrenador que lo programa queda a cargo (HU-T06)
+		partido.setEntrenador((Entrenador) quien);
 		club.agregarPartidoInterno(partido);
 		notificar("programarPartidoInterno");
 		return partido;
@@ -221,15 +243,20 @@ public class GestorDeportes extends Gestor {
 			ReglaDeportivaException {
 		verificarEntrenador(quien);
 
+		if (partido.getEntrenador() != null && partido.getEntrenador() != quien) {
+			throw new PermisoDenegadoException("Solo " + partido.getEntrenador().getNombreCompleto()
+					+ ", que programó el partido #" + partido.getId() + ", puede registrar su resultado");
+		}
 		if (partido.isJugado()) {
 			throw new EstadoInvalidoException("El resultado del partido #" + partido.getId() + " ya fue registrado");
 		}
+		verificarYaDisputado(partido);
 		if (local < 0 || visitante < 0) {
 			throw new DatoInvalidoException("El marcador no admite valores negativos");
 		}
-		DeporteEquipo deporte = partido.getLocal().getDeporte();
-		if (local == visitante && !deporte.isAdmiteEmpate()) {
-			throw new ReglaDeportivaException("En " + deporte.getNombre() + " no hay empates");
+		String motivo = partido.getLocal().getDeporte().motivoMarcadorInvalido(local, visitante);
+		if (motivo != null) {
+			throw new ReglaDeportivaException(motivo);
 		}
 
 		partido.registrarResultado(local, visitante);
@@ -244,12 +271,13 @@ public class GestorDeportes extends Gestor {
 	 */
 	public void registrarEstadistica(Usuario quien, PartidoInterno partido, JugadorEquipo jugador,
 			Estadistica estadistica) throws PermisoDenegadoException, DatoInvalidoException,
-			ReglaDeportivaException, JugadorNoHabilitadoException, DuplicadoException {
+			ReglaDeportivaException, JugadorNoHabilitadoException, DuplicadoException, EstadoInvalidoException {
 		verificarEntrenador(quien);
 
 		if (estadistica.getJugador() != jugador) {
 			throw new DatoInvalidoException("La estadística no corresponde a " + jugador.getSocio().getNombreCompleto());
 		}
+		verificarEstadistica(partido, jugador, estadistica);
 		Equipo equipo = jugador.getEquipo();
 		if (!partido.participa(equipo)) {
 			throw new ReglaDeportivaException(jugador.getSocio().getNombreCompleto() + " no es de los equipos que disputan el partido #"
@@ -280,6 +308,52 @@ public class GestorDeportes extends Gestor {
 		notificar("registrarEstadistica");
 	}
 
+	// HU-T05: alineación
+
+	/**
+	 * HU-T05. Define la alineación de un equipo para un partido interno u oficial que no se ha jugado.
+	 * La define el entrenador del equipo, el entrenador a cargo del partido o el administrador. Cada jugador debe ser del equipo, estar activo,
+	 * no estar suspendido para ese partido y, si es oficial, estar en la nómina.
+	 */
+	public void definirAlineacion(Usuario quien, Partido partido, Equipo equipo, List<JugadorEquipo> jugadores)
+			throws PermisoDenegadoException, EstadoInvalidoException, ReglaDeportivaException,
+			JugadorNoHabilitadoException, DatoInvalidoException {
+		if (!(quien instanceof Administrador) && equipo.getEntrenador() != quien && partido.getEntrenador() != quien) {
+			throw new PermisoDenegadoException("Solo el entrenador de " + equipo.getNombre()
+					+ ", el entrenador a cargo del partido o el administrador definen su alineación");
+		}
+		if (partido.isJugado()) {
+			throw new EstadoInvalidoException("El partido #" + partido.getId() + " ya se jugó");
+		}
+		if (!partido.participa(equipo)) {
+			throw new ReglaDeportivaException(equipo.getNombre() + " no juega el partido #" + partido.getId());
+		}
+		if (jugadores.isEmpty()) {
+			throw new DatoInvalidoException("La alineación debe tener al menos un jugador");
+		}
+		List<JugadorEquipo> revisados = new ArrayList<JugadorEquipo>();
+		for (JugadorEquipo jugador : jugadores) {
+			String nombre = jugador.getSocio().getNombreCompleto();
+			if (jugador.getEquipo() != equipo) {
+				throw new ReglaDeportivaException(nombre + " no es de " + equipo.getNombre());
+			}
+			if (revisados.contains(jugador)) {
+				throw new DatoInvalidoException(nombre + " está repetido en la alineación");
+			}
+			String motivo = jugador.motivoNoHabilitadoPara(partido);
+			if (motivo != null) {
+				throw new JugadorNoHabilitadoException(motivo);
+			}
+			if (!partido.estaEnNomina(jugador)) {
+				throw new JugadorNoHabilitadoException(nombre + " no está en la nómina inscrita para la competencia");
+			}
+			revisados.add(jugador);
+		}
+
+		partido.definirAlineacion(equipo, revisados);
+		notificar("definirAlineacion");
+	}
+
 	// RF1: información deportiva
 	/**
 	 * RF1. Devuelve los equipos en que juega o jugó el socio que consulta.
@@ -303,13 +377,81 @@ public class GestorDeportes extends Gestor {
 		return club.getPartidosDe(jugador.getEquipo());
 	}
 
+	// HU-S10: resultados de mi equipo y mis estadísticas
+
+	public static final String[] RESUMEN = { "Partidos jugados", "Ganados", "Empatados", "Perdidos", "A favor",
+			"En contra" };
+
+	/**
+	 * HU-S10. Resumen de los partidos jugados del equipo del socio: jugados, ganados, empatados,
+	 * perdidos, marcador a favor y en contra. Un equipo sin partidos da ceros.
+	 */
+	public Map<String, Integer> consultarResumenEquipo(Usuario quien, JugadorEquipo participacion)
+			throws PermisoDenegadoException {
+		verificarPropia(quien, participacion);
+		Equipo equipo = participacion.getEquipo();
+		int[] valores = new int[RESUMEN.length];
+		for (Partido partido : club.getPartidosDe(equipo)) {
+			if (partido.isJugado()) {
+				int propios = partido.getMarcadorDe(equipo);
+				int rival = partido.getMarcadorRivalDe(equipo);
+				valores[0]++;
+				if (propios > rival) {
+					valores[1]++;
+				} else if (propios == rival) {
+					valores[2]++;
+				} else {
+					valores[3]++;
+				}
+				valores[4] += propios;
+				valores[5] += rival;
+			}
+		}
+		Map<String, Integer> resumen = new LinkedHashMap<String, Integer>();
+		for (int i = 0; i < RESUMEN.length; i++) {
+			resumen.put(RESUMEN[i], valores[i]);
+		}
+		return resumen;
+	}
+
+	/**
+	 * HU-S10. Las estadísticas acumuladas del socio en su equipo, con los datos de su deporte.
+	 */
+	public Map<String, Integer> consultarMisEstadisticas(Usuario quien, JugadorEquipo participacion)
+			throws PermisoDenegadoException {
+		verificarPropia(quien, participacion);
+		String[] nombres = consultarNombresDatos(participacion.getEquipo());
+		Map<String, Integer> totales = new LinkedHashMap<String, Integer>();
+		for (String nombre : nombres) {
+			totales.put(nombre, 0);
+		}
+		for (Partido partido : club.getPartidosDe(participacion.getEquipo())) {
+			Estadistica estadistica = partido.getEstadisticaDe(participacion);
+			if (estadistica != null) {
+				for (int i = 0; i < nombres.length; i++) {
+					totales.put(nombres[i], totales.get(nombres[i]) + estadistica.getDato(i));
+				}
+			}
+		}
+		return totales;
+	}
+
+	// Un socio solo consulta los equipos a los que pertenece
+	private void verificarPropia(Usuario quien, JugadorEquipo participacion) throws PermisoDenegadoException {
+		verificarSocio(quien);
+		if (participacion.getSocio() != quien) {
+			throw new PermisoDenegadoException("Un socio solo consulta los equipos a los que pertenece");
+		}
+	}
+
 	// Métodos privados
 	private void verificarMinimoHabilitados(Equipo equipo, Partido partido) throws ReglaDeportivaException {
 		int habilitados = equipo.contarHabilitadosPara(partido);
 		int minimo = equipo.getDeporte().getMinimoHabilitados();
 		if (habilitados < minimo) {
 			throw new ReglaDeportivaException("El equipo " + equipo.getNombre() + " tiene " + habilitados
-					+ " habilitados y " + equipo.getDeporte().getNombre() + " exige " + minimo);
+					+ " habilitados y " + equipo.getDeporte().getNombre() + " exige " + minimo + ": faltan "
+					+ (minimo - habilitados));
 		}
 	}
 
@@ -326,7 +468,6 @@ public class GestorDeportes extends Gestor {
 		}
 	}
 
-	// El equipo no conoce sus partidos, por eso esto se busca en el club.
 	// Gráficas: la lógica calcula los datos y la interfaz solo los dibuja.
 	// Filtro de partidos: si soloInternos es true, solo los internos; si no y hay competencia,
 	// solo los de esa competencia; si no, todos.
@@ -422,6 +563,23 @@ public class GestorDeportes extends Gestor {
 		return partidos;
 	}
 
+	/**
+	 * Nombres de las competencias en curso donde está inscrito el equipo. Si se da un jugador,
+	 * solo cuentan aquellas en cuya nómina está (HU-A05 y HU-A06).
+	 */
+	private List<String> competenciasEnCursoDe(Equipo equipo, JugadorEquipo jugador) {
+		List<String> nombres = new ArrayList<String>();
+		for (Competencia competencia : club.getCompetencias()) {
+			ParticipanteCompetencia participante = competencia.getParticipanteDe(equipo);
+			if (participante != null && competencia.estaEnCurso()
+					&& (jugador == null || participante.estaEnNomina(jugador))) {
+				nombres.add(competencia.getNombre() + " " + competencia.getTemporada());
+			}
+		}
+		return nombres;
+	}
+
+	// El equipo no conoce sus partidos, por eso esto se busca en el club.
 	private boolean tieneCompromisosPendientes(Equipo equipo) {
 		for (Partido partido : club.getPartidosDe(equipo)) {
 			if (!partido.isJugado()) {

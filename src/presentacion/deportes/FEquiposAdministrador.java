@@ -64,6 +64,14 @@ public class FEquiposAdministrador extends FEquipos {
 		return entrenadores;
 	}
 
+	@Override
+	public void cambiarEquipo(Equipo equipo) {
+		super.cambiarEquipo(equipo);
+		if (this.pFormularios != null) {
+			this.pFormularios.cambiarEquipo(equipo);
+		}
+	}
+
 	// Acciones: llaman al gestor. Si algo se rechaza, la excepción llega al panel y él muestra el motivo
 
 	public Equipo crearEquipo(String nombre, DeporteEquipo deporte, Categoria categoria, int cupo)

@@ -65,6 +65,11 @@ public class EstadisticaFutbol extends Estadistica {
 	}
 
 	@Override
+	public int getCantidadDatos() {
+		return DATOS.length;
+	}
+
+	@Override
 	public int getDato(int indice) {
 		if (indice == 0) {
 			return goles;

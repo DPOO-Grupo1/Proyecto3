@@ -116,6 +116,18 @@ public class Competencia {
 	}
 
 	// Partidos
+	/**
+	 * Una competencia está en curso mientras tenga partidos programados sin jugar (HU-A05 y HU-A06).
+	 */
+	public boolean estaEnCurso() {
+		for (PartidoCompetencia partido : partidos) {
+			if (!partido.isJugado()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public List<PartidoCompetencia> getPartidos() {
 		return partidos;
 	}

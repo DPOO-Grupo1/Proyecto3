@@ -11,6 +11,10 @@ import org.junit.jupiter.api.Test;
 import modelo.partidos.EstadisticaBaloncesto;
 import modelo.partidos.EstadisticaFutbol;
 import modelo.usuarios.Socio;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Pruebas unitarias de las reglas de DeporteEquipo y Categoria.
@@ -56,5 +60,29 @@ public class DeporteYCategoriaTest {
 
 		assertTrue(sub17.admite(socio, LocalDate.of(2026, 11, 1)));
 		assertFalse(sub17.admite(socio, LocalDate.of(2027, 2, 1)));
+	}
+
+	// Banco oficial
+
+	@Test
+	public void huT06EnVoleibolSoloSirven3a0_3a1Y3a2() {
+		assertNull(voleibol.motivoMarcadorInvalido(3, 2));
+		assertNull(voleibol.motivoMarcadorInvalido(0, 3));
+		assertNotNull(voleibol.motivoMarcadorInvalido(2, 1));
+		assertNotNull(voleibol.motivoMarcadorInvalido(4, 1));
+		assertNotNull(voleibol.motivoMarcadorInvalido(3, 3));
+		assertNull(futbol.motivoMarcadorInvalido(1, 1), "en fútbol el empate sí vale");
+		assertNotNull(futbol.motivoMarcadorInvalido(-1, 0));
+	}
+
+	@Test
+	public void huA04CadaDeporteTieneSusPosiciones() {
+		assertTrue(futbol.admitePosicion("cualquiera"), "sin posiciones definidas no se revisa");
+		List<String> posiciones = new ArrayList<String>();
+		posiciones.add("arquero");
+		posiciones.add("defensa");
+		futbol.setPosiciones(posiciones);
+		assertTrue(futbol.admitePosicion("Defensa"));
+		assertFalse(futbol.admitePosicion("líbero"));
 	}
 }

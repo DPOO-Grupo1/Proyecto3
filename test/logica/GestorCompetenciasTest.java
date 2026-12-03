@@ -32,6 +32,8 @@ import modelo.deportes.Suspension;
 import modelo.partidos.EstadisticaBaloncesto;
 import modelo.partidos.EstadisticaFutbol;
 import modelo.partidos.PartidoCompetencia;
+import modelo.usuarios.Entrenador;
+import excepciones.EstadoInvalidoException;
 
 /**
  * Pruebas de integración de competencias externas: RF2, RF25, RF26 y RF27.
@@ -47,7 +49,28 @@ public class GestorCompetenciasTest {
 	@BeforeEach
 	public void setUp() {
 		datos = new ClubDePruebaDeportes();
+		// Hoy es una semana después de FECHA: los partidos de FECHA y de la semana siguiente ya se disputaron
+		datos.club.setFechaActual(FECHA.plusDays(7));
 		gestor = new GestorCompetencias(datos.club);
+	}
+
+	/**
+	 * Alinea a los jugadores de la nómina de los equipos del club que juegan el partido (HU-T05).
+	 */
+	private void alinearNomina(PartidoCompetencia partido) throws Exception {
+		GestorDeportes deportes = new GestorDeportes(datos.club);
+		ParticipanteCompetencia[] lados = { partido.getLocal(), partido.getVisitante() };
+		for (ParticipanteCompetencia lado : lados) {
+			if (lado instanceof EquipoInscrito) {
+				List<JugadorEquipo> jugadores = new ArrayList<JugadorEquipo>();
+				for (JugadorEquipo jugador : lado.getNomina()) {
+					if (jugador.estaHabilitadoPara(partido)) {
+						jugadores.add(jugador);
+					}
+				}
+				deportes.definirAlineacion(datos.admin, partido, ((EquipoInscrito) lado).getEquipo(), jugadores);
+			}
+		}
 	}
 
 	private List<Integer> numeros(int desde, int hasta) {
@@ -73,7 +96,8 @@ public class GestorCompetenciasTest {
 	private PartidoCompetencia jugar(Competencia competencia, String local, String visitante, int golesLocal,
 			int golesVisitante) throws Exception {
 		PartidoCompetencia partido = gestor.programarPartido(datos.admin, competencia, local, visitante, FECHA,
-				"Cancha 1", "Fecha");
+				"Cancha 1", "Fecha", datos.e1);
+		alinearNomina(partido);
 		gestor.registrarResultado(datos.admin, partido, golesLocal, golesVisitante);
 		return partido;
 	}
@@ -165,9 +189,9 @@ public class GestorCompetenciasTest {
 		assertTrue(externo.isJugado());
 		assertEquals(1, liga.getPartidos().size());
 		assertThrows(ReglaDeportivaException.class,
-				() -> gestor.programarPartido(datos.admin, liga, "Andes", "Andes", FECHA, "Cancha 1", "Fecha"));
+				() -> gestor.programarPartido(datos.admin, liga, "Andes", "Andes", FECHA, "Cancha 1", "Fecha", datos.e1));
 		assertThrows(NoEncontradoException.class,
-				() -> gestor.programarPartido(datos.admin, liga, "Andes", "Rosario", FECHA, "Cancha 1", "Fecha"));
+				() -> gestor.programarPartido(datos.admin, liga, "Andes", "Rosario", FECHA, "Cancha 1", "Fecha", datos.e1));
 	}
 
 	@Test
@@ -177,6 +201,7 @@ public class GestorCompetenciasTest {
 		JugadorEquipo a1 = datos.jugador(datos.aguilas, 1);
 		JugadorEquipo a8 = datos.jugador(datos.aguilas, 8);
 
+		// a8 no está en la nómina, así que no pudo ser alineado
 		assertThrows(JugadorNoHabilitadoException.class,
 				() -> gestor.registrarEstadistica(datos.admin, partido, a8, new EstadisticaFutbol(a8, 1, 0, 0, 0)));
 		assertThrows(ReglaDeportivaException.class,
@@ -199,7 +224,7 @@ public class GestorCompetenciasTest {
 		Suspension suspension = a1.getSuspensionPendiente();
 		assertEquals(Suspension.MOTIVO_ACUMULACION, suspension.getMotivo());
 		PartidoCompetencia tercero = gestor.programarPartido(datos.admin, liga, "Águilas FC", "Javeriana", FECHA,
-				"Cancha 1", "Fecha");
+				"Cancha 1", "Fecha", datos.e1);
 		assertTrue(!a1.estaHabilitadoPara(tercero));
 		// Un partido interno es otro contexto: ahí sí puede jugar
 		GestorDeportes deportes = new GestorDeportes(datos.club);
@@ -286,10 +311,10 @@ public class GestorCompetenciasTest {
 		LocalDate segunda = FECHA.plusDays(7);
 		// Se programan en desorden para revisar que las fechas salgan ordenadas
 		PartidoCompetencia empate = gestor.programarPartido(datos.admin, liga, "Javeriana", "Águilas FC", segunda,
-				"Cancha 2", "Fecha 2");
+				"Cancha 2", "Fecha 2", datos.e1);
 		gestor.registrarResultado(datos.admin, empate, 1, 1);
 		jugar(liga, "Águilas FC", "Andes", 2, 0);
-		gestor.programarPartido(datos.admin, liga, "Andes", "Javeriana", segunda.plusDays(7), "Cancha 3", "Fecha 3");
+		gestor.programarPartido(datos.admin, liga, "Andes", "Javeriana", segunda.plusDays(7), "Cancha 3", "Fecha 3", datos.e1);
 
 		Map<String, Map<String, Integer>> evolucion = gestor.consultarEvolucionPuntos(datos.admin, liga);
 
@@ -302,5 +327,53 @@ public class GestorCompetenciasTest {
 		assertEquals(0, evolucion.get("Javeriana").get(FECHA.toString()));
 		assertEquals(1, evolucion.get("Javeriana").get(segunda.toString()));
 		assertEquals(0, evolucion.get("Andes").get(segunda.toString()));
+	}
+
+	// Banco oficial de historias de usuario
+
+	@Test
+	public void huA17RechazaUnaCompetenciaConDatosFaltantes() {
+		assertThrows(DatoInvalidoException.class, () -> gestor.crearCompetencia(datos.admin, "", "Liga Bogotá", 2026,
+				datos.futbol, datos.mayores, 7, 2, new Liga(false)));
+		assertThrows(DatoInvalidoException.class, () -> gestor.crearCompetencia(datos.admin, "Liga", " ", 2026,
+				datos.futbol, datos.mayores, 7, 2, new Liga(false)));
+	}
+
+	@Test
+	public void huA19ElPartidoOficialDelClubNecesitaEntrenadorResponsableYEscenario() throws Exception {
+		Competencia liga = crearLigaConParticipantes();
+
+		assertThrows(DatoInvalidoException.class, () -> gestor.programarPartido(datos.admin, liga, "Águilas FC",
+				"Andes", FECHA, "Cancha 1", "Fecha 1", null));
+		assertThrows(DatoInvalidoException.class, () -> gestor.programarPartido(datos.admin, liga, "Águilas FC",
+				"Andes", FECHA, " ", "Fecha 1", datos.e1));
+		assertTrue(liga.getPartidos().isEmpty());
+
+		PartidoCompetencia partido = gestor.programarPartido(datos.admin, liga, "Águilas FC", "Andes", FECHA,
+				"Cancha 1", "Fecha 1", datos.e1);
+		assertSame(datos.e1, partido.getEntrenador());
+		// Entre dos rivales externos no hace falta responsable
+		assertNull(gestor.programarPartido(datos.admin, liga, "Andes", "Javeriana", FECHA, "Cancha 2", "Fecha 1", null)
+				.getEntrenador());
+	}
+
+	@Test
+	public void huT09ElResultadoOficialLoRegistraElEntrenadorResponsable() throws Exception {
+		Entrenador otro = new Entrenador("e9", "pass", "Otro", "Entrenador", 9);
+		datos.club.agregarUsuario(otro);
+		Competencia liga = crearLigaConParticipantes();
+		PartidoCompetencia partido = gestor.programarPartido(datos.admin, liga, "Águilas FC", "Andes", FECHA,
+				"Cancha 1", "Fecha 1", datos.e1);
+
+		assertThrows(PermisoDenegadoException.class, () -> gestor.registrarResultado(otro, partido, 1, 0));
+		assertThrows(PermisoDenegadoException.class,
+				() -> gestor.registrarResultado(datos.jugador(datos.aguilas, 1).getSocio(), partido, 1, 0));
+		gestor.registrarResultado(datos.e1, partido, 3, 0);
+		assertEquals(3, gestor.consultarTabla(datos.e1, liga, null).get(0).getPuntos());
+
+		// Un partido de una fecha futura todavía no se puede registrar
+		PartidoCompetencia futuro = gestor.programarPartido(datos.admin, liga, "Javeriana", "Águilas FC",
+				FECHA.plusDays(14), "Cancha 1", "Fecha 3", datos.e1);
+		assertThrows(EstadoInvalidoException.class, () -> gestor.registrarResultado(datos.e1, futuro, 0, 0));
 	}
 }

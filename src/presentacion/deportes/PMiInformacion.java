@@ -2,6 +2,7 @@ package presentacion.deportes;
 
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.util.Map;
 import java.util.Observable;
 import java.util.Observer;
 
@@ -19,7 +20,8 @@ import modelo.deportes.JugadorEquipo;
 import modelo.partidos.Partido;
 
 /**
- * Información deportiva del socio: los equipos donde juega y los partidos del equipo seleccionado.
+ * Información deportiva del socio (HU-S10): los equipos donde juega y, del seleccionado, sus partidos,
+ * el resumen de resultados y las estadísticas acumuladas del socio.
  */
 @SuppressWarnings({ "serial", "deprecation" })
 public class PMiInformacion extends JPanel implements Observer, ListSelectionListener {
@@ -29,12 +31,13 @@ public class PMiInformacion extends JPanel implements Observer, ListSelectionLis
 	private DefaultListModel<JugadorEquipo> mEquipos;
 	private JList<JugadorEquipo> liEquipos;
 	private DefaultListModel<String> mPartidos;
+	private DefaultListModel<String> mResumen;
 
 	public PMiInformacion(FDeportesSocio ventana) {
 		this.ventana = ventana;
-		this.setLayout(new GridLayout(2, 1, 0, 5));
+		this.setLayout(new GridLayout(3, 1, 0, 5));
 		this.setBorder(BorderFactory.createTitledBorder("Mi información deportiva"));
-		this.setPreferredSize(new Dimension(320, 400));
+		this.setPreferredSize(new Dimension(340, 480));
 
 		this.mEquipos = new DefaultListModel<JugadorEquipo>();
 		this.liEquipos = new JList<JugadorEquipo>(this.mEquipos);
@@ -48,6 +51,11 @@ public class PMiInformacion extends JPanel implements Observer, ListSelectionLis
 		JScrollPane sPartidos = new JScrollPane(new JList<String>(this.mPartidos));
 		sPartidos.setBorder(BorderFactory.createTitledBorder("Partidos del equipo seleccionado"));
 		this.add(sPartidos);
+
+		this.mResumen = new DefaultListModel<String>();
+		JScrollPane sResumen = new JScrollPane(new JList<String>(this.mResumen));
+		sResumen.setBorder(BorderFactory.createTitledBorder("Resultados del equipo y mis estadísticas"));
+		this.add(sResumen);
 	}
 
 	public void actualizar() {
@@ -72,11 +80,13 @@ public class PMiInformacion extends JPanel implements Observer, ListSelectionLis
 
 	private void mostrarPartidos() {
 		this.mPartidos.clear();
+		this.mResumen.clear();
 		JugadorEquipo participacion = this.liEquipos.getSelectedValue();
 		if (participacion == null) {
 			this.mPartidos.addElement("(no pertenece a ningún equipo)");
 			return;
 		}
+		this.mostrarResumen(participacion);
 		try {
 			for (Partido partido : this.ventana.consultarPartidosDe(participacion)) {
 				this.mPartidos.addElement(partido.toString());
@@ -87,6 +97,26 @@ public class PMiInformacion extends JPanel implements Observer, ListSelectionLis
 		}
 		if (this.mPartidos.isEmpty()) {
 			this.mPartidos.addElement("(el equipo no tiene partidos)");
+		}
+	}
+
+	private void mostrarResumen(JugadorEquipo participacion) {
+		try {
+			Map<String, Integer> resumen = this.ventana.consultarResumenEquipo(participacion);
+			if (resumen.get("Partidos jugados") == 0) {
+				this.mResumen.addElement("El equipo no tiene partidos jugados (todo en 0)");
+			}
+			for (String dato : resumen.keySet()) {
+				this.mResumen.addElement(dato + ": " + resumen.get(dato));
+			}
+			Map<String, Integer> mias = this.ventana.consultarMisEstadisticas(participacion);
+			String texto = "Mis estadísticas:";
+			for (String dato : mias.keySet()) {
+				texto += " " + dato + " " + mias.get(dato) + ".";
+			}
+			this.mResumen.addElement(texto);
+		} catch (PermisoDenegadoException e) {
+			this.mResumen.addElement(e.getMessage());
 		}
 	}
 

@@ -1,4 +1,78 @@
 {
+  "existencias": [
+    {
+      "ubicacion": "Tienda",
+      "producto": "Camiseta del club",
+      "cantidad": 20
+    },
+    {
+      "ubicacion": "Tienda",
+      "producto": "Balón de fútbol",
+      "cantidad": 10
+    },
+    {
+      "ubicacion": "Tienda",
+      "producto": "Raqueta de tenis",
+      "cantidad": 5
+    },
+    {
+      "ubicacion": "Cafetería",
+      "producto": "Café americano",
+      "cantidad": 40
+    },
+    {
+      "ubicacion": "Cafetería",
+      "producto": "Chocolate",
+      "cantidad": 25
+    },
+    {
+      "ubicacion": "Cafetería",
+      "producto": "Limonada",
+      "cantidad": 30
+    },
+    {
+      "ubicacion": "Cafetería",
+      "producto": "Agua",
+      "cantidad": 50
+    },
+    {
+      "ubicacion": "Cafetería",
+      "producto": "Mix de frutos secos",
+      "cantidad": 15
+    },
+    {
+      "ubicacion": "Cafetería",
+      "producto": "Galleta de avena",
+      "cantidad": 20
+    },
+    {
+      "ubicacion": "Cafetería",
+      "producto": "Fruta picada",
+      "cantidad": 12
+    },
+    {
+      "ubicacion": "Bodega",
+      "producto": "Camiseta del club",
+      "cantidad": 30
+    },
+    {
+      "ubicacion": "Bodega",
+      "producto": "Balón de fútbol",
+      "cantidad": 8
+    },
+    {
+      "ubicacion": "Bodega",
+      "producto": "Agua",
+      "cantidad": 100
+    },
+    {
+      "ubicacion": "Bodega",
+      "producto": "Galleta de avena",
+      "cantidad": 40
+    }
+  ],
+  "mensualidades": [],
+  "ventas": [],
   "ubicaciones": [
     "Tienda",
     "Cafetería",
@@ -6,169 +80,93 @@
   ],
   "productos": [
     {
-      "tipo": "ARTICULO",
-      "nombre": "Camiseta del club",
       "precio": 45000,
-      "categoria": "ropa"
+      "tipo": "ARTICULO",
+      "categoria": "ropa",
+      "nombre": "Camiseta del club"
     },
     {
-      "tipo": "ARTICULO",
-      "nombre": "Balón de fútbol",
       "precio": 80000,
-      "categoria": "implementos"
-    },
-    {
       "tipo": "ARTICULO",
-      "nombre": "Raqueta de tenis",
+      "categoria": "implementos",
+      "nombre": "Balón de fútbol"
+    },
+    {
       "precio": 160000,
-      "categoria": "implementos"
+      "tipo": "ARTICULO",
+      "categoria": "implementos",
+      "nombre": "Raqueta de tenis"
     },
     {
-      "tipo": "BEBIDA",
-      "nombre": "Café americano",
       "precio": 3500,
+      "tipo": "BEBIDA",
+      "tamanio": 250,
       "temperatura": "CALIENTE",
-      "tamanio": 250
+      "nombre": "Café americano"
     },
     {
-      "tipo": "BEBIDA",
-      "nombre": "Chocolate",
       "precio": 4500,
+      "tipo": "BEBIDA",
+      "tamanio": 300,
       "temperatura": "CALIENTE",
-      "tamanio": 300
+      "nombre": "Chocolate"
     },
     {
-      "tipo": "BEBIDA",
-      "nombre": "Limonada",
       "precio": 5000,
-      "temperatura": "FRIA",
-      "tamanio": 400
-    },
-    {
       "tipo": "BEBIDA",
-      "nombre": "Agua",
-      "precio": 2500,
+      "tamanio": 400,
       "temperatura": "FRIA",
-      "tamanio": 500
+      "nombre": "Limonada"
     },
     {
-      "tipo": "SNACK",
-      "nombre": "Mix de frutos secos",
+      "precio": 2500,
+      "tipo": "BEBIDA",
+      "tamanio": 500,
+      "temperatura": "FRIA",
+      "nombre": "Agua"
+    },
+    {
       "precio": 6000,
+      "tipo": "SNACK",
       "alergenos": [
         "maní",
         "almendras"
-      ]
+      ],
+      "nombre": "Mix de frutos secos"
     },
     {
-      "tipo": "SNACK",
-      "nombre": "Galleta de avena",
       "precio": 4000,
-      "alergenos": [
-        "gluten"
-      ]
-    },
-    {
       "tipo": "SNACK",
-      "nombre": "Fruta picada",
+      "alergenos": ["gluten"],
+      "nombre": "Galleta de avena"
+    },
+    {
       "precio": 5000,
-      "alergenos": []
-    }
-  ],
-  "existencias": [
-    {
-      "producto": "Camiseta del club",
-      "ubicacion": "Tienda",
-      "cantidad": 20
-    },
-    {
-      "producto": "Balón de fútbol",
-      "ubicacion": "Tienda",
-      "cantidad": 10
-    },
-    {
-      "producto": "Raqueta de tenis",
-      "ubicacion": "Tienda",
-      "cantidad": 5
-    },
-    {
-      "producto": "Café americano",
-      "ubicacion": "Cafetería",
-      "cantidad": 40
-    },
-    {
-      "producto": "Chocolate",
-      "ubicacion": "Cafetería",
-      "cantidad": 25
-    },
-    {
-      "producto": "Limonada",
-      "ubicacion": "Cafetería",
-      "cantidad": 30
-    },
-    {
-      "producto": "Agua",
-      "ubicacion": "Cafetería",
-      "cantidad": 50
-    },
-    {
-      "producto": "Mix de frutos secos",
-      "ubicacion": "Cafetería",
-      "cantidad": 15
-    },
-    {
-      "producto": "Galleta de avena",
-      "ubicacion": "Cafetería",
-      "cantidad": 20
-    },
-    {
-      "producto": "Fruta picada",
-      "ubicacion": "Cafetería",
-      "cantidad": 12
-    },
-    {
-      "producto": "Camiseta del club",
-      "ubicacion": "Bodega",
-      "cantidad": 30
-    },
-    {
-      "producto": "Balón de fútbol",
-      "ubicacion": "Bodega",
-      "cantidad": 8
-    },
-    {
-      "producto": "Agua",
-      "ubicacion": "Bodega",
-      "cantidad": 100
-    },
-    {
-      "producto": "Galleta de avena",
-      "ubicacion": "Bodega",
-      "cantidad": 40
+      "tipo": "SNACK",
+      "alergenos": [],
+      "nombre": "Fruta picada"
     }
   ],
   "codigos": [
     {
+      "empleado": 1,
       "id": 1,
-      "empleado": 1,
       "activo": true
     },
     {
-      "id": 2,
       "empleado": 2,
+      "id": 2,
       "activo": true
     },
     {
-      "id": 3,
       "empleado": 3,
+      "id": 3,
       "activo": true
     },
     {
-      "id": 4,
       "empleado": 1,
+      "id": 4,
       "activo": false
     }
-  ],
-  "ventas": [],
-  "mensualidades": []
+  ]
 }

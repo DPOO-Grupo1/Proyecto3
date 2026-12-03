@@ -10,6 +10,7 @@ import excepciones.ClubException;
 import modelo.competencias.Competencia;
 import modelo.competencias.EquipoExterno;
 import modelo.competencias.EquipoInscrito;
+import modelo.competencias.ParticipanteCompetencia;
 import modelo.competencias.Formato;
 import modelo.deportes.Categoria;
 import modelo.deportes.DeporteEquipo;
@@ -17,10 +18,13 @@ import modelo.deportes.Equipo;
 import modelo.deportes.JugadorEquipo;
 import modelo.partidos.Estadistica;
 import modelo.partidos.PartidoCompetencia;
+import modelo.usuarios.Entrenador;
+import modelo.usuarios.Usuario;
 
 /**
- * Competencias externas del administrador (HU-A17 a HU-A19 y el registro de resultados y estadísticas):
- * además de consultar, crea competencias, agrega rivales, inscribe equipos y programa partidos.
+ * Competencias externas del administrador (HU-A17 a HU-A19, y alineación, resultados y estadísticas de
+ * HU-T05, HU-T07 y HU-T09): además de consultar, crea competencias, agrega rivales, inscribe equipos
+ * y programa partidos con su entrenador responsable.
  */
 @SuppressWarnings("serial")
 public class FCompetenciasAdministrador extends FConsultaCompetencias {
@@ -66,14 +70,41 @@ public class FCompetenciasAdministrador extends FConsultaCompetencias {
 		return candidatos;
 	}
 
+	public List<Entrenador> getEntrenadores() {
+		List<Entrenador> entrenadores = new ArrayList<Entrenador>();
+		for (Usuario usuario : this.controlador.getClub().getUsuarios()) {
+			if (usuario instanceof Entrenador) {
+				entrenadores.add((Entrenador) usuario);
+			}
+		}
+		return entrenadores;
+	}
+
 	/**
-	 * Jugadores de las nóminas de los dos equipos que pueden jugar el partido.
+	 * Los equipos del club que juegan el partido (los rivales externos no tienen alineación).
 	 */
-	public List<JugadorEquipo> getJugadoresHabilitados(PartidoCompetencia partido) {
-		List<JugadorEquipo> nomina = new ArrayList<JugadorEquipo>();
-		nomina.addAll(partido.getLocal().getNomina());
-		nomina.addAll(partido.getVisitante().getNomina());
-		return PEstadistica.habilitados(nomina, partido);
+	public List<Equipo> getEquiposDelClubEn(PartidoCompetencia partido) {
+		List<Equipo> equipos = new ArrayList<Equipo>();
+		ParticipanteCompetencia[] lados = { partido.getLocal(), partido.getVisitante() };
+		for (ParticipanteCompetencia lado : lados) {
+			if (lado instanceof EquipoInscrito) {
+				equipos.add(((EquipoInscrito) lado).getEquipo());
+			}
+		}
+		return equipos;
+	}
+
+	/**
+	 * Jugadores alineados que todavía no tienen estadística en el partido.
+	 */
+	public List<JugadorEquipo> getJugadoresParaEstadistica(PartidoCompetencia partido) {
+		List<JugadorEquipo> jugadores = new ArrayList<JugadorEquipo>();
+		for (JugadorEquipo jugador : partido.getAlineados()) {
+			if (!partido.tieneEstadisticaDe(jugador)) {
+				jugadores.add(jugador);
+			}
+		}
+		return jugadores;
 	}
 
 	// Acciones
@@ -99,9 +130,15 @@ public class FCompetenciasAdministrador extends FConsultaCompetencias {
 	}
 
 	public PartidoCompetencia programarPartido(Competencia competencia, String local, String visitante,
-			LocalDate fecha, String escenario, String fase) throws ClubException {
+			LocalDate fecha, String escenario, String fase, Entrenador responsable) throws ClubException {
 		return this.gestorCompetencias.programarPartido(this.controlador.getUsuario(), competencia, local, visitante,
-				fecha, escenario, fase);
+				fecha, escenario, fase, responsable);
+	}
+
+	public void definirAlineacion(PartidoCompetencia partido, Equipo equipo, List<JugadorEquipo> jugadores)
+			throws ClubException {
+		this.controlador.getGestorDeportes().definirAlineacion(this.controlador.getUsuario(), partido, equipo,
+				jugadores);
 	}
 
 	public void registrarResultado(PartidoCompetencia partido, int local, int visitante) throws ClubException {

@@ -21,6 +21,7 @@
     ],
     "jugado": true,
     "marcadorVisitante": 0,
+    "entrenador": null,
     "suspensiones": [
       {
         "cumplidaEn": null,
@@ -39,6 +40,7 @@
     "visitante": "Halcones FC",
     "marcadorLocal": 1,
     "id": 1,
+    "alineacion": [],
     "local": "Lobos FC"
   }],
   "categorias": [
@@ -62,6 +64,13 @@
     {
       "puntosDerrota": 0,
       "admiteEmpate": true,
+      "posiciones": [
+        "arquero",
+        "defensa",
+        "medio",
+        "volante",
+        "delantero"
+      ],
       "puntosEmpate": 1,
       "minimoHabilitados": 7,
       "marcadorPorSets": false,
@@ -71,20 +80,34 @@
     {
       "puntosDerrota": 0,
       "admiteEmpate": false,
+      "posiciones": [
+        "base",
+        "escolta",
+        "alero",
+        "ala-pívot",
+        "pívot"
+      ],
       "puntosEmpate": 0,
       "minimoHabilitados": 5,
       "marcadorPorSets": false,
       "nombre": "Baloncesto",
-      "puntosVictoria": 2
+      "puntosVictoria": 3
     },
     {
       "puntosDerrota": 0,
       "admiteEmpate": false,
+      "posiciones": [
+        "armador",
+        "opuesto",
+        "central",
+        "receptor",
+        "líbero"
+      ],
       "puntosEmpate": 0,
       "minimoHabilitados": 6,
       "marcadorPorSets": true,
       "nombre": "Voleibol",
-      "puntosVictoria": 2
+      "puntosVictoria": 3
     }
   ],
   "equipos": [
@@ -299,73 +322,73 @@
       "categoria": "Mayores",
       "jugadores": [
         {
-          "posicion": "campo",
+          "posicion": "arquero",
           "socioID": "L1",
           "numero": 1,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "defensa",
           "socioID": "L2",
           "numero": 2,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "defensa",
           "socioID": "L3",
           "numero": 3,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "defensa",
           "socioID": "L4",
           "numero": 4,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "defensa",
           "socioID": "L5",
           "numero": 5,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "volante",
           "socioID": "L6",
           "numero": 6,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "volante",
           "socioID": "L7",
           "numero": 7,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "volante",
           "socioID": "L8",
           "numero": 8,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "volante",
           "socioID": "L9",
           "numero": 9,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "delantero",
           "socioID": "L10",
           "numero": 10,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "delantero",
           "socioID": "L11",
           "numero": 11,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "delantero",
           "socioID": "L12",
           "numero": 12,
           "activo": true
@@ -381,37 +404,37 @@
       "categoria": "Mayores",
       "jugadores": [
         {
-          "posicion": "campo",
+          "posicion": "armador",
           "socioID": "V1",
           "numero": 1,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "opuesto",
           "socioID": "V2",
           "numero": 2,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "central",
           "socioID": "V3",
           "numero": 3,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "receptor",
           "socioID": "V4",
           "numero": 4,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "receptor",
           "socioID": "V5",
           "numero": 5,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "líbero",
           "socioID": "V6",
           "numero": 6,
           "activo": true
@@ -427,37 +450,37 @@
       "categoria": "Mayores",
       "jugadores": [
         {
-          "posicion": "campo",
+          "posicion": "armador",
           "socioID": "V7",
           "numero": 7,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "opuesto",
           "socioID": "V8",
           "numero": 8,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "central",
           "socioID": "V9",
           "numero": 9,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "receptor",
           "socioID": "V10",
           "numero": 10,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "receptor",
           "socioID": "V11",
           "numero": 11,
           "activo": true
         },
         {
-          "posicion": "campo",
+          "posicion": "líbero",
           "socioID": "V12",
           "numero": 12,
           "activo": true

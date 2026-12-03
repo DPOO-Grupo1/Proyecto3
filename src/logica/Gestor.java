@@ -2,7 +2,13 @@ package logica;
 
 import java.util.Observable;
 
+import excepciones.DatoInvalidoException;
+import excepciones.EstadoInvalidoException;
+import excepciones.JugadorNoHabilitadoException;
 import excepciones.PermisoDenegadoException;
+import modelo.deportes.JugadorEquipo;
+import modelo.partidos.Estadistica;
+import modelo.partidos.Partido;
 import modelo.usuarios.Administrador;
 import modelo.usuarios.Entrenador;
 import modelo.usuarios.Socio;
@@ -48,6 +54,37 @@ public abstract class Gestor extends Observable {
 	protected void notificar(String cambio) {
 		setChanged();
 		notifyObservers(cambio);
+	}
+
+	// Reglas de partidos que comparten GestorDeportes y GestorCompetencias
+
+	/**
+	 * HU-T06 y HU-T09: el resultado se registra el día del partido o después, no antes.
+	 */
+	protected void verificarYaDisputado(Partido partido) throws EstadoInvalidoException {
+		if (partido.getFecha().isAfter(club.getFechaActual())) {
+			throw new EstadoInvalidoException("El partido #" + partido.getId() + " es el " + partido.getFecha()
+					+ " y todavía no se ha disputado");
+		}
+	}
+
+	/**
+	 * HU-T07: la estadística va en un partido que ya terminó, para un jugador alineado y sin datos negativos.
+	 */
+	protected void verificarEstadistica(Partido partido, JugadorEquipo jugador, Estadistica estadistica)
+			throws EstadoInvalidoException, JugadorNoHabilitadoException, DatoInvalidoException {
+		if (!partido.isJugado()) {
+			throw new EstadoInvalidoException("Primero se registra el resultado del partido #" + partido.getId());
+		}
+		if (!partido.estaAlineado(jugador)) {
+			throw new JugadorNoHabilitadoException(jugador.getSocio().getNombreCompleto()
+					+ " no fue alineado en el partido #" + partido.getId());
+		}
+		for (int i = 0; i < estadistica.getCantidadDatos(); i++) {
+			if (estadistica.getDato(i) < 0) {
+				throw new DatoInvalidoException("Los datos de la estadística no pueden ser negativos");
+			}
+		}
 	}
 
 	private String nombreDe(Usuario quien) {

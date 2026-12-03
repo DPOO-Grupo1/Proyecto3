@@ -28,6 +28,8 @@ import modelo.deportes.Suspension;
 import modelo.partidos.Estadistica;
 import modelo.partidos.EstadisticaFutbol;
 import modelo.partidos.PartidoCompetencia;
+import modelo.usuarios.Administrador;
+import modelo.usuarios.Entrenador;
 import modelo.usuarios.Usuario;
 
 /**
@@ -51,6 +53,9 @@ public class GestorCompetencias extends Gestor {
 			throws PermisoDenegadoException, DuplicadoException, DatoInvalidoException {
 		verificarAdministrador(quien);
 
+		if (vacio(nombre) || vacio(entidad) || deporte == null || categoria == null || formato == null) {
+			throw new DatoInvalidoException("Faltan datos de la competencia: nombre, entidad, deporte, categoría y formato");
+		}
 		if (club.existeCompetencia(nombre, temporada)) {
 			throw new DuplicadoException("Ya existe la competencia '" + nombre + "' en la temporada " + temporada);
 		}
@@ -73,6 +78,9 @@ public class GestorCompetencias extends Gestor {
 			String grupo) throws PermisoDenegadoException, DuplicadoException, DatoInvalidoException {
 		verificarAdministrador(quien);
 
+		if (vacio(nombre) || vacio(institucion)) {
+			throw new DatoInvalidoException("Faltan el nombre o la institución del rival");
+		}
 		if (competencia.tieneParticipante(nombre)) {
 			throw new DuplicadoException("'" + nombre + "' ya participa en " + competencia.getNombre());
 		}
@@ -146,8 +154,8 @@ public class GestorCompetencias extends Gestor {
 	 * Puede ser entre dos rivales externos.
 	 */
 	public PartidoCompetencia programarPartido(Usuario quien, Competencia competencia, String nombreLocal,
-			String nombreVisitante, LocalDate fecha, String escenario, String fase)
-			throws PermisoDenegadoException, NoEncontradoException, ReglaDeportivaException {
+			String nombreVisitante, LocalDate fecha, String escenario, String fase, Entrenador responsable)
+			throws PermisoDenegadoException, NoEncontradoException, ReglaDeportivaException, DatoInvalidoException {
 		verificarAdministrador(quien);
 
 		ParticipanteCompetencia local = competencia.buscarParticipante(nombreLocal);
@@ -156,9 +164,18 @@ public class GestorCompetencias extends Gestor {
 		if (local == visitante) {
 			throw new ReglaDeportivaException("Un partido enfrenta a dos participantes distintos");
 		}
+		if (fecha == null || vacio(escenario)) {
+			throw new DatoInvalidoException("Faltan la fecha o el escenario del partido");
+		}
+		// HU-A19: si juega un equipo del club, el partido necesita un entrenador responsable
+		boolean juegaElClub = local instanceof EquipoInscrito || visitante instanceof EquipoInscrito;
+		if (juegaElClub && responsable == null) {
+			throw new DatoInvalidoException("Falta el entrenador responsable del partido");
+		}
 
 		PartidoCompetencia partido = new PartidoCompetencia(club.siguienteIdPartido(), fecha, competencia, local,
 				visitante, escenario, fase);
+		partido.setEntrenador(responsable);
 		competencia.agregarPartido(partido);
 		notificar("programarPartido");
 		return partido;
@@ -172,17 +189,18 @@ public class GestorCompetencias extends Gestor {
 	public void registrarResultado(Usuario quien, PartidoCompetencia partido, int local, int visitante)
 			throws PermisoDenegadoException, EstadoInvalidoException, DatoInvalidoException,
 			ReglaDeportivaException {
-		verificarAdministrador(quien);
+		verificarAdministradorOResponsable(quien, partido);
 
 		if (partido.isJugado()) {
 			throw new EstadoInvalidoException("El resultado del partido #" + partido.getId() + " ya fue registrado");
 		}
+		verificarYaDisputado(partido);
 		if (local < 0 || visitante < 0) {
 			throw new DatoInvalidoException("El marcador no admite valores negativos");
 		}
-		DeporteEquipo deporte = partido.getCompetencia().getDeporte();
-		if (local == visitante && !deporte.isAdmiteEmpate()) {
-			throw new ReglaDeportivaException("En " + deporte.getNombre() + " no hay empates");
+		String motivo = partido.getCompetencia().getDeporte().motivoMarcadorInvalido(local, visitante);
+		if (motivo != null) {
+			throw new ReglaDeportivaException(motivo);
 		}
 
 		partido.registrarResultado(local, visitante);
@@ -197,12 +215,13 @@ public class GestorCompetencias extends Gestor {
 	 */
 	public void registrarEstadistica(Usuario quien, PartidoCompetencia partido, JugadorEquipo jugador,
 			Estadistica estadistica) throws PermisoDenegadoException, DatoInvalidoException,
-			ReglaDeportivaException, JugadorNoHabilitadoException, DuplicadoException {
-		verificarAdministrador(quien);
+			ReglaDeportivaException, JugadorNoHabilitadoException, DuplicadoException, EstadoInvalidoException {
+		verificarAdministradorOResponsable(quien, partido);
 
 		if (estadistica.getJugador() != jugador) {
 			throw new DatoInvalidoException("La estadística no corresponde a " + jugador.getSocio().getNombreCompleto());
 		}
+		verificarEstadistica(partido, jugador, estadistica);
 		ParticipanteCompetencia participante = partido.getParticipanteDe(jugador.getEquipo());
 		if (participante == null) {
 			throw new ReglaDeportivaException(jugador.getEquipo().getNombre() + " no juega el partido #" + partido.getId());
@@ -234,6 +253,22 @@ public class GestorCompetencias extends Gestor {
 			acumularAmarillas(competencia, jugador, partido);
 		}
 		notificar("registrarEstadistica");
+	}
+
+	// HU-T09: el resultado oficial lo registra el administrador o el entrenador responsable
+	private void verificarAdministradorOResponsable(Usuario quien, PartidoCompetencia partido)
+			throws PermisoDenegadoException {
+		if (quien instanceof Administrador) {
+			return;
+		}
+		if (quien == null || partido.getEntrenador() != quien) {
+			throw new PermisoDenegadoException("Solo el administrador o el entrenador responsable del partido #"
+					+ partido.getId() + " pueden registrar su resultado y sus estadísticas");
+		}
+	}
+
+	private boolean vacio(String texto) {
+		return texto == null || texto.trim().isEmpty();
 	}
 
 	// RF2: consultas

@@ -13,6 +13,10 @@
     "nombre": "Liga Distrital de Fútbol",
     "partidos": [
       {
+        "fase": "Fecha 1",
+        "marcadorVisitante": 1,
+        "alineacion": [],
+        "local": "Águilas FC",
         "escenario": "Cancha principal",
         "fecha": "2026-09-13",
         "estadisticas": [
@@ -42,15 +46,17 @@
           }
         ],
         "jugado": true,
-        "fase": "Fecha 1",
-        "marcadorVisitante": 1,
+        "entrenador": 1,
         "suspensiones": [],
         "visitante": "Deportivo Chapinero",
         "marcadorLocal": 2,
-        "id": 2,
-        "local": "Águilas FC"
+        "id": 2
       },
       {
+        "fase": "Fecha 1",
+        "marcadorVisitante": 0,
+        "alineacion": [],
+        "local": "Lobos FC",
         "escenario": "Cancha 2",
         "fecha": "2026-09-13",
         "estadisticas": [
@@ -72,8 +78,7 @@
           }
         ],
         "jugado": true,
-        "fase": "Fecha 1",
-        "marcadorVisitante": 0,
+        "entrenador": 1,
         "suspensiones": [{
           "cumplidaEn": 4,
           "motivo": "Roja directa",
@@ -82,10 +87,13 @@
         }],
         "visitante": "Atlético Usaquén",
         "marcadorLocal": 0,
-        "id": 3,
-        "local": "Lobos FC"
+        "id": 3
       },
       {
+        "fase": "Fecha 2",
+        "marcadorVisitante": 1,
+        "alineacion": [],
+        "local": "Águilas FC",
         "escenario": "Cancha principal",
         "fecha": "2026-09-27",
         "estadisticas": [
@@ -115,28 +123,32 @@
           }
         ],
         "jugado": true,
-        "fase": "Fecha 2",
-        "marcadorVisitante": 1,
+        "entrenador": 1,
         "suspensiones": [],
         "visitante": "Lobos FC",
         "marcadorLocal": 1,
-        "id": 4,
-        "local": "Águilas FC"
+        "id": 4
       },
       {
+        "fase": "Fecha 2",
+        "marcadorVisitante": 2,
+        "alineacion": [],
+        "local": "Atlético Usaquén",
         "escenario": "Estadio Usaquén",
         "fecha": "2026-09-27",
         "estadisticas": [],
         "jugado": true,
-        "fase": "Fecha 2",
-        "marcadorVisitante": 2,
+        "entrenador": null,
         "suspensiones": [],
         "visitante": "Deportivo Chapinero",
         "marcadorLocal": 2,
-        "id": 5,
-        "local": "Atlético Usaquén"
+        "id": 5
       },
       {
+        "fase": "Fecha 3",
+        "marcadorVisitante": 0,
+        "alineacion": [],
+        "local": "Águilas FC",
         "escenario": "Cancha principal",
         "fecha": "2026-10-11",
         "estadisticas": [
@@ -158,26 +170,26 @@
           }
         ],
         "jugado": true,
-        "fase": "Fecha 3",
-        "marcadorVisitante": 0,
+        "entrenador": 1,
         "suspensiones": [],
         "visitante": "Atlético Usaquén",
         "marcadorLocal": 2,
-        "id": 6,
-        "local": "Águilas FC"
+        "id": 6
       },
       {
+        "fase": "Fecha 3",
+        "marcadorVisitante": 0,
+        "alineacion": [],
+        "local": "Lobos FC",
         "escenario": "Cancha 2",
         "fecha": "2026-11-22",
         "estadisticas": [],
         "jugado": false,
-        "fase": "Fecha 3",
-        "marcadorVisitante": 0,
+        "entrenador": 1,
         "suspensiones": [],
         "visitante": "Deportivo Chapinero",
         "marcadorLocal": 0,
-        "id": 7,
-        "local": "Lobos FC"
+        "id": 7
       }
     ],
     "participantes": [
@@ -250,6 +262,10 @@
     "nombre": "Copa Interclubes de Voleibol",
     "partidos": [
       {
+        "fase": "Grupo A",
+        "marcadorVisitante": 1,
+        "alineacion": [],
+        "local": "Gaviotas Voley",
         "escenario": "Coliseo",
         "fecha": "2026-10-04",
         "estadisticas": [
@@ -267,15 +283,17 @@
           }
         ],
         "jugado": true,
-        "fase": "Grupo A",
-        "marcadorVisitante": 1,
+        "entrenador": 3,
         "suspensiones": [],
         "visitante": "Club Bochica",
         "marcadorLocal": 3,
-        "id": 8,
-        "local": "Gaviotas Voley"
+        "id": 8
       },
       {
+        "fase": "Grupo B",
+        "marcadorVisitante": 0,
+        "alineacion": [],
+        "local": "Voleibol Suba",
         "escenario": "Coliseo Suba",
         "fecha": "2026-10-04",
         "estadisticas": [{
@@ -285,26 +303,26 @@
           "bloqueos": 0
         }],
         "jugado": true,
-        "fase": "Grupo B",
-        "marcadorVisitante": 0,
+        "entrenador": 3,
         "suspensiones": [],
         "visitante": "Panteras Voley",
         "marcadorLocal": 3,
-        "id": 9,
-        "local": "Voleibol Suba"
+        "id": 9
       },
       {
+        "fase": "Final",
+        "marcadorVisitante": 0,
+        "alineacion": [],
+        "local": "Gaviotas Voley",
         "escenario": "Coliseo",
         "fecha": "2026-11-29",
         "estadisticas": [],
         "jugado": false,
-        "fase": "Final",
-        "marcadorVisitante": 0,
+        "entrenador": 3,
         "suspensiones": [],
         "visitante": "Voleibol Suba",
         "marcadorLocal": 0,
-        "id": 10,
-        "local": "Gaviotas Voley"
+        "id": 10
       }
     ],
     "participantes": [

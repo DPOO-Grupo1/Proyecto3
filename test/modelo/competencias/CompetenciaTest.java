@@ -118,4 +118,13 @@ public class CompetenciaTest {
 		assertEquals(Suspension.MOTIVO_DOS_AMARILLAS, new EstadisticaFutbol(jugador, 0, 0, 2, 0).motivoSuspension());
 		assertNull(new EstadisticaFutbol(jugador, 3, 1, 1, 0).motivoSuspension());
 	}
+
+	@Test
+	public void huA06UnaCompetenciaEstaEnCursoMientrasTengaPartidosSinJugar() {
+		assertFalse(liga.estaEnCurso(), "sin partidos no está en curso");
+		PartidoCompetencia primero = partido(aguilas, andes);
+		assertTrue(liga.estaEnCurso());
+		primero.registrarResultado(1, 0);
+		assertFalse(liga.estaEnCurso());
+	}
 }

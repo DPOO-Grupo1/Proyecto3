@@ -19,6 +19,7 @@ import modelo.deportes.Equipo;
 import modelo.deportes.JugadorEquipo;
 import modelo.partidos.Estadistica;
 import modelo.partidos.PartidoCompetencia;
+import modelo.usuarios.Entrenador;
 
 /**
  * Competencias externas para el administrador: crearlas, agregar rivales,
@@ -197,8 +198,15 @@ public class MenuCompetenciasAdministrador extends MenuConsultaCompetencias {
 		LocalDate fecha = consola.leerFecha("Fecha del partido");
 		String escenario = consola.leerTexto("Escenario");
 		String fase = consola.leerTexto("Fase (por ejemplo Fecha 1 o Semifinal)");
+		// El responsable es el entrenador del equipo del club que juega
+		Entrenador responsable = null;
+		if (local instanceof EquipoInscrito) {
+			responsable = ((EquipoInscrito) local).getEquipo().getEntrenador();
+		} else if (visitante instanceof EquipoInscrito) {
+			responsable = ((EquipoInscrito) visitante).getEquipo().getEntrenador();
+		}
 		PartidoCompetencia partido = gestorCompetencias.programarPartido(usuario, competencia, local.getNombre(),
-				visitante.getNombre(), fecha, escenario, fase);
+				visitante.getNombre(), fecha, escenario, fase, responsable);
 		System.out.println("ACEPTADO: " + partido);
 	}
 

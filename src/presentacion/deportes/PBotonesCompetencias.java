@@ -30,6 +30,7 @@ import modelo.deportes.Equipo;
 import modelo.deportes.JugadorEquipo;
 import modelo.partidos.Estadistica;
 import modelo.partidos.PartidoCompetencia;
+import modelo.usuarios.Entrenador;
 import presentacion.PFormulario;
 
 /**
@@ -42,6 +43,7 @@ public class PBotonesCompetencias extends JPanel implements ActionListener {
 	private static final String LIGA = "Liga a una vuelta";
 	private static final String LIGA_IDA_VUELTA = "Liga ida y vuelta";
 	private static final String GRUPOS = "Grupos y eliminación";
+	private static final String SIN_RESPONSABLE = "Sin entrenador (dos rivales externos)";
 
 	private FCompetenciasAdministrador ventana;
 
@@ -51,18 +53,20 @@ public class PBotonesCompetencias extends JPanel implements ActionListener {
 	private JButton bProgramar;
 	private JButton bResultado;
 	private JButton bEstadistica;
+	private JButton bAlineacion;
 
 	public PBotonesCompetencias(FCompetenciasAdministrador ventana) {
 		this.ventana = ventana;
-		this.setLayout(new GridLayout(2, 3, 5, 5));
+		this.setLayout(new GridLayout(2, 4, 5, 5));
 		this.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
 		this.bCrear = this.crearBoton("Crear competencia");
 		this.bRival = this.crearBoton("Agregar rival externo");
 		this.bInscribir = this.crearBoton("Inscribir equipo del club");
 		this.bProgramar = this.crearBoton("Programar partido");
-		this.bResultado = this.crearBoton("Registrar resultado del partido seleccionado");
-		this.bEstadistica = this.crearBoton("Registrar estadística en el partido seleccionado");
+		this.bAlineacion = this.crearBoton("Alineación del partido seleccionado");
+		this.bResultado = this.crearBoton("Resultado del partido seleccionado");
+		this.bEstadistica = this.crearBoton("Estadística en el partido seleccionado");
 	}
 
 	private JButton crearBoton(String texto) {
@@ -94,6 +98,8 @@ public class PBotonesCompetencias extends JPanel implements ActionListener {
 				this.registrarResultado();
 			} else if (e.getSource() == this.bEstadistica) {
 				this.registrarEstadistica();
+			} else if (e.getSource() == this.bAlineacion) {
+				this.definirAlineacion();
 			}
 		} catch (ClubException ex) {
 			this.ventana.mostrarError(ex);
@@ -238,20 +244,29 @@ public class PBotonesCompetencias extends JPanel implements ActionListener {
 		JTextField tFecha = new JTextField(this.ventana.getFechaActual().plusDays(7).toString(), 10);
 		JTextField tEscenario = new JTextField(12);
 		JTextField tFase = new JTextField(12);
+		// HU-A19: entrenador responsable; entre dos rivales externos puede no haber
+		JComboBox<Object> cResponsable = new JComboBox<Object>();
+		for (Entrenador entrenador : this.ventana.getEntrenadores()) {
+			cResponsable.addItem(entrenador);
+		}
+		cResponsable.addItem(SIN_RESPONSABLE);
 		PFormulario formulario = new PFormulario();
 		formulario.agregar("Local", cLocal);
 		formulario.agregar("Visitante", cVisitante);
 		formulario.agregar("Fecha (AAAA-MM-DD)", tFecha);
 		formulario.agregar("Escenario", tEscenario);
 		formulario.agregar("Fase (por ejemplo Fecha 1)", tFase);
+		formulario.agregar("Entrenador responsable", cResponsable);
 		if (!formulario.mostrar(this.ventana, "Programar partido en " + competencia.getNombre())) {
 			return;
 		}
+		Object elegido = cResponsable.getSelectedItem();
+		Entrenador responsable = elegido instanceof Entrenador ? (Entrenador) elegido : null;
 		PartidoCompetencia partido = this.ventana.programarPartido(competencia,
 				((ParticipanteCompetencia) cLocal.getSelectedItem()).getNombre(),
 				((ParticipanteCompetencia) cVisitante.getSelectedItem()).getNombre(),
 				PFormulario.leerFecha(tFecha, "La fecha"), PFormulario.leerTexto(tEscenario, "el escenario"),
-				PFormulario.leerTexto(tFase, "la fase"));
+				PFormulario.leerTexto(tFase, "la fase"), responsable);
 		this.ventana.mostrarMensaje("Se programó " + partido);
 	}
 
@@ -278,11 +293,27 @@ public class PBotonesCompetencias extends JPanel implements ActionListener {
 		this.ventana.mostrarMensaje("Resultado registrado: " + partido);
 	}
 
+	// HU-T05
+	private void definirAlineacion() throws ClubException {
+		PartidoCompetencia partido = this.partidoSeleccionado();
+		List<Equipo> equipos = this.ventana.getEquiposDelClubEn(partido);
+		if (equipos.isEmpty()) {
+			throw new DatoInvalidoException("En este partido no juega ningún equipo del club");
+		}
+		PAlineacion formulario = new PAlineacion(partido, equipos);
+		if (!formulario.mostrar(this.ventana, "Alineación del partido #" + partido.getId())) {
+			return;
+		}
+		this.ventana.definirAlineacion(partido, formulario.getEquipo(), formulario.getJugadores());
+		this.ventana.mostrarMensaje("Alineación de " + formulario.getEquipo().getNombre() + ": "
+				+ formulario.getJugadores().size() + " jugadores");
+	}
+
 	private void registrarEstadistica() throws ClubException {
 		PartidoCompetencia partido = this.partidoSeleccionado();
-		List<JugadorEquipo> jugadores = this.ventana.getJugadoresHabilitados(partido);
+		List<JugadorEquipo> jugadores = this.ventana.getJugadoresParaEstadistica(partido);
 		if (jugadores.isEmpty()) {
-			throw new DatoInvalidoException("Ningún jugador del club puede jugar este partido");
+			throw new DatoInvalidoException("No hay jugadores alineados sin estadística en este partido");
 		}
 		PEstadistica formulario = new PEstadistica(partido.getCompetencia().getDeporte().getNombre(), jugadores);
 		if (!formulario.mostrar(this.ventana, "Estadística en el partido #" + partido.getId())) {

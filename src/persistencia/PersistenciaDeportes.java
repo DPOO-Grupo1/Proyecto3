@@ -1,6 +1,8 @@
 package persistencia;
 
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -32,9 +34,19 @@ public class PersistenciaDeportes extends PersistenciaPartidos {
 			JSONArray deportes = json.getJSONArray("deportes");
 			for (int i = 0; i < deportes.length(); i++) {
 				JSONObject jd = deportes.getJSONObject(i);
-				club.agregarDeporte(new DeporteEquipo(jd.getString("nombre"), jd.getInt("minimoHabilitados"),
+				DeporteEquipo deporte = new DeporteEquipo(jd.getString("nombre"), jd.getInt("minimoHabilitados"),
 						jd.getInt("puntosVictoria"), jd.getInt("puntosEmpate"), jd.getInt("puntosDerrota"),
-						jd.getBoolean("admiteEmpate"), jd.getBoolean("marcadorPorSets")));
+						jd.getBoolean("admiteEmpate"), jd.getBoolean("marcadorPorSets"));
+				// Las posiciones son opcionales: si no están, no se revisan
+				if (jd.has("posiciones")) {
+					List<String> posiciones = new ArrayList<String>();
+					JSONArray jposiciones = jd.getJSONArray("posiciones");
+					for (int k = 0; k < jposiciones.length(); k++) {
+						posiciones.add(jposiciones.getString(k));
+					}
+					deporte.setPosiciones(posiciones);
+				}
+				club.agregarDeporte(deporte);
 			}
 
 			JSONArray categorias = json.getJSONArray("categorias");
@@ -121,6 +133,7 @@ public class PersistenciaDeportes extends PersistenciaPartidos {
 			jd.put("puntosDerrota", deporte.getPuntosDerrota());
 			jd.put("admiteEmpate", deporte.isAdmiteEmpate());
 			jd.put("marcadorPorSets", deporte.isMarcadorPorSets());
+			jd.put("posiciones", new JSONArray(deporte.getPosiciones()));
 			deportes.put(jd);
 		}
 

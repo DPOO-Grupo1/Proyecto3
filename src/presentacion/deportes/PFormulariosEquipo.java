@@ -33,7 +33,7 @@ public class PFormulariosEquipo extends JPanel implements ActionListener {
 
 	private JTextField tSocio;
 	private JTextField tNumero;
-	private JTextField tPosicion;
+	private JComboBox<String> cPosicion;
 	private JButton bInscribir;
 
 	public PFormulariosEquipo(FEquiposAdministrador ventana) {
@@ -72,7 +72,7 @@ public class PFormulariosEquipo extends JPanel implements ActionListener {
 		pInscribir.setBorder(BorderFactory.createTitledBorder("Inscribir socio en el equipo seleccionado"));
 		this.tSocio = new JTextField(6);
 		this.tNumero = new JTextField(4);
-		this.tPosicion = new JTextField(10);
+		this.cPosicion = new JComboBox<String>();
 		this.bInscribir = new JButton("Inscribir");
 		this.bInscribir.addActionListener(this);
 		pInscribir.add(new JLabel("Id del socio (ej. S1)"));
@@ -80,10 +80,22 @@ public class PFormulariosEquipo extends JPanel implements ActionListener {
 		pInscribir.add(new JLabel("Número de camiseta"));
 		pInscribir.add(this.tNumero);
 		pInscribir.add(new JLabel("Posición"));
-		pInscribir.add(this.tPosicion);
+		pInscribir.add(this.cPosicion);
 		pInscribir.add(new JLabel());
 		pInscribir.add(this.bInscribir);
 		this.add(pInscribir);
+	}
+
+	/**
+	 * Las posiciones dependen del deporte del equipo seleccionado (HU-A04).
+	 */
+	public void cambiarEquipo(Equipo equipo) {
+		this.cPosicion.removeAllItems();
+		if (equipo != null) {
+			for (String posicion : equipo.getDeporte().getPosiciones()) {
+				this.cPosicion.addItem(posicion);
+			}
+		}
 	}
 
 	@Override
@@ -120,10 +132,9 @@ public class PFormulariosEquipo extends JPanel implements ActionListener {
 		try {
 			int numero = Integer.parseInt(this.tNumero.getText().trim());
 			JugadorEquipo jugador = this.ventana.inscribirJugador(equipo, this.tSocio.getText().trim(), numero,
-					this.tPosicion.getText().trim());
+					(String) this.cPosicion.getSelectedItem());
 			this.tSocio.setText("");
 			this.tNumero.setText("");
-			this.tPosicion.setText("");
 			this.ventana.mostrarMensaje("Se inscribió a " + jugador);
 		} catch (NumberFormatException ex) {
 			this.ventana.mostrarError(new Exception("El número de camiseta debe ser un número entero"));

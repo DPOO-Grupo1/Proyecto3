@@ -32,4 +32,9 @@ public abstract class Estadistica {
 	 * Lo usa la gráfica de barras para comparar a los jugadores.
 	 */
 	public abstract int getDato(int indice);
+
+	/**
+	 * Cuántos datos tiene la estadística de este deporte.
+	 */
+	public abstract int getCantidadDatos();
 }

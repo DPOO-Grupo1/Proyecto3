@@ -1,6 +1,5 @@
 package presentacion.deportes;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JComboBox;
@@ -12,13 +11,12 @@ import modelo.partidos.Estadistica;
 import modelo.partidos.EstadisticaBaloncesto;
 import modelo.partidos.EstadisticaFutbol;
 import modelo.partidos.EstadisticaVoleibol;
-import modelo.partidos.Partido;
 import presentacion.PFormulario;
 
 /**
  * Formulario para la estadística de un jugador en un partido. Los campos dependen del deporte:
  * goles, asistencias y tarjetas en fútbol; puntos y rebotes en baloncesto; aces y bloqueos en voleibol.
- * Lo usan el administrador (partidos oficiales) y el entrenador (partidos internos).
+ * Solo ofrece los jugadores alineados. Lo usan el administrador y el entrenador.
  */
 @SuppressWarnings("serial")
 public class PEstadistica extends PFormulario {
@@ -58,20 +56,6 @@ public class PEstadistica extends PFormulario {
 
 	private boolean esFutbol() {
 		return this.deporte.equalsIgnoreCase(EstadisticaFutbol.DEPORTE);
-	}
-
-	/**
-	 * Los jugadores que pueden jugar el partido. Así no se ofrece un suspendido o inactivo;
-	 * el gestor de todas formas lo vuelve a revisar.
-	 */
-	public static List<JugadorEquipo> habilitados(List<JugadorEquipo> jugadores, Partido partido) {
-		List<JugadorEquipo> habilitados = new ArrayList<JugadorEquipo>();
-		for (JugadorEquipo jugador : jugadores) {
-			if (jugador.estaHabilitadoPara(partido)) {
-				habilitados.add(jugador);
-			}
-		}
-		return habilitados;
 	}
 
 	public JugadorEquipo getJugador() {

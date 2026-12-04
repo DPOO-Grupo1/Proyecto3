@@ -1,0 +1,58 @@
+sequenceDiagram
+    autonumber
+    actor Admin as Administrador
+    participant Login as FLogin
+    participant Ctrl as Controlador
+    participant GU as GestorUsuarios
+    participant Club as Club
+    participant A as a: Administrador
+    participant GD as GestorDeportes
+
+    Admin->>Login: Escribe login y contraseña y oprime Ingresar
+    Login->>Login: ingresar()
+    Login->>Ctrl: iniciarSesion(login, password)
+    activate Ctrl
+    Ctrl->>GU: autenticar(login, password)
+    activate GU
+    GU->>Club: buscarUsuario(login)
+    Club-->>GU: a
+    GU->>A: verificarPassword(password)
+    A-->>GU: true
+    GU-->>Ctrl: a
+    deactivate GU
+    Ctrl-->>Login: a (queda como usuario de la sesión)
+    deactivate Ctrl
+    Note over Login,GU: Si el login no existe o la contraseña falla, autenticar lanza<br/>AutenticacionException y FLogin la muestra sin abrir nada
+
+    Login->>Login: abrirVentanaDelRol(a)
+    create participant FA as FAdministrador
+    Login->>FA: new FAdministrador(ctrl)
+    FA->>FA: crearAreas(): un botón por área
+    Login->>Login: dispose()
+
+    Admin->>FA: Clic en "Equipos y jugadores"
+    activate FA
+    FA->>FA: abrirArea(area)
+    alt La ventana del área ya está abierta
+        FA->>FA: toFront()
+    else No está abierta
+        FA->>FA: crearVentana(area)
+        create participant FE as FEquiposAdministrador
+        FA->>FE: new FEquiposAdministrador(ctrl)
+        activate FE
+        FE->>Ctrl: getGestorDeportes()
+        Ctrl-->>FE: gd
+        create participant PL as PListaEquipos
+        FE->>PL: new PListaEquipos(this)
+        FE->>FE: observar(gd, pListaEquipos)
+        FE->>GD: addObserver(pListaEquipos)
+        Note over FE,GD: Lo mismo con PDetalleEquipo.<br/>También crea los formularios y los botones
+        FE->>PL: actualizar()
+        PL->>FE: getEquipos()
+        FE-->>PL: equipos
+        FE->>FE: mostrar()
+        FE-->>FA: ventana
+        deactivate FE
+        FA->>FA: ventanasAbiertas.put(area, ventana)
+    end
+    deactivate FA

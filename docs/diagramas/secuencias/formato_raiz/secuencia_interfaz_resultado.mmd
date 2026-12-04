@@ -1,0 +1,64 @@
+sequenceDiagram
+    autonumber
+    actor Ent as Entrenador (responsable del partido 7)
+    participant PB as PBotonesEntrenador
+    participant FE as FEquiposEntrenador
+    participant PP as PPartidosEntrenador
+    participant Ctrl as Controlador
+    participant GC as GestorCompetencias
+    participant P as PartidoCompetencia (7)
+    participant D as DeporteEquipo (Fútbol)
+
+    Ent->>PB: Clic en "Resultado del partido"
+    activate PB
+    PB->>PB: registrarResultado()
+    PB->>FE: getPartidoSeleccionado()
+    FE->>PP: getSeleccionado()
+    PP-->>FE: p
+    FE-->>PB: p
+    create participant Form as PFormulario
+    PB->>Form: new PFormulario() y agregar(...) dos veces
+    PB->>Form: mostrar(fe, "Resultado del partido 7")
+    Form-->>PB: true (el entrenador escribió 2 y 1)
+    PB->>Form: leerEntero(tLocal, ...) y leerEntero(tVisitante, ...)
+    Form-->>PB: 2, 1
+
+    PB->>FE: registrarResultado(p, 2, 1)
+    activate FE
+    FE->>Ctrl: getGestorCompetencias()
+    Ctrl-->>FE: gc
+    FE->>Ctrl: getUsuario()
+    Ctrl-->>FE: entrenador
+    FE->>GC: registrarResultado(entrenador, p, 2, 1)
+
+    activate GC
+    GC->>GC: verificarAdministradorOResponsable(entrenador, p)
+    GC->>P: isJugado()
+    P-->>GC: false
+    GC->>GC: verificarYaDisputado(p)
+    GC->>D: motivoMarcadorInvalido(2, 1)
+    D-->>GC: null (el marcador es válido)
+    Note over GC,D: Si algo falla se lanza la excepción antes de cambiar nada:<br/>PermisoDenegadoException, EstadoInvalidoException,<br/>DatoInvalidoException o ReglaDeportivaException
+    GC->>P: registrarResultado(2, 1)
+    GC->>GC: cumplirSuspensiones(p)
+    GC->>GC: notificar("registrarResultado")
+
+    loop Cada panel que observa al gestor de competencias
+        GC->>PP: update(gc, "registrarResultado")
+        PP->>PP: actualizar()
+        PP->>FE: getPartidos()
+        FE-->>PP: partidos (el 7 ya sale jugado)
+    end
+    Note over GC,PP: También se actualizan los paneles de otras<br/>ventanas abiertas, como la gráfica de evolución
+    GC-->>FE: registro terminado
+    deactivate GC
+    FE-->>PB: registro terminado
+    deactivate FE
+
+    alt Todo salió bien
+        PB->>FE: mostrarMensaje("Resultado registrado: ...")
+    else Se lanzó una ClubException
+        PB->>FE: mostrarError(ex)
+    end
+    FE-->>Ent: Aviso en pantalla
+    deactivate PB

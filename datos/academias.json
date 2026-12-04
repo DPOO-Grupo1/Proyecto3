@@ -46,64 +46,717 @@
       "id": "R3",
       "titular": "S1",
       "horaInicio": "07:00"
+    },
+    {
+      "horaFin": "18:30",
+      "fecha": "2026-10-13",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I1",
+      "id": "R4",
+      "titular": "S2",
+      "horaInicio": "17:00"
+    },
+    {
+      "horaFin": "19:30",
+      "fecha": "2026-10-15",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I2",
+      "id": "R5",
+      "titular": "S1",
+      "horaInicio": "18:00"
+    },
+    {
+      "horaFin": "11:00",
+      "fecha": "2026-10-17",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I6",
+      "id": "R6",
+      "titular": "S6",
+      "horaInicio": "10:00"
+    },
+    {
+      "horaFin": "18:30",
+      "fecha": "2026-10-20",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I1",
+      "id": "R7",
+      "titular": "S1",
+      "horaInicio": "17:00"
+    },
+    {
+      "horaFin": "19:30",
+      "fecha": "2026-10-22",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I2",
+      "id": "R8",
+      "titular": "S2",
+      "horaInicio": "18:00"
+    },
+    {
+      "horaFin": "11:00",
+      "fecha": "2026-10-24",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I6",
+      "id": "R9",
+      "titular": "S7",
+      "horaInicio": "10:00"
+    },
+    {
+      "horaFin": "10:30",
+      "fecha": "2026-10-24",
+      "estado": "FINALIZADA",
+      "numJugadores": 4,
+      "modalidad": "DOBLES",
+      "instalacion": "I3",
+      "id": "R10",
+      "titular": "S4",
+      "horaInicio": "09:00"
+    },
+    {
+      "horaFin": "18:30",
+      "fecha": "2026-10-27",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I1",
+      "id": "R11",
+      "titular": "S2",
+      "horaInicio": "17:00"
+    },
+    {
+      "horaFin": "19:30",
+      "fecha": "2026-10-29",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I2",
+      "id": "R12",
+      "titular": "S1",
+      "horaInicio": "18:00"
+    },
+    {
+      "horaFin": "11:00",
+      "fecha": "2026-10-31",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I6",
+      "id": "R13",
+      "titular": "S3",
+      "horaInicio": "10:00"
+    },
+    {
+      "horaFin": "18:30",
+      "fecha": "2026-11-03",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I1",
+      "id": "R14",
+      "titular": "S1",
+      "horaInicio": "17:00"
+    },
+    {
+      "horaFin": "19:30",
+      "fecha": "2026-11-05",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I2",
+      "id": "R15",
+      "titular": "S3",
+      "horaInicio": "18:00"
+    },
+    {
+      "horaFin": "11:00",
+      "fecha": "2026-11-07",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I6",
+      "id": "R16",
+      "titular": "S6",
+      "horaInicio": "10:00"
+    },
+    {
+      "horaFin": "10:30",
+      "fecha": "2026-11-07",
+      "estado": "FINALIZADA",
+      "numJugadores": 4,
+      "modalidad": "DOBLES",
+      "instalacion": "I3",
+      "id": "R17",
+      "titular": "S4",
+      "horaInicio": "09:00"
+    },
+    {
+      "horaFin": "18:30",
+      "fecha": "2026-11-10",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I1",
+      "id": "R18",
+      "titular": "S8",
+      "horaInicio": "17:00"
+    },
+    {
+      "horaFin": "19:30",
+      "fecha": "2026-11-12",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I2",
+      "id": "R19",
+      "titular": "S2",
+      "horaInicio": "18:00"
+    },
+    {
+      "horaFin": "11:00",
+      "fecha": "2026-11-14",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I6",
+      "id": "R20",
+      "titular": "S7",
+      "horaInicio": "10:00"
+    },
+    {
+      "horaFin": "18:30",
+      "fecha": "2026-11-17",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I1",
+      "id": "R21",
+      "titular": "S1",
+      "horaInicio": "17:00"
+    },
+    {
+      "horaFin": "19:30",
+      "fecha": "2026-11-19",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I2",
+      "id": "R22",
+      "titular": "S8",
+      "horaInicio": "18:00"
+    },
+    {
+      "horaFin": "11:00",
+      "fecha": "2026-11-21",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I6",
+      "id": "R23",
+      "titular": "S3",
+      "horaInicio": "10:00"
+    },
+    {
+      "horaFin": "10:30",
+      "fecha": "2026-11-21",
+      "estado": "FINALIZADA",
+      "numJugadores": 4,
+      "modalidad": "DOBLES",
+      "instalacion": "I3",
+      "id": "R24",
+      "titular": "S4",
+      "horaInicio": "09:00"
+    },
+    {
+      "horaFin": "18:30",
+      "fecha": "2026-11-24",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I1",
+      "id": "R25",
+      "titular": "S2",
+      "horaInicio": "17:00"
+    },
+    {
+      "horaFin": "19:30",
+      "fecha": "2026-11-26",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I2",
+      "id": "R26",
+      "titular": "S3",
+      "horaInicio": "18:00"
+    },
+    {
+      "horaFin": "11:00",
+      "fecha": "2026-11-28",
+      "estado": "FINALIZADA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I6",
+      "id": "R27",
+      "titular": "S6",
+      "horaInicio": "10:00"
+    },
+    {
+      "horaFin": "18:30",
+      "fecha": "2026-11-30",
+      "estado": "ACTIVA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I1",
+      "id": "R28",
+      "titular": "S2",
+      "horaInicio": "17:00"
+    },
+    {
+      "horaFin": "11:30",
+      "fecha": "2026-12-05",
+      "estado": "ACTIVA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I1",
+      "id": "R29",
+      "titular": "S1",
+      "horaInicio": "10:00"
+    },
+    {
+      "horaFin": "09:30",
+      "fecha": "2026-12-09",
+      "estado": "ACTIVA",
+      "numJugadores": 2,
+      "modalidad": "SENCILLOS",
+      "instalacion": "I2",
+      "id": "R30",
+      "titular": "S3",
+      "horaInicio": "08:00"
     }
   ],
   "inscripciones": [
     {
-      "puntajeELO": 1000,
+      "puntajeELO": 1055,
       "socioID": "S1",
       "disciplina": "Tenis",
       "nivel": "PRINCIPIANTE",
-      "historialELO": []
+      "historialELO": [
+        {
+          "fecha": "2026-10-15",
+          "despues": 984,
+          "partido": "PP3",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-10-20",
+          "despues": 970,
+          "partido": "PP5",
+          "antes": 984
+        },
+        {
+          "fecha": "2026-10-29",
+          "despues": 987,
+          "partido": "PP10",
+          "antes": 970
+        },
+        {
+          "fecha": "2026-11-03",
+          "despues": 1007,
+          "partido": "PP12",
+          "antes": 987
+        },
+        {
+          "fecha": "2026-11-10",
+          "despues": 1022,
+          "partido": "PP16",
+          "antes": 1007
+        },
+        {
+          "fecha": "2026-11-17",
+          "despues": 1039,
+          "partido": "PP19",
+          "antes": 1022
+        },
+        {
+          "fecha": "2026-11-24",
+          "despues": 1055,
+          "partido": "PP23",
+          "antes": 1039
+        }
+      ]
     },
     {
-      "puntajeELO": 1041,
+      "puntajeELO": 1049,
       "socioID": "S2",
       "disciplina": "Tenis",
       "nivel": "INTERMEDIO",
-      "historialELO": []
+      "historialELO": [
+        {
+          "fecha": "2026-10-13",
+          "despues": 1032,
+          "partido": "PP2",
+          "antes": 1041
+        },
+        {
+          "fecha": "2026-10-20",
+          "despues": 1046,
+          "partido": "PP5",
+          "antes": 1032
+        },
+        {
+          "fecha": "2026-10-22",
+          "despues": 1061,
+          "partido": "PP6",
+          "antes": 1046
+        },
+        {
+          "fecha": "2026-10-27",
+          "despues": 1084,
+          "partido": "PP9",
+          "antes": 1061
+        },
+        {
+          "fecha": "2026-11-03",
+          "despues": 1064,
+          "partido": "PP12",
+          "antes": 1084
+        },
+        {
+          "fecha": "2026-11-05",
+          "despues": 1054,
+          "partido": "PP13",
+          "antes": 1064
+        },
+        {
+          "fecha": "2026-11-12",
+          "despues": 1045,
+          "partido": "PP17",
+          "antes": 1054
+        },
+        {
+          "fecha": "2026-11-17",
+          "despues": 1028,
+          "partido": "PP19",
+          "antes": 1045
+        },
+        {
+          "fecha": "2026-11-19",
+          "despues": 1041,
+          "partido": "PP20",
+          "antes": 1028
+        },
+        {
+          "fecha": "2026-11-24",
+          "despues": 1025,
+          "partido": "PP23",
+          "antes": 1041
+        },
+        {
+          "fecha": "2026-11-26",
+          "despues": 1049,
+          "partido": "PP24",
+          "antes": 1025
+        }
+      ]
     },
     {
-      "puntajeELO": 1209,
+      "puntajeELO": 1190,
       "socioID": "S3",
       "disciplina": "Tenis",
       "nivel": "AVANZADO",
-      "historialELO": []
+      "historialELO": [
+        {
+          "fecha": "2026-10-13",
+          "despues": 1218,
+          "partido": "PP2",
+          "antes": 1209
+        },
+        {
+          "fecha": "2026-10-27",
+          "despues": 1195,
+          "partido": "PP9",
+          "antes": 1218
+        },
+        {
+          "fecha": "2026-11-05",
+          "despues": 1205,
+          "partido": "PP13",
+          "antes": 1195
+        },
+        {
+          "fecha": "2026-11-12",
+          "despues": 1214,
+          "partido": "PP17",
+          "antes": 1205
+        },
+        {
+          "fecha": "2026-11-26",
+          "despues": 1190,
+          "partido": "PP24",
+          "antes": 1214
+        }
+      ]
     },
     {
-      "puntajeELO": 1000,
+      "puntajeELO": 956,
       "socioID": "S8",
       "disciplina": "Tenis",
       "nivel": "PRINCIPIANTE",
-      "historialELO": []
+      "historialELO": [
+        {
+          "fecha": "2026-10-15",
+          "despues": 1016,
+          "partido": "PP3",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-10-22",
+          "despues": 1001,
+          "partido": "PP6",
+          "antes": 1016
+        },
+        {
+          "fecha": "2026-10-29",
+          "despues": 984,
+          "partido": "PP10",
+          "antes": 1001
+        },
+        {
+          "fecha": "2026-11-10",
+          "despues": 969,
+          "partido": "PP16",
+          "antes": 984
+        },
+        {
+          "fecha": "2026-11-19",
+          "despues": 956,
+          "partido": "PP20",
+          "antes": 969
+        }
+      ]
     },
     {
-      "puntajeELO": 1000,
+      "puntajeELO": 1015,
       "socioID": "S4",
       "disciplina": "Pádel",
       "nivel": "INTERMEDIO",
-      "historialELO": []
+      "historialELO": [
+        {
+          "fecha": "2026-10-24",
+          "despues": 1016,
+          "partido": "PP8",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-11-07",
+          "despues": 999,
+          "partido": "PP15",
+          "antes": 1016
+        },
+        {
+          "fecha": "2026-11-21",
+          "despues": 1015,
+          "partido": "PP22",
+          "antes": 999
+        }
+      ]
     },
     {
-      "puntajeELO": 1000,
+      "puntajeELO": 1015,
       "socioID": "S5",
       "disciplina": "Pádel",
       "nivel": "INTERMEDIO",
-      "historialELO": []
+      "historialELO": [
+        {
+          "fecha": "2026-10-24",
+          "despues": 1016,
+          "partido": "PP8",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-11-07",
+          "despues": 999,
+          "partido": "PP15",
+          "antes": 1016
+        },
+        {
+          "fecha": "2026-11-21",
+          "despues": 1015,
+          "partido": "PP22",
+          "antes": 999
+        }
+      ]
     },
     {
-      "puntajeELO": 1000,
+      "puntajeELO": 985,
+      "socioID": "S8",
+      "disciplina": "Pádel",
+      "nivel": "INTERMEDIO",
+      "historialELO": [
+        {
+          "fecha": "2026-10-24",
+          "despues": 984,
+          "partido": "PP8",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-11-07",
+          "despues": 1001,
+          "partido": "PP15",
+          "antes": 984
+        },
+        {
+          "fecha": "2026-11-21",
+          "despues": 985,
+          "partido": "PP22",
+          "antes": 1001
+        }
+      ]
+    },
+    {
+      "puntajeELO": 985,
+      "socioID": "S9",
+      "disciplina": "Pádel",
+      "nivel": "AVANZADO",
+      "historialELO": [
+        {
+          "fecha": "2026-10-24",
+          "despues": 984,
+          "partido": "PP8",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-11-07",
+          "despues": 1001,
+          "partido": "PP15",
+          "antes": 984
+        },
+        {
+          "fecha": "2026-11-21",
+          "despues": 985,
+          "partido": "PP22",
+          "antes": 1001
+        }
+      ]
+    },
+    {
+      "puntajeELO": 1016,
       "socioID": "S6",
       "disciplina": "Tenis de mesa",
       "nivel": "PRINCIPIANTE",
-      "historialELO": []
+      "historialELO": [
+        {
+          "fecha": "2026-10-17",
+          "despues": 1016,
+          "partido": "PP4",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-10-31",
+          "despues": 1000,
+          "partido": "PP11",
+          "antes": 1016
+        },
+        {
+          "fecha": "2026-11-07",
+          "despues": 983,
+          "partido": "PP14",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-11-21",
+          "despues": 1000,
+          "partido": "PP21",
+          "antes": 983
+        },
+        {
+          "fecha": "2026-11-28",
+          "despues": 1016,
+          "partido": "PP25",
+          "antes": 1000
+        }
+      ]
     },
     {
-      "puntajeELO": 1000,
+      "puntajeELO": 988,
       "socioID": "S7",
       "disciplina": "Tenis de mesa",
       "nivel": "PRINCIPIANTE",
-      "historialELO": []
+      "historialELO": [
+        {
+          "fecha": "2026-10-17",
+          "despues": 984,
+          "partido": "PP4",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-10-24",
+          "despues": 969,
+          "partido": "PP7",
+          "antes": 984
+        },
+        {
+          "fecha": "2026-11-07",
+          "despues": 986,
+          "partido": "PP14",
+          "antes": 969
+        },
+        {
+          "fecha": "2026-11-14",
+          "despues": 1004,
+          "partido": "PP18",
+          "antes": 986
+        },
+        {
+          "fecha": "2026-11-28",
+          "despues": 988,
+          "partido": "PP25",
+          "antes": 1004
+        }
+      ]
+    },
+    {
+      "puntajeELO": 996,
+      "socioID": "S3",
+      "disciplina": "Tenis de mesa",
+      "nivel": "INTERMEDIO",
+      "historialELO": [
+        {
+          "fecha": "2026-10-24",
+          "despues": 1015,
+          "partido": "PP7",
+          "antes": 1000
+        },
+        {
+          "fecha": "2026-10-31",
+          "despues": 1031,
+          "partido": "PP11",
+          "antes": 1015
+        },
+        {
+          "fecha": "2026-11-14",
+          "despues": 1013,
+          "partido": "PP18",
+          "antes": 1031
+        },
+        {
+          "fecha": "2026-11-21",
+          "despues": 996,
+          "partido": "PP21",
+          "antes": 1013
+        }
+      ]
     }
   ],
   "instalaciones": [
@@ -152,31 +805,725 @@
       "nombre": "Cancha de Fútbol 11"
     }
   ],
-  "partidosPractica": [{
-    "estadisticas": [
-      {
-        "setsGanados": 1,
-        "socioID": "S2",
-        "gamesGanados": 6,
-        "erroresNoForzados": 8,
-        "aces": 3
-      },
-      {
-        "setsGanados": 2,
-        "socioID": "S3",
-        "gamesGanados": 12,
-        "erroresNoForzados": 6,
-        "aces": 5
-      }
-    ],
-    "jugado": true,
-    "cancelado": false,
-    "ganador": "S3",
-    "id": "PP1",
-    "idReserva": "R1",
-    "participantes": [
-      "S2",
-      "S3"
-    ]
-  }]
+  "partidosPractica": [
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 1,
+          "socioID": "S2",
+          "gamesGanados": 6,
+          "erroresNoForzados": 8,
+          "aces": 3
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S3",
+          "gamesGanados": 12,
+          "erroresNoForzados": 6,
+          "aces": 5
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S3",
+      "id": "PP1",
+      "idReserva": "R1",
+      "participantes": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 1,
+          "socioID": "S2",
+          "gamesGanados": 9,
+          "erroresNoForzados": 6,
+          "aces": 3
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S3",
+          "gamesGanados": 12,
+          "erroresNoForzados": 3,
+          "aces": 4
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S3",
+      "id": "PP2",
+      "idReserva": "R4",
+      "participantes": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 1,
+          "socioID": "S1",
+          "gamesGanados": 5,
+          "erroresNoForzados": 5,
+          "aces": 0
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S8",
+          "gamesGanados": 13,
+          "erroresNoForzados": 9,
+          "aces": 0
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S8",
+      "id": "PP3",
+      "idReserva": "R5",
+      "participantes": [
+        "S1",
+        "S8"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 3,
+          "socioID": "S6",
+          "puntosTotales": 38
+        },
+        {
+          "setsGanados": 1,
+          "socioID": "S7",
+          "puntosTotales": 29
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S6",
+      "id": "PP4",
+      "idReserva": "R6",
+      "participantes": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 1,
+          "socioID": "S1",
+          "gamesGanados": 7,
+          "erroresNoForzados": 9,
+          "aces": 3
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S2",
+          "gamesGanados": 12,
+          "erroresNoForzados": 9,
+          "aces": 3
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S2",
+      "id": "PP5",
+      "idReserva": "R7",
+      "participantes": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 2,
+          "socioID": "S2",
+          "gamesGanados": 13,
+          "erroresNoForzados": 8,
+          "aces": 2
+        },
+        {
+          "setsGanados": 1,
+          "socioID": "S8",
+          "gamesGanados": 6,
+          "erroresNoForzados": 8,
+          "aces": 5
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S2",
+      "id": "PP6",
+      "idReserva": "R8",
+      "participantes": [
+        "S2",
+        "S8"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 0,
+          "socioID": "S7",
+          "puntosTotales": 27
+        },
+        {
+          "setsGanados": 3,
+          "socioID": "S3",
+          "puntosTotales": 34
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S3",
+      "id": "PP7",
+      "idReserva": "R9",
+      "participantes": [
+        "S7",
+        "S3"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 2,
+          "socioID": "S4",
+          "gamesGanados": 12,
+          "erroresNoForzados": 6,
+          "aces": 2
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S5",
+          "gamesGanados": 15,
+          "erroresNoForzados": 4,
+          "aces": 3
+        },
+        {
+          "setsGanados": 1,
+          "socioID": "S8",
+          "gamesGanados": 6,
+          "erroresNoForzados": 5,
+          "aces": 3
+        },
+        {
+          "setsGanados": 1,
+          "socioID": "S9",
+          "gamesGanados": 7,
+          "erroresNoForzados": 3,
+          "aces": 2
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S4",
+      "id": "PP8",
+      "idReserva": "R10",
+      "participantes": [
+        "S4",
+        "S5",
+        "S8",
+        "S9"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 2,
+          "socioID": "S2",
+          "gamesGanados": 12,
+          "erroresNoForzados": 3,
+          "aces": 3
+        },
+        {
+          "setsGanados": 0,
+          "socioID": "S3",
+          "gamesGanados": 7,
+          "erroresNoForzados": 5,
+          "aces": 3
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S2",
+      "id": "PP9",
+      "idReserva": "R11",
+      "participantes": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 2,
+          "socioID": "S1",
+          "gamesGanados": 13,
+          "erroresNoForzados": 3,
+          "aces": 4
+        },
+        {
+          "setsGanados": 0,
+          "socioID": "S8",
+          "gamesGanados": 5,
+          "erroresNoForzados": 2,
+          "aces": 0
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S1",
+      "id": "PP10",
+      "idReserva": "R12",
+      "participantes": [
+        "S1",
+        "S8"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 3,
+          "socioID": "S3",
+          "puntosTotales": 37
+        },
+        {
+          "setsGanados": 0,
+          "socioID": "S6",
+          "puntosTotales": 20
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S3",
+      "id": "PP11",
+      "idReserva": "R13",
+      "participantes": [
+        "S3",
+        "S6"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 2,
+          "socioID": "S1",
+          "gamesGanados": 13,
+          "erroresNoForzados": 5,
+          "aces": 2
+        },
+        {
+          "setsGanados": 0,
+          "socioID": "S2",
+          "gamesGanados": 5,
+          "erroresNoForzados": 7,
+          "aces": 5
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S1",
+      "id": "PP12",
+      "idReserva": "R14",
+      "participantes": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 2,
+          "socioID": "S3",
+          "gamesGanados": 13,
+          "erroresNoForzados": 5,
+          "aces": 0
+        },
+        {
+          "setsGanados": 0,
+          "socioID": "S2",
+          "gamesGanados": 9,
+          "erroresNoForzados": 8,
+          "aces": 0
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S3",
+      "id": "PP13",
+      "idReserva": "R15",
+      "participantes": [
+        "S3",
+        "S2"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 1,
+          "socioID": "S6",
+          "puntosTotales": 27
+        },
+        {
+          "setsGanados": 3,
+          "socioID": "S7",
+          "puntosTotales": 41
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S7",
+      "id": "PP14",
+      "idReserva": "R16",
+      "participantes": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 1,
+          "socioID": "S4",
+          "gamesGanados": 7,
+          "erroresNoForzados": 5,
+          "aces": 1
+        },
+        {
+          "setsGanados": 1,
+          "socioID": "S5",
+          "gamesGanados": 7,
+          "erroresNoForzados": 4,
+          "aces": 1
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S8",
+          "gamesGanados": 15,
+          "erroresNoForzados": 7,
+          "aces": 0
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S9",
+          "gamesGanados": 15,
+          "erroresNoForzados": 6,
+          "aces": 1
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S8",
+      "id": "PP15",
+      "idReserva": "R17",
+      "participantes": [
+        "S4",
+        "S5",
+        "S8",
+        "S9"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 0,
+          "socioID": "S8",
+          "gamesGanados": 7,
+          "erroresNoForzados": 7,
+          "aces": 4
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S1",
+          "gamesGanados": 12,
+          "erroresNoForzados": 9,
+          "aces": 3
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S1",
+      "id": "PP16",
+      "idReserva": "R18",
+      "participantes": [
+        "S8",
+        "S1"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 0,
+          "socioID": "S2",
+          "gamesGanados": 8,
+          "erroresNoForzados": 2,
+          "aces": 0
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S3",
+          "gamesGanados": 13,
+          "erroresNoForzados": 6,
+          "aces": 1
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S3",
+      "id": "PP17",
+      "idReserva": "R19",
+      "participantes": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 3,
+          "socioID": "S7",
+          "puntosTotales": 38
+        },
+        {
+          "setsGanados": 0,
+          "socioID": "S3",
+          "puntosTotales": 30
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S7",
+      "id": "PP18",
+      "idReserva": "R20",
+      "participantes": [
+        "S7",
+        "S3"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 2,
+          "socioID": "S1",
+          "gamesGanados": 12,
+          "erroresNoForzados": 7,
+          "aces": 4
+        },
+        {
+          "setsGanados": 0,
+          "socioID": "S2",
+          "gamesGanados": 9,
+          "erroresNoForzados": 10,
+          "aces": 2
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S1",
+      "id": "PP19",
+      "idReserva": "R21",
+      "participantes": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 1,
+          "socioID": "S8",
+          "gamesGanados": 7,
+          "erroresNoForzados": 2,
+          "aces": 5
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S2",
+          "gamesGanados": 12,
+          "erroresNoForzados": 8,
+          "aces": 3
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S2",
+      "id": "PP20",
+      "idReserva": "R22",
+      "participantes": [
+        "S8",
+        "S2"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 1,
+          "socioID": "S3",
+          "puntosTotales": 25
+        },
+        {
+          "setsGanados": 3,
+          "socioID": "S6",
+          "puntosTotales": 34
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S6",
+      "id": "PP21",
+      "idReserva": "R23",
+      "participantes": [
+        "S3",
+        "S6"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 2,
+          "socioID": "S4",
+          "gamesGanados": 13,
+          "erroresNoForzados": 3,
+          "aces": 2
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S5",
+          "gamesGanados": 13,
+          "erroresNoForzados": 5,
+          "aces": 2
+        },
+        {
+          "setsGanados": 1,
+          "socioID": "S8",
+          "gamesGanados": 9,
+          "erroresNoForzados": 7,
+          "aces": 1
+        },
+        {
+          "setsGanados": 1,
+          "socioID": "S9",
+          "gamesGanados": 9,
+          "erroresNoForzados": 6,
+          "aces": 3
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S4",
+      "id": "PP22",
+      "idReserva": "R24",
+      "participantes": [
+        "S4",
+        "S5",
+        "S8",
+        "S9"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 0,
+          "socioID": "S2",
+          "gamesGanados": 5,
+          "erroresNoForzados": 6,
+          "aces": 1
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S1",
+          "gamesGanados": 13,
+          "erroresNoForzados": 6,
+          "aces": 3
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S1",
+      "id": "PP23",
+      "idReserva": "R25",
+      "participantes": [
+        "S2",
+        "S1"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 0,
+          "socioID": "S3",
+          "gamesGanados": 5,
+          "erroresNoForzados": 7,
+          "aces": 0
+        },
+        {
+          "setsGanados": 2,
+          "socioID": "S2",
+          "gamesGanados": 12,
+          "erroresNoForzados": 10,
+          "aces": 1
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S2",
+      "id": "PP24",
+      "idReserva": "R26",
+      "participantes": [
+        "S3",
+        "S2"
+      ]
+    },
+    {
+      "estadisticas": [
+        {
+          "setsGanados": 3,
+          "socioID": "S6",
+          "puntosTotales": 35
+        },
+        {
+          "setsGanados": 0,
+          "socioID": "S7",
+          "puntosTotales": 21
+        }
+      ],
+      "jugado": true,
+      "cancelado": false,
+      "ganador": "S6",
+      "id": "PP25",
+      "idReserva": "R27",
+      "participantes": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "estadisticas": [],
+      "jugado": false,
+      "cancelado": false,
+      "ganador": null,
+      "id": "PP26",
+      "idReserva": "R28",
+      "participantes": [
+        "S2",
+        "S8"
+      ]
+    },
+    {
+      "estadisticas": [],
+      "jugado": false,
+      "cancelado": false,
+      "ganador": null,
+      "id": "PP27",
+      "idReserva": "R29",
+      "participantes": [
+        "S1",
+        "S2"
+      ]
+    }
+  ]
 }

@@ -15,6 +15,7 @@ import excepciones.NoEncontradoException;
 import excepciones.PersistenciaException;
 import logica.Club;
 import modelo.academias.CanchaPadel;
+import modelo.academias.CambioELO;
 import modelo.academias.CanchaTenis;
 import modelo.academias.Disciplina;
 import modelo.academias.EscenarioConjunto;
@@ -33,7 +34,7 @@ import modelo.usuarios.Socio;
 
 /**
  * Guarda y carga los datos de las academias en academias.json:
- * disciplinas, instalaciones deportivas, inscripciones con ELO,
+ * disciplinas, instalaciones deportivas, inscripciones con ELO y su historial,
  * reservas e historial de partidos de práctica con estadísticas.
  */
 public class PersistenciaAcademias implements IPersistenciaArea {
@@ -80,6 +81,7 @@ public class PersistenciaAcademias implements IPersistenciaArea {
 
 					if (socio.getInscripcion(disciplina) == null) {
 						Inscripcion ins = new Inscripcion(socio, disciplina, nivel, elo);
+						cargarHistorialELO(jin, ins);
 						socio.agregarInscripcion(ins);
 						disciplina.agregarInscripcion(ins);
 					}
@@ -126,6 +128,22 @@ public class PersistenciaAcademias implements IPersistenciaArea {
 			throw new PersistenciaException("Referencia rota en " + archivo + ": " + e.getMessage(), e);
 		} catch (DatoInvalidoException e) {
 			throw new PersistenciaException("Dato inválido en " + archivo + ": " + e.getMessage(), e);
+		}
+	}
+
+	/**
+	 * El historial de ELO es opcional: los archivos del Proyecto 2 no lo tienen.
+	 */
+	private void cargarHistorialELO(JSONObject jin, Inscripcion ins) throws JSONException {
+		JSONArray jHistorial = jin.optJSONArray("historialELO");
+		if (jHistorial == null) {
+			return;
+		}
+		for (int h = 0; h < jHistorial.length(); h++) {
+			JSONObject jc = jHistorial.getJSONObject(h);
+			LocalDate fecha = LocalDate.parse(jc.getString("fecha"));
+			ins.agregarCambioELO(new CambioELO(fecha, jc.getString("partido"), jc.getInt("antes"),
+					jc.getInt("despues")));
 		}
 	}
 
@@ -261,6 +279,16 @@ public class PersistenciaAcademias implements IPersistenciaArea {
 				jin.put("disciplina", ins.getDisciplina().getNombre());
 				jin.put("nivel", ins.getNivel().name());
 				jin.put("puntajeELO", ins.getPuntajeELO());
+				JSONArray jHistorial = new JSONArray();
+				for (CambioELO cambio : ins.getHistorialELO()) {
+					JSONObject jc = new JSONObject();
+					jc.put("fecha", cambio.getFecha().toString());
+					jc.put("partido", cambio.getIdPartido());
+					jc.put("antes", cambio.getEloAntes());
+					jc.put("despues", cambio.getEloDespues());
+					jHistorial.put(jc);
+				}
+				jin.put("historialELO", jHistorial);
 				jInscripciones.put(jin);
 			}
 		}

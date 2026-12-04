@@ -1,0 +1,48 @@
+sequenceDiagram
+    autonumber
+    actor Socio as Socio
+    participant Botones as PBotonesTienda
+    participant Ventana as FTienda
+    participant Gestor as GestorTienda
+    participant Club as Club
+    participant Compras as PMisCompras
+
+    Note over Compras,Gestor: Al abrir la ventana: observar(gestorTienda, pMisCompras)
+
+    Socio->>Botones: clic en "Comprar en cafetería"
+    Botones->>Ventana: getProductosCafeteria(), getBonosDisponibles()
+    Ventana-->>Botones: productos y bonos
+    Botones->>Socio: formulario (cantidades, bono, código, puntos, propina)
+    Socio->>Botones: Aceptar
+
+    Botones->>Ventana: consultarAlergenos(carrito)
+    Ventana->>Gestor: consultarAlergenos(usuario, carrito)
+    Gestor-->>Ventana: lista de alérgenos
+    Ventana-->>Botones: lista de alérgenos
+    Botones->>Socio: "Su pedido contiene: ... ¿Continuar?"
+    Socio->>Botones: Sí
+
+    Botones->>Ventana: comprarEnCafeteria(carrito, codigo, puntos, propina, idBono)
+    Ventana->>Gestor: comprarEnCafeteria(usuario, carrito, codigo, puntos, propina, idBono)
+    activate Gestor
+    Gestor->>Club: buscarProducto / buscarExistencia
+    Gestor->>Gestor: validar existencias, bebida caliente, código, bono y puntos
+
+    alt alguna regla no se cumple
+        Gestor-->>Ventana: lanza ClubException (motivo)
+        Ventana-->>Botones: ClubException
+        Botones->>Ventana: mostrarError(e)
+        Ventana->>Socio: diálogo "Rechazado" con el motivo
+    else la compra es válida
+        Gestor->>Club: descontar existencias y agregarVenta(venta)
+        Gestor->>Gestor: actualizar puntos del cliente
+        Gestor->>Gestor: notificar("comprarEnCafeteria")
+        Gestor-)Compras: update(gestor, "comprarEnCafeteria")
+        Compras->>Ventana: getCliente()
+        Compras->>Compras: actualizar(): puntos y tabla "Mis compras"
+        Gestor-->>Ventana: VentaCafeteria
+        deactivate Gestor
+        Ventana-->>Botones: VentaCafeteria
+        Botones->>Ventana: mostrarMensaje(resumen)
+        Ventana->>Socio: subtotal, impuesto, descuento, propina, total y puntos ganados
+    end

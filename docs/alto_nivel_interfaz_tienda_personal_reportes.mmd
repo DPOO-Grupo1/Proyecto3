@@ -1,0 +1,46 @@
+flowchart LR
+    subgraph Vista["Vista (presentacion)"]
+        direction TB
+        FS[FSocio] --> FT
+        FE[FEmpleado] --> FT
+        FE --> FTE
+        FA[FAdministrador] --> FI
+        FA --> FR
+        FA --> FP
+        FA --> FG
+
+        FT["FTienda<br/>PMisCompras · PBotonesTienda"]
+        FTE["FTurnosEmpleado<br/>PMisTurnos · PMisSugerencias"]
+        FI["FInventario<br/>PTablaInventario · PBotonesInventario · PInstalaciones"]
+        FR["FReportes<br/>PMensualidades · PReporteFinanciero<br/>PReporteDeportivo · PHistorial"]
+        FP["FPersonal<br/>PTurnosPublicados · PSolicitudes · PSugerencias"]
+        FG["FGraficas<br/>PGraficaIngresos"]
+    end
+
+    C["Controlador<br/>una sola instancia de cada gestor"]
+
+    subgraph Modelo["Modelo (logica + modelo)"]
+        direction TB
+        GT[GestorTienda]
+        GP[GestorPersonal]
+        GR[GestorReportes]
+        GU[GestorUsuarios]
+        CL[(Club)]
+        GT --> CL
+        GP --> CL
+        GR --> CL
+        GU --> CL
+    end
+
+    FT & FTE & FI & FR & FP & FG -- "piden el gestor" --> C
+    C --> GT & GP & GR & GU
+
+    GT -. "notifica a" .-> FT
+    GT -. "notifica a" .-> FI
+    GT -. "notifica a" .-> FR
+    GT -. "notifica a" .-> FG
+    GP -. "notifica a" .-> FTE
+    GP -. "notifica a" .-> FP
+    GR -. "notifica a" .-> FR
+    GR -. "notifica a" .-> FG
+    GU -. "notifica a" .-> FR

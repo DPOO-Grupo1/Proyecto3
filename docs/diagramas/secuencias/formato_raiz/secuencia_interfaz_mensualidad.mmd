@@ -1,0 +1,39 @@
+sequenceDiagram
+    autonumber
+    actor Admin as Administrador
+    participant PMens as PMensualidades
+    participant Ventana as FReportes
+    participant Gestor as GestorReportes
+    participant Socio as Socio
+    participant PFin as PReporteFinanciero
+    participant PGraf as PGraficaIngresos
+
+    Note over PMens,Gestor: FReportes: observar(gestorReportes, pMensualidades) y observar(gestorReportes, pFinanciero)
+    Note over PGraf,Gestor: FGraficas (si está abierta): observar(gestorReportes, pIngresos)
+
+    Admin->>PMens: escoge socio, mes y valor y oprime "Registrar pago"
+    PMens->>PMens: leerPeriodo() y PFormulario.leerDecimal(valor)
+    PMens->>Ventana: registrarPago(socio, periodo, valor)
+    Ventana->>Gestor: registrarPago(usuario, socioID, periodo, valor)
+    activate Gestor
+    Gestor->>Gestor: verificarAdministrador(usuario)
+
+    alt mes ya pagado, valor <= 0 o socio inexistente
+        Gestor-->>Ventana: lanza ClubException (motivo)
+        Ventana-->>PMens: ClubException
+        PMens->>Ventana: mostrarError(e)
+    else pago válido
+        Gestor->>Socio: registrar la mensualidad (periodo, valor, fecha del club)
+        Gestor->>Gestor: notificar("registrarPago")
+        par cada observador se refresca solo
+            Gestor-)PMens: update(...) → actualizar(): tabla de pagos
+        and
+            Gestor-)PFin: update(...) → generar(): reporte del periodo
+        and
+            Gestor-)PGraf: update(...) → actualizarGrafica(): barras de ingresos
+        end
+        Gestor-->>Ventana: Mensualidad
+        deactivate Gestor
+        Ventana-->>PMens: Mensualidad
+        PMens->>Ventana: mostrarMensaje("... pagó 2026-12 y quedó al día")
+    end

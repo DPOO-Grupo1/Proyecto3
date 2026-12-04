@@ -5,22 +5,24 @@
     <id>UMLNote</id>
     <coordinates>
       <x>0</x>
-      <y>-330</y>
-      <w>634</w>
-      <h>249</h>
+      <y>-360</y>
+      <w>642</w>
+      <h>281</h>
     </coordinates>
     <panel_attributes>Diagrama de alto nivel de la interfaz (Proyecto 3)
 --
 Cómo se conecta la interfaz Swing (presentacion) con el dominio (logica y modelo).
-1. FLogin autentica con GestorUsuarios y abre la ventana del rol (FAdministrador,
-   FEmpleado o FSocio). Las líneas de color salen de cada rol hacia las ventanas
-   de área que crea en crearVentana(area) (método plantilla de FRol).
-2. Cada ventana de área extiende FArea y se arma con paneles (P*). Los paneles
-   no conocen a los gestores: le piden todo a su ventana.
-3. La ventana pide el gestor al Controlador y lo llama. Una línea ventana -&gt; gestor
-   significa que la ventana llama al gestor y registra sus paneles como observadores
-   (FArea.observar(gestor, panel)). Cuando el gestor cambia algo llama notificar()
-   y los paneles se actualizan solos en update().
+La interfaz entra a la lógica por un solo punto: el Controlador. Él carga el Club,
+maneja la sesión y crea una sola instancia de cada gestor; las ventanas le piden
+el gestor (getGestorX()) y así todos los paneles observan el mismo objeto.
+1. FLogin autentica (Controlador.iniciarSesion) y abre la ventana del rol. Las líneas
+   de color salen de cada rol hacia las ventanas que crea en crearVentana(area).
+2. Cada ventana de área extiende FArea, dice qué gestores usa y se arma con paneles.
+   Los paneles no conocen a los gestores: le piden todo a su ventana.
+3. La ventana llama al gestor y registra sus paneles como observadores
+   (FArea.observar). Cuando el gestor cambia algo llama notificar() y los paneles
+   se actualizan solos en update(). Así la lógica le avisa a la interfaz
+   sin conocer ninguna clase de Swing.
 4. Los gestores validan y cambian el modelo que guarda Club. CentralPersistencia
    carga el Club al iniciar y lo guarda al cerrar sesión o la ventana del rol.
 bg=yellow</panel_attributes>
@@ -173,10 +175,12 @@ r2=gestores (uno por área)</panel_attributes>
       <x>760</x>
       <y>470</y>
       <w>430</w>
-      <h>88</h>
+      <h>114</h>
     </coordinates>
     <panel_attributes>FEquiposAdministrador
 {FEquipos -&gt; FArea}
+--
+usa: GestorDeportes
 --
 PFormulariosEquipo, PBotonesEquipo
 PListaEquipos, PDetalleEquipo
@@ -187,12 +191,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>603</y>
+      <y>629</y>
       <w>430</w>
-      <h>88</h>
+      <h>114</h>
     </coordinates>
     <panel_attributes>FEquiposEntrenador
 {FEquipos -&gt; FArea}
+--
+usa: GestorDeportes, GestorCompetencias
 --
 PPartidosEntrenador, PBotonesEntrenador
 PListaEquipos, PDetalleEquipo
@@ -203,12 +209,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>736</y>
+      <y>788</y>
       <w>430</w>
-      <h>88</h>
+      <h>114</h>
     </coordinates>
     <panel_attributes>FCompetenciasAdministrador
 {FConsultaCompetencias -&gt; FArea}
+--
+usa: GestorCompetencias, GestorDeportes (solo consulta)
 --
 PBotonesCompetencias, PListaCompetencias
 PDetalleCompetencia
@@ -219,12 +227,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>869</y>
+      <y>947</y>
       <w>430</w>
-      <h>88</h>
+      <h>114</h>
     </coordinates>
     <panel_attributes>FDeportesSocio
 {FConsultaCompetencias -&gt; FArea}
+--
+usa: GestorDeportes, GestorCompetencias
 --
 PMiInformacion, PListaCompetencias
 PDetalleCompetencia
@@ -235,12 +245,16 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>1002</y>
+      <y>1106</y>
       <w>430</w>
-      <h>105</h>
+      <h>165</h>
     </coordinates>
     <panel_attributes>FGraficas
 {FArea}
+--
+usa: GestorDeportes, GestorCompetencias
+     GestorAcademias, GestorTienda
+     GestorReportes
 --
 PGraficaResultados, PGraficaEstadisticas
 PGraficaEvolucion, PGraficaELO
@@ -252,12 +266,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>1152</y>
+      <y>1316</y>
       <w>430</w>
-      <h>88</h>
+      <h>114</h>
     </coordinates>
     <panel_attributes>FTorneosAdministrador
 {FTorneos -&gt; FArea}
+--
+usa: GestorTorneos
 --
 PBotonesTorneosAdministrador, PListaTorneos
 PDetalleTorneo
@@ -268,12 +284,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>1285</y>
+      <y>1475</y>
       <w>430</w>
-      <h>88</h>
+      <h>114</h>
     </coordinates>
     <panel_attributes>FTorneosJugador
 {FTorneos -&gt; FArea}
+--
+usa: GestorTorneos
 --
 PBotonesTorneosJugador, PListaTorneos
 PDetalleTorneo
@@ -284,12 +302,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>1418</y>
+      <y>1634</y>
       <w>430</w>
-      <h>88</h>
+      <h>114</h>
     </coordinates>
     <panel_attributes>FAcademiasAdministrador
 {FAcademias -&gt; FArea}
+--
+usa: GestorAcademias
 --
 PInscribirSocio, PReservasClub
 PInstalaciones, PRanking
@@ -300,12 +320,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>1551</y>
+      <y>1793</y>
       <w>430</w>
-      <h>105</h>
+      <h>131</h>
     </coordinates>
     <panel_attributes>FAcademiasSocio
 {FAcademias -&gt; FArea}
+--
+usa: GestorAcademias, GestorEntrenamiento
 --
 PMisAcademias, PMisReservas
 PMisPartidos, PMisEntrenamientos
@@ -317,12 +339,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>1701</y>
+      <y>1969</y>
       <w>430</w>
-      <h>71</h>
+      <h>97</h>
     </coordinates>
     <panel_attributes>FEntrenamientos
 {FArea}
+--
+usa: GestorEntrenamiento, GestorAcademias
 --
 PSesiones, PPracticasSinResultado
 bg=#E8F5E9</panel_attributes>
@@ -332,12 +356,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>1817</y>
+      <y>2111</y>
       <w>430</w>
-      <h>88</h>
+      <h>114</h>
     </coordinates>
     <panel_attributes>FInventario
 {FArea}
+--
+usa: GestorTienda
 --
 PTablaInventario, PBotonesInventario
 PInstalaciones
@@ -348,12 +374,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>1950</y>
+      <y>2270</y>
       <w>430</w>
-      <h>71</h>
+      <h>97</h>
     </coordinates>
     <panel_attributes>FTienda
 {FArea}
+--
+usa: GestorTienda
 --
 PMisCompras, PBotonesTienda
 bg=#E8F5E9</panel_attributes>
@@ -363,12 +391,15 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>2066</y>
+      <y>2412</y>
       <w>430</w>
-      <h>88</h>
+      <h>131</h>
     </coordinates>
     <panel_attributes>FReportes
 {FArea}
+--
+usa: GestorReportes, GestorTienda
+     GestorUsuarios
 --
 PMensualidades, PReporteFinanciero
 PReporteDeportivo, PHistorial
@@ -379,12 +410,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>2199</y>
+      <y>2588</y>
       <w>430</w>
-      <h>88</h>
+      <h>114</h>
     </coordinates>
     <panel_attributes>FPersonal
 {FArea}
+--
+usa: GestorPersonal
 --
 PTurnosPublicados, PSolicitudes
 PSugerencias
@@ -395,12 +428,14 @@ bg=#E8F5E9</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>760</x>
-      <y>2332</y>
+      <y>2747</y>
       <w>430</w>
-      <h>71</h>
+      <h>97</h>
     </coordinates>
     <panel_attributes>FTurnosEmpleado
 {FArea}
+--
+usa: GestorPersonal
 --
 PMisTurnos, PMisSugerencias
 bg=#E8F5E9</panel_attributes>
@@ -412,7 +447,7 @@ bg=#E8F5E9</panel_attributes>
       <x>700</x>
       <y>400</y>
       <w>550</w>
-      <h>2048</h>
+      <h>2489</h>
     </coordinates>
     <panel_attributes>ventanas de área (presentacion.*)
 fontsize=14</panel_attributes>
@@ -572,13 +607,13 @@ fg=#1565C0</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>290</x>
-      <y>744</y>
+      <y>796</y>
       <w>480</w>
-      <h>217</h>
+      <h>165</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#1565C0</panel_attributes>
-    <additional_attributes>10.0;207.0;70.0;207.0;70.0;10.0;470.0;10.0</additional_attributes>
+    <additional_attributes>10.0;155.0;70.0;155.0;70.0;10.0;470.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -586,11 +621,11 @@ fg=#1565C0</panel_attributes>
       <x>290</x>
       <y>955</y>
       <w>480</w>
-      <h>75</h>
+      <h>179</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#1565C0</panel_attributes>
-    <additional_attributes>10.0;10.0;90.0;10.0;90.0;65.0;470.0;65.0</additional_attributes>
+    <additional_attributes>10.0;10.0;90.0;10.0;90.0;169.0;470.0;169.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -598,11 +633,11 @@ fg=#1565C0</panel_attributes>
       <x>290</x>
       <y>969</y>
       <w>480</w>
-      <h>211</h>
+      <h>375</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#1565C0</panel_attributes>
-    <additional_attributes>10.0;10.0;110.0;10.0;110.0;201.0;470.0;201.0</additional_attributes>
+    <additional_attributes>10.0;10.0;110.0;10.0;110.0;365.0;470.0;365.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -610,11 +645,11 @@ fg=#1565C0</panel_attributes>
       <x>290</x>
       <y>983</y>
       <w>480</w>
-      <h>463</h>
+      <h>679</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#1565C0</panel_attributes>
-    <additional_attributes>10.0;10.0;130.0;10.0;130.0;453.0;470.0;453.0</additional_attributes>
+    <additional_attributes>10.0;10.0;130.0;10.0;130.0;669.0;470.0;669.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -622,11 +657,11 @@ fg=#1565C0</panel_attributes>
       <x>290</x>
       <y>997</y>
       <w>480</w>
-      <h>848</h>
+      <h>1142</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#1565C0</panel_attributes>
-    <additional_attributes>10.0;10.0;150.0;10.0;150.0;838.0;470.0;838.0</additional_attributes>
+    <additional_attributes>10.0;10.0;150.0;10.0;150.0;1132.0;470.0;1132.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -634,11 +669,11 @@ fg=#1565C0</panel_attributes>
       <x>290</x>
       <y>1011</y>
       <w>480</w>
-      <h>1083</h>
+      <h>1429</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#1565C0</panel_attributes>
-    <additional_attributes>10.0;10.0;170.0;10.0;170.0;1073.0;470.0;1073.0</additional_attributes>
+    <additional_attributes>10.0;10.0;170.0;10.0;170.0;1419.0;470.0;1419.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -646,23 +681,23 @@ fg=#1565C0</panel_attributes>
       <x>290</x>
       <y>1025</y>
       <w>480</w>
-      <h>1202</h>
+      <h>1591</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#1565C0</panel_attributes>
-    <additional_attributes>10.0;10.0;190.0;10.0;190.0;1192.0;470.0;1192.0</additional_attributes>
+    <additional_attributes>10.0;10.0;190.0;10.0;190.0;1581.0;470.0;1581.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>290</x>
-      <y>611</y>
+      <y>637</y>
       <w>480</w>
-      <h>574</h>
+      <h>548</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#2E7D32</panel_attributes>
-    <additional_attributes>10.0;564.0;210.0;564.0;210.0;10.0;470.0;10.0</additional_attributes>
+    <additional_attributes>10.0;538.0;210.0;538.0;210.0;10.0;470.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -670,11 +705,11 @@ fg=#2E7D32</panel_attributes>
       <x>290</x>
       <y>1179</y>
       <w>480</w>
-      <h>134</h>
+      <h>324</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#2E7D32</panel_attributes>
-    <additional_attributes>10.0;10.0;230.0;10.0;230.0;124.0;470.0;124.0</additional_attributes>
+    <additional_attributes>10.0;10.0;230.0;10.0;230.0;314.0;470.0;314.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -682,11 +717,11 @@ fg=#2E7D32</panel_attributes>
       <x>290</x>
       <y>1193</y>
       <w>480</w>
-      <h>536</h>
+      <h>804</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#2E7D32</panel_attributes>
-    <additional_attributes>10.0;10.0;250.0;10.0;250.0;526.0;470.0;526.0</additional_attributes>
+    <additional_attributes>10.0;10.0;250.0;10.0;250.0;794.0;470.0;794.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -694,11 +729,11 @@ fg=#2E7D32</panel_attributes>
       <x>290</x>
       <y>1207</y>
       <w>480</w>
-      <h>771</h>
+      <h>1091</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#2E7D32</panel_attributes>
-    <additional_attributes>10.0;10.0;270.0;10.0;270.0;761.0;470.0;761.0</additional_attributes>
+    <additional_attributes>10.0;10.0;270.0;10.0;270.0;1081.0;470.0;1081.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -706,35 +741,35 @@ fg=#2E7D32</panel_attributes>
       <x>290</x>
       <y>1221</y>
       <w>480</w>
-      <h>1139</h>
+      <h>1554</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#2E7D32</panel_attributes>
-    <additional_attributes>10.0;10.0;290.0;10.0;290.0;1129.0;470.0;1129.0</additional_attributes>
+    <additional_attributes>10.0;10.0;290.0;10.0;290.0;1544.0;470.0;1544.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>290</x>
-      <y>877</y>
+      <y>955</y>
       <w>480</w>
-      <h>498</h>
+      <h>420</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#E65100</panel_attributes>
-    <additional_attributes>10.0;488.0;310.0;488.0;310.0;10.0;470.0;10.0</additional_attributes>
+    <additional_attributes>10.0;410.0;310.0;410.0;310.0;10.0;470.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>290</x>
-      <y>1307</y>
+      <y>1369</y>
       <w>480</w>
-      <h>82</h>
+      <h>148</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#E65100</panel_attributes>
-    <additional_attributes>10.0;72.0;330.0;72.0;330.0;10.0;470.0;10.0</additional_attributes>
+    <additional_attributes>10.0;10.0;330.0;10.0;330.0;138.0;470.0;138.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -742,11 +777,11 @@ fg=#E65100</panel_attributes>
       <x>290</x>
       <y>1383</y>
       <w>480</w>
-      <h>196</h>
+      <h>438</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#E65100</panel_attributes>
-    <additional_attributes>10.0;10.0;350.0;10.0;350.0;186.0;470.0;186.0</additional_attributes>
+    <additional_attributes>10.0;10.0;350.0;10.0;350.0;428.0;470.0;428.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -754,19 +789,19 @@ fg=#E65100</panel_attributes>
       <x>290</x>
       <y>1397</y>
       <w>480</w>
-      <h>595</h>
+      <h>915</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 fg=#E65100</panel_attributes>
-    <additional_attributes>10.0;10.0;370.0;10.0;370.0;585.0;470.0;585.0</additional_attributes>
+    <additional_attributes>10.0;10.0;370.0;10.0;370.0;905.0;470.0;905.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>1880</x>
-      <y>731</y>
+      <y>470</y>
       <w>400</w>
-      <h>100</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>GestorDeportes
 --
@@ -778,9 +813,9 @@ bg=#E3F2FD</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>1880</x>
-      <y>871</y>
+      <y>570</y>
       <w>400</w>
-      <h>86</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>GestorCompetencias
 --
@@ -792,9 +827,9 @@ bg=#E3F2FD</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>1880</x>
-      <y>1227</y>
+      <y>670</y>
       <w>400</w>
-      <h>70</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>GestorTorneos
 --
@@ -806,9 +841,9 @@ bg=#E3F2FD</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>1880</x>
-      <y>1421</y>
+      <y>770</y>
       <w>400</w>
-      <h>86</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>GestorAcademias
 --
@@ -820,9 +855,9 @@ bg=#E3F2FD</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>1880</x>
-      <y>1635</y>
+      <y>870</y>
       <w>400</w>
-      <h>70</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>GestorEntrenamiento
 --
@@ -834,9 +869,9 @@ bg=#E3F2FD</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>1880</x>
-      <y>1745</y>
+      <y>970</y>
       <w>400</w>
-      <h>86</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>GestorTienda
 --
@@ -848,9 +883,9 @@ bg=#E3F2FD</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>1880</x>
-      <y>1871</y>
+      <y>1070</y>
       <w>400</w>
-      <h>70</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>GestorReportes
 --
@@ -862,9 +897,9 @@ bg=#E3F2FD</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>1880</x>
-      <y>2075</y>
+      <y>1170</y>
       <w>400</w>
-      <h>70</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>GestorUsuarios
 --
@@ -876,9 +911,9 @@ bg=#E3F2FD</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>1880</x>
-      <y>2270</y>
+      <y>1270</y>
       <w>400</w>
-      <h>70</h>
+      <h>60</h>
     </coordinates>
     <panel_attributes>GestorPersonal
 --
@@ -892,7 +927,7 @@ bg=#E3F2FD</panel_attributes>
       <x>1820</x>
       <y>400</y>
       <w>560</w>
-      <h>1960</h>
+      <h>950</h>
     </coordinates>
     <panel_attributes>logica
 fontsize=14</panel_attributes>
@@ -904,10 +939,10 @@ fontsize=14</panel_attributes>
       <x>2240</x>
       <y>231</y>
       <w>90</w>
-      <h>530</h>
+      <h>269</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;520.0;40.0;520.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;259.0;40.0;259.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -915,10 +950,10 @@ fontsize=14</panel_attributes>
       <x>2240</x>
       <y>231</y>
       <w>90</w>
-      <h>670</h>
+      <h>369</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;660.0;40.0;660.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;359.0;40.0;359.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -926,10 +961,10 @@ fontsize=14</panel_attributes>
       <x>2240</x>
       <y>231</y>
       <w>90</w>
-      <h>1026</h>
+      <h>469</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;1016.0;40.0;1016.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;459.0;40.0;459.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -937,10 +972,10 @@ fontsize=14</panel_attributes>
       <x>2240</x>
       <y>231</y>
       <w>90</w>
-      <h>1220</h>
+      <h>569</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;1210.0;40.0;1210.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;559.0;40.0;559.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -948,10 +983,10 @@ fontsize=14</panel_attributes>
       <x>2240</x>
       <y>231</y>
       <w>90</w>
-      <h>1434</h>
+      <h>669</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;1424.0;40.0;1424.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;659.0;40.0;659.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -959,10 +994,10 @@ fontsize=14</panel_attributes>
       <x>2240</x>
       <y>231</y>
       <w>90</w>
-      <h>1544</h>
+      <h>769</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;1534.0;40.0;1534.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;759.0;40.0;759.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -970,10 +1005,10 @@ fontsize=14</panel_attributes>
       <x>2240</x>
       <y>231</y>
       <w>90</w>
-      <h>1670</h>
+      <h>869</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;1660.0;40.0;1660.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;859.0;40.0;859.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -981,10 +1016,10 @@ fontsize=14</panel_attributes>
       <x>2240</x>
       <y>231</y>
       <w>90</w>
-      <h>1874</h>
+      <h>969</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;1864.0;40.0;1864.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;959.0;40.0;959.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -992,297 +1027,22 @@ fontsize=14</panel_attributes>
       <x>2240</x>
       <y>231</y>
       <w>90</w>
-      <h>2069</h>
+      <h>1069</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;2059.0;40.0;2059.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;50.0;80.0;50.0;80.0;1059.0;40.0;1059.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>1180</x>
-      <y>476</y>
-      <w>710</w>
-      <h>281</h>
+      <x>1210</x>
+      <y>265</y>
+      <w>1390</w>
+      <h>145</h>
     </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;50.0;10.0;50.0;271.0;700.0;271.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>609</y>
-      <w>710</w>
-      <h>162</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;65.0;10.0;65.0;152.0;700.0;152.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>742</y>
-      <w>710</w>
-      <h>43</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-solo consulta</panel_attributes>
-    <additional_attributes>10.0;10.0;80.0;10.0;80.0;33.0;700.0;33.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>779</y>
-      <w>710</w>
-      <h>116</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;106.0;95.0;106.0;95.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>793</y>
-      <w>710</w>
-      <h>235</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;225.0;110.0;225.0;110.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>623</y>
-      <w>710</w>
-      <h>274</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;125.0;10.0;125.0;264.0;700.0;264.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>756</y>
-      <w>710</w>
-      <h>155</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;140.0;10.0;140.0;145.0;700.0;145.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>889</y>
-      <w>710</w>
-      <h>36</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;155.0;10.0;155.0;26.0;700.0;26.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>919</y>
-      <w>710</w>
-      <h>123</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;113.0;170.0;113.0;170.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1158</y>
-      <w>710</w>
-      <h>95</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;185.0;10.0;185.0;85.0;700.0;85.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1247</y>
-      <w>710</w>
-      <h>64</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;54.0;200.0;54.0;200.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1036</y>
-      <w>710</w>
-      <h>411</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;215.0;10.0;215.0;401.0;700.0;401.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1424</y>
-      <w>710</w>
-      <h>37</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;230.0;10.0;230.0;27.0;700.0;27.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1455</y>
-      <w>710</w>
-      <h>122</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;112.0;245.0;112.0;245.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1469</y>
-      <w>710</w>
-      <h>258</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;248.0;260.0;248.0;260.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1571</y>
-      <w>710</w>
-      <h>90</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;275.0;10.0;275.0;80.0;700.0;80.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1655</y>
-      <w>710</w>
-      <h>86</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;76.0;290.0;76.0;290.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1050</y>
-      <w>710</w>
-      <h>721</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;305.0;10.0;305.0;711.0;700.0;711.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1765</y>
-      <w>710</w>
-      <h>78</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;68.0;320.0;68.0;320.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1779</y>
-      <w>710</w>
-      <h>197</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;187.0;335.0;187.0;335.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1793</y>
-      <w>710</w>
-      <h>299</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;289.0;350.0;289.0;350.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1064</y>
-      <w>710</w>
-      <h>833</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;365.0;10.0;365.0;823.0;700.0;823.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>1891</y>
-      <w>710</w>
-      <h>215</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;205.0;380.0;205.0;380.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>2081</y>
-      <w>710</w>
-      <h>39</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;29.0;395.0;29.0;395.0;10.0;700.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>2205</y>
-      <w>710</w>
-      <h>91</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;410.0;10.0;410.0;81.0;700.0;81.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>1180</x>
-      <y>2290</y>
-      <w>710</w>
-      <h>68</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;</panel_attributes>
-    <additional_attributes>10.0;58.0;425.0;58.0;425.0;10.0;700.0;10.0</additional_attributes>
+    <panel_attributes>lt=.&gt;
+las ventanas de área le piden los gestores al Controlador (getGestorX())</panel_attributes>
+    <additional_attributes>10.0;135.0;10.0;110.0;1380.0;110.0;1380.0;10.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>

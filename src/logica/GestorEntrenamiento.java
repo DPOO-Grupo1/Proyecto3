@@ -226,8 +226,8 @@ public class GestorEntrenamiento extends Gestor {
 	}
 
 	/**
-	 * RF16. Registra la evaluación de un socio en una sesión finalizada.
-	 * La nota va de 1 a 5. Evaluar es opcional.
+	 * RF16 y HU-T03. Registra la evaluación de un socio en una sesión finalizada.
+	 * La nota va de 1 a 5 y solo se evalúa a quien asistió o llegó tarde. Evaluar es opcional.
 	 */
 	public void registrarEvaluacion(Usuario quien, String idSesion, String socioID, int nota, String comentario)
 			throws PermisoDenegadoException, NoEncontradoException, EstadoInvalidoException, DatoInvalidoException {
@@ -244,7 +244,15 @@ public class GestorEntrenamiento extends Gestor {
 			throw new NoEncontradoException("El socio con id '" + socioID + "' no está convocado a la sesión " + idSesion);
 		}
 
+		// Primero se valida la nota (1 a 5) y después que el jugador haya asistido (HU-T03)
 		Evaluacion eval = new Evaluacion(nota, comentario);
+		if (conv.getAsistencia() == EstadoAsistencia.PENDIENTE) {
+			throw new EstadoInvalidoException("Primero se registra la asistencia de " + conv.getSocio().getNombreCompleto());
+		}
+		if (conv.getAsistencia() == EstadoAsistencia.FALTO) {
+			throw new EstadoInvalidoException(conv.getSocio().getNombreCompleto()
+					+ " faltó a la sesión y no se puede evaluar");
+		}
 		conv.asignarEvaluacion(eval);
 		notificar("registrarEvaluacion");
 	}
@@ -269,6 +277,23 @@ public class GestorEntrenamiento extends Gestor {
 		for (SesionEntrenamiento s : club.getSesiones()) {
 			if (fecha == null || s.getFecha().equals(fecha)) {
 				resultado.add(s);
+			}
+		}
+		return resultado;
+	}
+
+	/**
+	 * Sesiones de las que es responsable el entrenador, de la más reciente a la más antigua.
+	 * El administrador ve todas.
+	 */
+	public List<SesionEntrenamiento> consultarMisSesiones(Usuario quien) throws PermisoDenegadoException {
+		if (!(quien instanceof Entrenador) && !(quien instanceof Administrador)) {
+			throw new PermisoDenegadoException("Solo un entrenador o el administrador pueden consultar las sesiones");
+		}
+		List<SesionEntrenamiento> resultado = new ArrayList<SesionEntrenamiento>();
+		for (SesionEntrenamiento s : club.getSesiones()) {
+			if (quien instanceof Administrador || s.getEntrenador() == quien) {
+				resultado.add(0, s);
 			}
 		}
 		return resultado;

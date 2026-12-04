@@ -119,5 +119,22 @@ public class GestorEntrenamientoTest {
 		assertThrows(DatoInvalidoException.class,
 				() -> gestor.registrarEvaluacion(datos.e1, sesion.getId(), "S1", 6, "Nota inválida"));
 	}
-}
 
+	@Test
+	public void huT03SoloSeEvaluaAQuienAsistioOLlegoTarde() throws Exception {
+		SesionEntrenamiento sesion = gestor.planearSesion(datos.e1, "Tenis", "I1", MANANA,
+				LocalTime.of(8, 0), 60, Arrays.asList("S1", "S2", "S3"));
+		gestor.finalizarSesion(datos.e1, sesion.getId());
+		gestor.registrarAsistencia(datos.e1, sesion.getId(), "S1", "faltó");
+		gestor.registrarAsistencia(datos.e1, sesion.getId(), "S2", "llegó tarde");
+
+		// S1 faltó y S3 no tiene asistencia registrada
+		assertThrows(EstadoInvalidoException.class,
+				() -> gestor.registrarEvaluacion(datos.e1, sesion.getId(), "S1", 3, "No vino"));
+		assertThrows(EstadoInvalidoException.class,
+				() -> gestor.registrarEvaluacion(datos.e1, sesion.getId(), "S3", 3, "Sin asistencia"));
+		// Quien llegó tarde sí se evalúa
+		gestor.registrarEvaluacion(datos.e1, sesion.getId(), "S2", 4, "Buen ritmo");
+		assertEquals(4, sesion.buscarConvocatoria("S2").getEvaluacion().getNota());
+	}
+}

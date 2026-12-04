@@ -3,6 +3,7 @@ package logica;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -14,6 +15,7 @@ import excepciones.EstadoInvalidoException;
 import excepciones.NoEncontradoException;
 import excepciones.PermisoDenegadoException;
 import excepciones.ReglaDeportivaException;
+import modelo.academias.CambioELO;
 import modelo.academias.Disciplina;
 import modelo.academias.EstadisticaPractica;
 import modelo.academias.Inscripcion;
@@ -23,6 +25,7 @@ import modelo.academias.Nivel;
 import modelo.academias.PartidoPractica;
 import modelo.academias.Reserva;
 import modelo.usuarios.Administrador;
+import modelo.usuarios.Entrenador;
 import modelo.usuarios.Socio;
 import modelo.usuarios.Usuario;
 
@@ -169,13 +172,17 @@ public class GestorAcademias extends Gestor {
 	//
 
 	/**
-	 * RF7 y RF4. Registra el ingreso a la instalación para hacer uso de la reserva.
-	 * Valida que no se ingrese con bebidas calientes a canchas de pádel o mesas
-	 * techadas.
+	 * RF7 y HU-S05. Registra el ingreso a la instalación para hacer uso de la reserva.
+	 * Solo el titular usa su reserva. Valida que no se ingrese con bebidas calientes
+	 * a canchas de pádel o mesas techadas.
 	 */
 	public boolean registrarIngreso(Usuario quien, String idReserva, boolean llevaBebidaCaliente)
-			throws NoEncontradoException, EstadoInvalidoException {
+			throws NoEncontradoException, EstadoInvalidoException, PermisoDenegadoException {
+		verificarSocio(quien);
 		Reserva reserva = club.buscarReserva(idReserva);
+		if (reserva.getTitular() != quien) {
+			throw new PermisoDenegadoException("Solo el socio titular puede iniciar el uso de la reserva " + idReserva);
+		}
 
 		if (!reserva.estaActiva()) {
 			throw new EstadoInvalidoException("La reserva no está activa");
@@ -228,7 +235,7 @@ public class GestorAcademias extends Gestor {
 	// RF9: Programar partido de práctica
 
 	/**
-	 * RF9. Programa un partido de práctica sobre una reserva activa.
+	 * RF9 y HU-S04. Programa un partido de práctica sobre una reserva activa del socio que lo pide.
 	 * Valida que los participantes pertenezcan a la misma disciplina, que sus
 	 * niveles sean
 	 * adyacentes (salvo si participa un entrenador, que exime la regla), que la
@@ -238,8 +245,19 @@ public class GestorAcademias extends Gestor {
 	 */
 	public PartidoPractica programarPartidoPractica(Usuario quien, String idReserva, List<String> sociosIDs)
 			throws NoEncontradoException, EstadoInvalidoException, ReglaDeportivaException,
-			ConflictoHorarioException, DatoInvalidoException {
+			ConflictoHorarioException, DatoInvalidoException, PermisoDenegadoException {
+		// HU-A20: el administrador supervisa, no juega partidos
+		if (quien instanceof Administrador) {
+			throw new PermisoDenegadoException("El administrador no puede programar ni inscribirse en partidos de práctica");
+		}
+		verificarSocio(quien);
 		Reserva reserva = club.buscarReserva(idReserva);
+
+		// HU-S04: el partido se programa sobre una reserva propia
+		if (reserva.getTitular() != quien) {
+			throw new PermisoDenegadoException("Solo el titular de la reserva " + idReserva
+					+ " puede programar un partido sobre ella");
+		}
 
 		if (!reserva.estaActiva()) {
 			throw new EstadoInvalidoException("Todo partido de práctica debe programarse sobre una reserva activa");
@@ -308,14 +326,19 @@ public class GestorAcademias extends Gestor {
 	// RF10: Registrar resultado de práctica
 
 	/**
-	 * RF10. Registra los sets, estadísticas y ganador de un partido de práctica y
-	 * actualiza el ELO.
-	 * Solo un socio participante puede registrar el resultado.
+	 * RF10 y HU-T10. Registra los sets, estadísticas y ganador de un partido de práctica y
+	 * actualiza el ELO (guardando el cambio en el historial de cada jugador).
+	 * Solo un entrenador registra el resultado, y solo si el partido ya se jugó.
 	 */
 	public void registrarResultadoPractica(Usuario quien, String idPartido, Map<Socio, EstadisticaPractica> stats)
 			throws NoEncontradoException, EstadoInvalidoException, PermisoDenegadoException,
 			ReglaDeportivaException, DatoInvalidoException {
+		verificarEntrenador(quien);
 		PartidoPractica partido = club.buscarPartidoPractica(idPartido);
+		if (partido.getReserva().getFecha().isAfter(club.getFechaActual())) {
+			throw new EstadoInvalidoException("El partido " + idPartido + " es el " + partido.getReserva().getFecha()
+					+ " y todavía no se ha jugado");
+		}
 		partido.registrarResultado(quien, stats);
 		notificar("registrarResultadoPractica");
 	}
@@ -323,13 +346,17 @@ public class GestorAcademias extends Gestor {
 	// RF11: Consultar historial de partidos
 
 	/**
-	 * RF11. Consulta el historial de partidos de un socio en una disciplina en un
-	 * rango de fechas.
+	 * RF11 y HU-S07. Consulta el historial de partidos de un socio en una disciplina en un
+	 * rango de fechas, en orden cronológico.
 	 * Solo el propio socio o el administrador pueden consultar el historial.
 	 */
 	public List<PartidoPractica> consultarHistorial(Usuario quien, String socioID, String nombreDisciplina,
 			LocalDate desde, LocalDate hasta) throws PermisoDenegadoException, NoEncontradoException,
-			ReglaDeportivaException {
+			ReglaDeportivaException, DatoInvalidoException {
+		// HU-S07: el rango no puede terminar antes de empezar
+		if (desde != null && hasta != null && hasta.isBefore(desde)) {
+			throw new DatoInvalidoException("La fecha final (" + hasta + ") es anterior a la fecha inicial (" + desde + ")");
+		}
 		if (!(quien instanceof Socio) && !(quien instanceof Administrador)) {
 			throw new PermisoDenegadoException("Solo el propio socio o el administrador pueden consultar el historial");
 		}
@@ -352,7 +379,12 @@ public class GestorAcademias extends Gestor {
 			boolean cumpleDesde = (desde == null || !fechaPartido.isBefore(desde));
 			boolean cumpleHasta = (hasta == null || !fechaPartido.isAfter(hasta));
 			if (cumpleDesde && cumpleHasta) {
-				resultado.add(partido);
+				// Ordenamiento por inserción: queda en orden cronológico
+				int i = 0;
+				while (i < resultado.size() && !resultado.get(i).getReserva().getFecha().isAfter(fechaPartido)) {
+					i++;
+				}
+				resultado.add(i, partido);
 			}
 		}
 		return resultado;
@@ -368,6 +400,92 @@ public class GestorAcademias extends Gestor {
 	public List<Inscripcion> consultarRanking(Usuario quien, String nombreDisciplina) throws NoEncontradoException {
 		Disciplina disciplina = club.buscarDisciplina(nombreDisciplina);
 		return disciplina.getRanking();
+	}
+
+	/**
+	 * Partidos de práctica de un socio (programados, jugados y cancelados), del más reciente al más antiguo.
+	 * Solo el propio socio o el administrador pueden consultarlos.
+	 */
+	public List<PartidoPractica> consultarPartidosDe(Usuario quien, String socioID)
+			throws PermisoDenegadoException, NoEncontradoException {
+		Socio socio = club.buscarSocio(socioID);
+		verificarSocioPropioOAdministrador(quien, socio);
+		List<PartidoPractica> resultado = new ArrayList<PartidoPractica>();
+		for (PartidoPractica partido : club.getPartidosPractica()) {
+			if (partido.tieneParticipante(socio)) {
+				resultado.add(0, partido);
+			}
+		}
+		return resultado;
+	}
+
+	/**
+	 * HU-T10. Partidos de práctica programados a los que todavía les falta el resultado.
+	 * Solo para entrenadores.
+	 */
+	public List<PartidoPractica> consultarPartidosSinResultado(Usuario quien) throws PermisoDenegadoException {
+		verificarEntrenador(quien);
+		List<PartidoPractica> resultado = new ArrayList<PartidoPractica>();
+		for (PartidoPractica partido : club.getPartidosPractica()) {
+			if (!partido.isJugado() && !partido.estaCancelado()) {
+				resultado.add(partido);
+			}
+		}
+		return resultado;
+	}
+
+	// Gráfica de líneas: evolución del ELO
+
+	/**
+	 * Evolución del ELO de un socio en una disciplina, para la gráfica de líneas.
+	 * La llave es la fecha y el partido ("Inicio" para el ELO antes del primer partido)
+	 * y el valor es el ELO después de ese partido. El orden es el de los partidos.
+	 * La pueden consultar el propio socio, los entrenadores y el administrador.
+	 */
+	public Map<String, Integer> consultarEvolucionELO(Usuario quien, String socioID, String nombreDisciplina)
+			throws PermisoDenegadoException, NoEncontradoException, ReglaDeportivaException {
+		Socio socio = club.buscarSocio(socioID);
+		if (!(quien instanceof Entrenador)) {
+			verificarSocioPropioOAdministrador(quien, socio);
+		}
+		Disciplina disciplina = club.buscarDisciplina(nombreDisciplina);
+		Inscripcion inscripcion = socio.getInscripcion(disciplina);
+		if (inscripcion == null) {
+			throw new ReglaDeportivaException("El socio " + socio.getNombreCompleto() + " no está inscrito en "
+					+ disciplina.getNombre());
+		}
+
+		// LinkedHashMap conserva el orden en que se agregan los puntos
+		Map<String, Integer> evolucion = new LinkedHashMap<String, Integer>();
+		evolucion.put("Inicio", inscripcion.getEloInicial());
+		for (CambioELO cambio : inscripcion.getHistorialELO()) {
+			evolucion.put(cambio.getFecha() + " " + cambio.getIdPartido(), cambio.getEloDespues());
+		}
+		return evolucion;
+	}
+
+	private void verificarSocioPropioOAdministrador(Usuario quien, Socio socio) throws PermisoDenegadoException {
+		if (quien instanceof Administrador || quien == socio) {
+			return;
+		}
+		throw new PermisoDenegadoException("Solo el propio socio o el administrador pueden consultar esta información");
+	}
+
+	/**
+	 * HU-S06. Posición del socio en el ranking de la disciplina (1 es el primero).
+	 * Se rechaza si no está inscrito en esa disciplina o si consulta la posición de otro socio.
+	 */
+	public int consultarPosicionRanking(Usuario quien, String socioID, String nombreDisciplina)
+			throws PermisoDenegadoException, NoEncontradoException, ReglaDeportivaException {
+		Socio socio = club.buscarSocio(socioID);
+		verificarSocioPropioOAdministrador(quien, socio);
+		Disciplina disciplina = club.buscarDisciplina(nombreDisciplina);
+		Inscripcion inscripcion = socio.getInscripcion(disciplina);
+		if (inscripcion == null) {
+			throw new ReglaDeportivaException("El socio " + socio.getNombreCompleto() + " no está inscrito en "
+					+ disciplina.getNombre());
+		}
+		return disciplina.getRanking().indexOf(inscripcion) + 1;
 	}
 
 	// RF36: Consultar reservas e instalaciones

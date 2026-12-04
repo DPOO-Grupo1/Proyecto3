@@ -5,6 +5,7 @@ import presentacion.academias.FAcademiasAdministrador;
 import presentacion.deportes.FCompetenciasAdministrador;
 import presentacion.deportes.FEquiposAdministrador;
 import presentacion.graficas.FGraficas;
+import presentacion.reportes.FReportes;
 import presentacion.tienda.FInventario;
 import presentacion.torneos.FTorneosAdministrador;
 
@@ -59,6 +60,9 @@ public class FAdministrador extends FRol {
 		// Las demás áreas devuelven su ventana cuando esté lista
 		if (INVENTARIO.equals(area)) {
 			return new FInventario(this.controlador);
+		}
+		if (REPORTES.equals(area)) {
+			return new FReportes(this.controlador);
 		}
 		
 		return null;

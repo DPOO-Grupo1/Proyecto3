@@ -137,7 +137,7 @@
       "solicitudes": [{
         "fecha": "2026-12-04",
         "nuevoFin": "17:00",
-        "estado": "PENDIENTE",
+        "estado": "RECHAZADA",
         "nuevoDia": "THURSDAY",
         "nuevoInicio": "09:00"
       }]
@@ -247,7 +247,7 @@
       "descripcion": "bebida",
       "fecha": "2026-12-04",
       "tipo": "Artículo",
-      "estado": "PENDIENTE",
+      "estado": "APROBADA",
       "motivo": null,
       "empleado": 1,
       "nombre": "Canelazo"

@@ -1,7 +1,13 @@
 package logica;
 
+import java.time.LocalDate;
+
 import excepciones.AutenticacionException;
+import excepciones.DatoInvalidoException;
+import excepciones.DuplicadoException;
 import excepciones.NoEncontradoException;
+import excepciones.PermisoDenegadoException;
+import modelo.usuarios.Socio;
 import modelo.usuarios.Usuario;
 
 /**
@@ -32,5 +38,33 @@ public class GestorUsuarios extends Gestor {
 			throw new AutenticacionException("Login o contraseña incorrectos");
 		}
 		return usuario;
+	}
+	/**
+	 * HU-A02: el administrador registra un socio nuevo con sus datos y credenciales.
+	 */
+	public Socio registrarSocio(Usuario quien, String nombre, String apellidos, String documento,
+			LocalDate fechaNacimiento, String login, String password)
+			throws PermisoDenegadoException, DatoInvalidoException, DuplicadoException {
+
+		verificarAdministrador(quien);
+		if (nombre == null || nombre.trim().isEmpty() || apellidos == null || apellidos.trim().isEmpty() || documento == null || documento.trim().isEmpty()
+				|| login == null || login.trim().isEmpty() || password == null || password.isEmpty()|| fechaNacimiento == null) {
+			throw new DatoInvalidoException("Faltan datos del socio");
+		}
+		if (fechaNacimiento.isAfter(club.getFechaActual())) {
+			throw new DatoInvalidoException("La fecha de nacimiento no puede ser mayor a la fecha actual");
+		}
+		if (club.existeUsuario(login)) {
+			throw new DuplicadoException("El login ya existe");
+		}
+		try {
+			club.buscarSocio(documento);
+			throw new DuplicadoException("Ya existe un socio con el documento " + documento);
+		} catch (NoEncontradoException e) {
+		}
+		Socio socio = new Socio(login, password, nombre, apellidos, documento, fechaNacimiento);
+		club.agregarUsuario(socio);
+		notificar("registrarSocio");
+		return socio;
 	}
 }

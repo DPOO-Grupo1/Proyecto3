@@ -25,8 +25,8 @@ import modelo.usuarios.Usuario;
 import presentacion.FArea;
 
 /**
- * Reportes y mensualidades del administrador: historial global (RF28), reportes financiero
- * y deportivo (RF34) y registro de mensualidades (RF35). Cada opción de la consola es una pestaña.
+ * Reportes y mensualidades del administrador: registro de socios (HU-A02), historial global (RF28),
+ * reportes financiero y deportivo (RF34) y registro de mensualidades (RF35). Cada opción de la consola es una pestaña.
  * Las pestañas que muestran datos observan a los gestores de donde salen esos datos.
  */
 @SuppressWarnings("serial")
@@ -42,10 +42,11 @@ public class FReportes extends FArea {
 		super(controlador, "Reportes y mensualidades");
 		this.pestanas = new JTabbedPane();
 
-		// Mensualidades: la tabla cambia con cada pago registrado
+		// Socios y mensualidades: la tabla cambia con cada pago y la lista de socios con cada socio nuevo
 		this.pMensualidades = new PMensualidades(this);
-		this.pestanas.addTab("Mensualidades", this.pMensualidades);
+		this.pestanas.addTab("Socios y mensualidades", this.pMensualidades);
 		this.observar(controlador.getGestorReportes(), this.pMensualidades);
+		this.observar(controlador.getGestorUsuarios(), this.pMensualidades);
 
 		// Reporte financiero: cambia con cada venta y con cada mensualidad
 		this.pFinanciero = new PReporteFinanciero(this);
@@ -119,6 +120,12 @@ public class FReportes extends FArea {
 	}
 
 	// Acciones
+
+	public Socio registrarSocio(String nombre, String apellidos, String documento, LocalDate fechaNacimiento,
+			String login, String password) throws ClubException {
+		return this.controlador.getGestorUsuarios().registrarSocio(this.controlador.getUsuario(), nombre, apellidos,
+				documento, fechaNacimiento, login, password);
+	}
 
 	public Mensualidad registrarPago(Socio socio, YearMonth periodo, double valor) throws ClubException {
 		return this.controlador.getGestorReportes().registrarPago(this.controlador.getUsuario(), socio.getSocioID(),

@@ -122,4 +122,8 @@ public class Controlador {
 	public GestorReportes getGestorReportes() {
 		return this.gestorReportes;
 	}
+
+	public GestorUsuarios getGestorUsuarios() {
+		return this.gestorUsuarios;
+	}
 }

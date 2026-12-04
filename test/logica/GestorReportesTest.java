@@ -90,6 +90,30 @@ public class GestorReportesTest {
 		assertEquals(53550, reporte.getTotalTienda(), 0.01);
 		assertEquals(120000, reporte.getTotalMensualidades(), 0.01);
 	}
+	
+	
+	@Test
+	public void graficaIngresosSumaCadaRubroSinImpuestos() throws Exception {
+		GestorTienda tienda = new GestorTienda(datos.club);
+		Map<String, Integer> camiseta = new HashMap<String, Integer>();
+		camiseta.put("Camiseta", 1);
+		tienda.comprarEnTienda(datos.s1, camiseta, null, 0);
+		gestor.registrarPago(datos.admin, "S1", NOVIEMBRE, 120000);
+
+		Map<String, Double> ingresos = gestor.consultarIngresosPorRubro(datos.admin, ClubDePruebaTienda.HOY, ClubDePruebaTienda.HOY);
+
+		assertEquals(45000, ingresos.get("Tienda"), 0.01);
+		assertEquals(0, ingresos.get("Cafetería"), 0.01);
+		assertEquals(120000, ingresos.get("Mensualidades"), 0.01);
+		
+		// día sin ventas ni pagos: todo en cero
+		Map<String, Double> vacio = gestor.consultarIngresosPorRubro(datos.admin, LocalDate.of(2026, 1, 1), LocalDate.of(2026, 1, 5));
+		assertEquals(0, vacio.get("Tienda"), 0.01);
+
+		// solo el administrador puede verla
+		assertThrows(PermisoDenegadoException.class,
+				() -> gestor.consultarIngresosPorRubro(datos.s1, ClubDePruebaTienda.HOY, ClubDePruebaTienda.HOY));
+	}
 
 	@Test
 	public void rf34PeriodoSinDatosDaReporteEnCeroYSoloLoGeneraElAdministrador() throws Exception {

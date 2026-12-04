@@ -3,7 +3,9 @@ package logica;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import excepciones.DatoInvalidoException;
 import excepciones.DuplicadoException;
@@ -236,6 +238,38 @@ public class GestorReportes extends Gestor {
     // auxiliar privado
     private boolean enRango(LocalDate fecha, LocalDate inicio, LocalDate fin) {
         return !fecha.isBefore(inicio) && !fecha.isAfter(fin);
+    }
+    
+    // gráfica de barras: ingresos sin impuestos por rubro entre dos fechas
+    public Map<String, Double> consultarIngresosPorRubro(Usuario quien, LocalDate desde, LocalDate hasta)
+            throws PermisoDenegadoException {
+
+    	verificarAdministrador(quien);
+        Map<String, Double> ingresos = new LinkedHashMap<String, Double>();
+        ingresos.put("Tienda", 0.0);
+        ingresos.put("Cafetería", 0.0);
+        ingresos.put("Mensualidades", 0.0);
+        
+        for (Venta v : club.getVentas()) {
+            if (!enRango(v.getFechaHora().toLocalDate(), desde, hasta)) {
+                continue;
+            }
+            if (v instanceof VentaTienda) {
+            	ingresos.put("Tienda", ingresos.get("Tienda") + v.getMontoTotal() - v.calcularImpuesto());
+            } else if (v instanceof VentaCafeteria) {
+                ingresos.put("Cafetería", ingresos.get("Cafetería") + v.getMontoTotal() - v.calcularImpuesto());
+            }
+        }
+        for (Usuario u : club.getUsuarios()) {
+            if (u instanceof Socio) {
+                for (Mensualidad m : ((Socio) u).getMensualidades()) {
+                    if (m.isPagada() && enRango(m.getFechaPago(), desde, hasta)) {
+                        ingresos.put("Mensualidades", ingresos.get("Mensualidades") + m.getValor());
+                    }
+                }
+            }
+        }
+        return ingresos;
     }
 
 }

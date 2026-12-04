@@ -1,6 +1,7 @@
 package presentacion.graficas;
 
 import java.awt.BorderLayout;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -8,8 +9,11 @@ import java.util.Map;
 import javax.swing.JTabbedPane;
 
 import controlador.Controlador;
+import excepciones.PermisoDenegadoException;
 import logica.GestorCompetencias;
 import logica.GestorDeportes;
+import logica.GestorReportes;
+import logica.GestorTienda;
 import modelo.competencias.Competencia;
 import modelo.deportes.Equipo;
 import presentacion.FArea;
@@ -24,16 +28,21 @@ public class FGraficas extends FArea {
 
 	private GestorDeportes gestorDeportes;
 	private GestorCompetencias gestorCompetencias;
+	private GestorTienda gestorTienda;
+	private GestorReportes gestorReportes;
 
 	private JTabbedPane pestanas;
 	private PGraficaResultados pResultados;
 	private PGraficaEstadisticas pEstadisticas;
 	private PGraficaEvolucion pEvolucion;
+	private PGraficaIngresos pIngresos;
 
 	public FGraficas(Controlador controlador) {
 		super(controlador, "Gráficas del club");
 		this.gestorDeportes = controlador.getGestorDeportes();
 		this.gestorCompetencias = controlador.getGestorCompetencias();
+		this.gestorTienda = controlador.getGestorTienda();
+		this.gestorReportes = controlador.getGestorReportes();
 		this.pestanas = new JTabbedPane();
 
 		// Pastel: resultados de un equipo. Los partidos pueden ser internos o de competencia
@@ -52,6 +61,13 @@ public class FGraficas extends FArea {
 		this.pEvolucion = new PGraficaEvolucion(this);
 		this.pestanas.addTab("Evolución de una competencia", this.pEvolucion);
 		this.observar(this.gestorCompetencias, this.pEvolucion);
+
+		// Barras: ingresos de tienda, cafetería y mensualidades en 5 días.
+		// Cambian con cada venta (GestorTienda) y con cada mensualidad (GestorReportes)
+		this.pIngresos = new PGraficaIngresos(this);
+		this.pestanas.addTab("Ingresos por rubro", this.pIngresos);
+		this.observar(this.gestorTienda, this.pIngresos);
+		this.observar(this.gestorReportes, this.pIngresos);
 
 		// Las gráficas de las otras áreas se agregan aquí con addTab y observar
 
@@ -99,5 +115,14 @@ public class FGraficas extends FArea {
 
 	public Map<String, Map<String, Integer>> consultarEvolucionPuntos(Competencia competencia) {
 		return this.gestorCompetencias.consultarEvolucionPuntos(this.controlador.getUsuario(), competencia);
+	}
+
+	public LocalDate getFechaActual() {
+		return this.controlador.getClub().getFechaActual();
+	}
+
+	public Map<String, Double> consultarIngresosPorRubro(LocalDate desde, LocalDate hasta)
+			throws PermisoDenegadoException {
+		return this.gestorReportes.consultarIngresosPorRubro(this.controlador.getUsuario(), desde, hasta);
 	}
 }

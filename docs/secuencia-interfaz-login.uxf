@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>0</x>
+      <y>0</y>
+      <w>2350</w>
+      <h>1508</h>
+    </coordinates>
+    <panel_attributes>title=Secuencia 1: iniciar sesión y abrir el área de equipos (administrador)
+desc=Escenario: el administrador escribe su login y contraseña y luego abre "Equipos y jugadores".\nLa interfaz entra a la lógica solo por el Controlador: FLogin le pide iniciar la sesión y la ventana de área le pide el gestor.\nSi el login o la contraseña fallan, autenticar lanza AutenticacionException y FLogin la muestra sin abrir nada.\nFAdministrador es la plantilla FRol: crearAreas() pone los botones y crearVentana(area) crea la ventana del área elegida.
+obj=Administrador~u ACTOR
+obj=l:FLogin~l
+obj=c:Controlador~c
+obj=gu:GestorUsuarios~gu
+obj=club:Club~club
+obj=a:Administrador~adm
+obj=fa:FAdministrador~fa CREATED_LATER
+obj=fe:FEquiposAdministrador~fe CREATED_LATER
+obj=gd:GestorDeportes~gd
+obj=pl:PListaEquipos~pl CREATED_LATER
+u-&gt;&gt;&gt;l : clic en Ingresar: actionPerformed(e); on=l
+l-&gt;l + : ingresar()
+tick=
+l-&gt;&gt;&gt;c : iniciarSesion(login, password); on=c
+c-&gt;&gt;&gt;gu : autenticar(login, password); on=gu
+gu-&gt;&gt;&gt;club : buscarUsuario(login); on=club
+club.&gt;gu : a; off=club
+gu-&gt;&gt;&gt;adm : verificarPassword(password); on=adm
+adm.&gt;gu : true; off=adm
+gu.&gt;c : a; off=gu
+c.&gt;l : a; off=c
+l-&gt;l + : abrirVentanaDelRol(a)
+tick=
+l-&gt;&gt;&gt;fa : new FAdministrador(c)
+on=fa
+fa-&gt;fa + : crearAreas(): un botón por área
+tick=
+fa.&gt;l; off=fa
+l-&gt;l + : dispose()
+tick=
+off=l
+u-&gt;&gt;&gt;fa : clic en "Equipos y jugadores": actionPerformed(e); on=fa
+fa-&gt;fa + : abrirArea(area)
+tick=
+fa-&gt;fa + : crearVentana(area)
+tick=
+fa-&gt;&gt;&gt;fe : new FEquiposAdministrador(c)
+on=fe
+fe-&gt;&gt;&gt;c : getGestorDeportes(); on=c
+c.&gt;fe : gd; off=c
+fe-&gt;&gt;&gt;pl : new PListaEquipos(this)
+pl.&gt;fe
+fe-&gt;fe + : observar(gd, pl)
+tick=
+fe-&gt;&gt;&gt;gd : addObserver(pl); on=gd
+gd.&gt;fe; off=gd
+fe-&gt;fe + : lo mismo con pDetalle y crea pFormularios y pBotones
+tick=
+fe-&gt;&gt;&gt;pl : actualizar(); on=pl
+pl-&gt;&gt;&gt;fe : getEquipos()
+fe.&gt;pl : equipos
+pl.&gt;fe; off=pl
+fe-&gt;fe + : mostrar()
+tick=
+fe.&gt;fa : fe; off=fe
+fa-&gt;fa + : ventanasAbiertas.put(area, fe)
+tick=
+off=fa</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+</diagram>

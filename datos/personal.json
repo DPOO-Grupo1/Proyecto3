@@ -134,7 +134,13 @@
       "fin": "20:00",
       "id": 14,
       "dia": "THURSDAY",
-      "solicitudes": []
+      "solicitudes": [{
+        "fecha": "2026-12-04",
+        "nuevoFin": "17:00",
+        "estado": "PENDIENTE",
+        "nuevoDia": "THURSDAY",
+        "nuevoInicio": "09:00"
+      }]
     },
     {
       "empleado": 2,
@@ -236,6 +242,15 @@
       "motivo": "Se prefiere ofrecer snacks saludables",
       "empleado": 1,
       "nombre": "Gomitas"
+    },
+    {
+      "descripcion": "bebida",
+      "fecha": "2026-12-04",
+      "tipo": "Artículo",
+      "estado": "PENDIENTE",
+      "motivo": null,
+      "empleado": 1,
+      "nombre": "Canelazo"
     }
   ]
 }

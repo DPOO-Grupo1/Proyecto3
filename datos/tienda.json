@@ -79,6 +79,12 @@
       "fechaPago": "2026-11-27"
     },
     {
+      "socioID": "B10",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-04"
+    },
+    {
       "socioID": "V7",
       "periodo": "2026-12",
       "valor": 150000,
@@ -317,6 +323,12 @@
       "periodo": "2026-12",
       "valor": 150000,
       "fechaPago": "2026-12-02"
+    },
+    {
+      "socioID": "L9",
+      "periodo": "2026-12",
+      "valor": 200,
+      "fechaPago": "2026-12-04"
     },
     {
       "socioID": "H6",

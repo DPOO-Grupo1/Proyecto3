@@ -5,6 +5,7 @@ import presentacion.academias.FAcademiasAdministrador;
 import presentacion.deportes.FCompetenciasAdministrador;
 import presentacion.deportes.FEquiposAdministrador;
 import presentacion.graficas.FGraficas;
+import presentacion.personal.FPersonal;
 import presentacion.reportes.FReportes;
 import presentacion.tienda.FInventario;
 import presentacion.torneos.FTorneosAdministrador;
@@ -63,6 +64,9 @@ public class FAdministrador extends FRol {
 		}
 		if (REPORTES.equals(area)) {
 			return new FReportes(this.controlador);
+		}
+		if (PERSONAL.equals(area)) {
+			return new FPersonal(this.controlador);
 		}
 		
 		return null;

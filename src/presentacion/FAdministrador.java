@@ -1,6 +1,7 @@
 package presentacion;
 
 import controlador.Controlador;
+import presentacion.academias.FAcademiasAdministrador;
 import presentacion.deportes.FCompetenciasAdministrador;
 import presentacion.deportes.FEquiposAdministrador;
 import presentacion.graficas.FGraficas;
@@ -44,6 +45,9 @@ public class FAdministrador extends FRol {
 		}
 		if (COMPETENCIAS.equals(area)) {
 			return new FCompetenciasAdministrador(this.controlador);
+		}
+		if (ACADEMIAS.equals(area)) {
+			return new FAcademiasAdministrador(this.controlador);
 		}
 		if (TORNEOS.equals(area)) {
 			return new FTorneosAdministrador(this.controlador);

@@ -2,6 +2,7 @@ package presentacion;
 
 import controlador.Controlador;
 import modelo.usuarios.Socio;
+import presentacion.academias.FAcademiasSocio;
 import presentacion.deportes.FDeportesSocio;
 import presentacion.torneos.FTorneosJugador;
 
@@ -35,6 +36,9 @@ public class FSocio extends FRol {
 	protected FArea crearVentana(String area) {
 		if (DEPORTES.equals(area)) {
 			return new FDeportesSocio(this.controlador);
+		}
+		if (ACADEMIAS.equals(area)) {
+			return new FAcademiasSocio(this.controlador);
 		}
 		if (TORNEOS.equals(area)) {
 			return new FTorneosJugador(this.controlador);

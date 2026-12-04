@@ -4,6 +4,7 @@ import controlador.Controlador;
 import modelo.usuarios.Entrenador;
 import presentacion.deportes.FEquiposEntrenador;
 import presentacion.entrenamiento.FEntrenamientos;
+import presentacion.tienda.FTienda;
 import presentacion.torneos.FTorneosJugador;
 
 /**
@@ -43,6 +44,10 @@ public class FEmpleado extends FRol {
 		}
 		if (TORNEOS.equals(area)) {
 			return new FTorneosJugador(this.controlador);
+		}
+		
+		if (TIENDA.equals(area)) {
+			return new FTienda(this.controlador);
 		}
 		// Cada área devuelve su ventana cuando esté lista
 		return null;

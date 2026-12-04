@@ -3,7 +3,7 @@
     {
       "ubicacion": "Tienda",
       "producto": "Camiseta del club",
-      "cantidad": 20
+      "cantidad": 25
     },
     {
       "ubicacion": "Tienda",
@@ -28,7 +28,7 @@
     {
       "ubicacion": "Cafetería",
       "producto": "Limonada",
-      "cantidad": 30
+      "cantidad": 29
     },
     {
       "ubicacion": "Cafetería",
@@ -38,12 +38,12 @@
     {
       "ubicacion": "Cafetería",
       "producto": "Mix de frutos secos",
-      "cantidad": 15
+      "cantidad": 14
     },
     {
       "ubicacion": "Cafetería",
       "producto": "Galleta de avena",
-      "cantidad": 20
+      "cantidad": 17
     },
     {
       "ubicacion": "Cafetería",
@@ -73,315 +73,313 @@
   ],
   "mensualidades": [
     {
-      "socioID": "B1",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-29"
-    },
-    {
       "socioID": "B10",
       "periodo": "2026-11",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-11-27"
     },
     {
-      "socioID": "B11",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-30"
+      "socioID": "V7",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-03"
     },
     {
       "socioID": "B12",
       "periodo": "2026-12",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-12-01"
+    },
+    {
+      "socioID": "V8",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-01"
+    },
+    {
+      "socioID": "B11",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-30"
     },
     {
       "socioID": "B13",
       "periodo": "2026-11",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-11-30"
-    },
-    {
-      "socioID": "B3",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-01"
-    },
-    {
-      "socioID": "B4",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-24"
-    },
-    {
-      "socioID": "B6",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-23"
-    },
-    {
-      "socioID": "B9",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-23"
-    },
-    {
-      "socioID": "H4",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-26"
-    },
-    {
-      "socioID": "H6",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-23"
-    },
-    {
-      "socioID": "H6",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-02"
     },
     {
       "socioID": "J1",
       "periodo": "2026-11",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-11-29"
     },
     {
       "socioID": "J12",
       "periodo": "2026-12",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-12-01"
     },
     {
       "socioID": "J4",
       "periodo": "2026-11",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-11-25"
     },
     {
       "socioID": "J4",
       "periodo": "2026-12",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-12-01"
-    },
-    {
-      "socioID": "J6",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-27"
-    },
-    {
-      "socioID": "J8",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-27"
-    },
-    {
-      "socioID": "L1",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-23"
-    },
-    {
-      "socioID": "L1",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-02"
     },
     {
       "socioID": "L10",
       "periodo": "2026-12",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-12-02"
+    },
+    {
+      "socioID": "J6",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-27"
     },
     {
       "socioID": "L12",
       "periodo": "2026-12",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-12-01"
     },
     {
-      "socioID": "L2",
+      "socioID": "J8",
       "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-29"
-    },
-    {
-      "socioID": "L3",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-23"
-    },
-    {
-      "socioID": "L3",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-03"
-    },
-    {
-      "socioID": "L4",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-01"
-    },
-    {
-      "socioID": "L6",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-23"
-    },
-    {
-      "socioID": "L8",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-02"
-    },
-    {
-      "socioID": "S1",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-26"
-    },
-    {
-      "socioID": "S2",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-01"
-    },
-    {
-      "socioID": "S3",
-      "periodo": "2026-11",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-11-27"
     },
     {
-      "socioID": "S3",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-03"
+      "socioID": "B1",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-29"
     },
     {
-      "socioID": "S4",
+      "socioID": "B3",
       "periodo": "2026-12",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-12-01"
     },
     {
-      "socioID": "S6",
+      "socioID": "B4",
       "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-25"
+      "valor": 150000,
+      "fechaPago": "2026-11-24"
     },
     {
-      "socioID": "S7",
+      "socioID": "B6",
       "periodo": "2026-11",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-11-23"
-    },
-    {
-      "socioID": "S8",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-23"
-    },
-    {
-      "socioID": "S9",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-30"
-    },
-    {
-      "socioID": "T3",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-25"
-    },
-    {
-      "socioID": "T5",
-      "periodo": "2026-11",
-      "valor": 150000.0,
-      "fechaPago": "2026-11-29"
     },
     {
       "socioID": "V10",
       "periodo": "2026-11",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-11-24"
     },
     {
       "socioID": "V10",
       "periodo": "2026-12",
-      "valor": 150000.0,
+      "valor": 150000,
+      "fechaPago": "2026-12-02"
+    },
+    {
+      "socioID": "B9",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-23"
+    },
+    {
+      "socioID": "S1",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-26"
+    },
+    {
+      "socioID": "S2",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-01"
+    },
+    {
+      "socioID": "S3",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-27"
+    },
+    {
+      "socioID": "S3",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-03"
+    },
+    {
+      "socioID": "S4",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-01"
+    },
+    {
+      "socioID": "S6",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-25"
+    },
+    {
+      "socioID": "S7",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-23"
+    },
+    {
+      "socioID": "S8",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-23"
+    },
+    {
+      "socioID": "S9",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-30"
+    },
+    {
+      "socioID": "T3",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-25"
+    },
+    {
+      "socioID": "T5",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-29"
+    },
+    {
+      "socioID": "L1",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-23"
+    },
+    {
+      "socioID": "L1",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-02"
+    },
+    {
+      "socioID": "L2",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-29"
+    },
+    {
+      "socioID": "L3",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-23"
+    },
+    {
+      "socioID": "L3",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-03"
+    },
+    {
+      "socioID": "L4",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-01"
+    },
+    {
+      "socioID": "L6",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-23"
+    },
+    {
+      "socioID": "H4",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-26"
+    },
+    {
+      "socioID": "L8",
+      "periodo": "2026-12",
+      "valor": 150000,
+      "fechaPago": "2026-12-02"
+    },
+    {
+      "socioID": "H6",
+      "periodo": "2026-11",
+      "valor": 150000,
+      "fechaPago": "2026-11-23"
+    },
+    {
+      "socioID": "H6",
+      "periodo": "2026-12",
+      "valor": 150000,
       "fechaPago": "2026-12-02"
     },
     {
       "socioID": "V3",
       "periodo": "2026-11",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-11-29"
     },
     {
       "socioID": "V3",
       "periodo": "2026-12",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-12-03"
     },
     {
       "socioID": "V5",
       "periodo": "2026-12",
-      "valor": 150000.0,
+      "valor": 150000,
       "fechaPago": "2026-12-02"
-    },
-    {
-      "socioID": "V7",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-03"
-    },
-    {
-      "socioID": "V8",
-      "periodo": "2026-12",
-      "valor": 150000.0,
-      "fechaPago": "2026-12-01"
     }
   ],
   "ventas": [
     {
+      "bono": null,
       "cliente": "s8",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-23T09:00",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Raqueta de tenis",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Raqueta de tenis",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l8",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-23T10:00",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Balón de fútbol",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Balón de fútbol",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l2",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-23T14:50",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -397,74 +395,66 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b3",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-23T15:50",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Chocolate",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Chocolate",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l9",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-23T16:20",
-      "tipo": "CAFETERIA",
       "propina": 0,
-      "detalles": [
-        {
-          "producto": "Café americano",
-          "cantidad": 3
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Café americano",
+        "cantidad": 3
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v7",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-23T16:35",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Mix de frutos secos",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Mix de frutos secos",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v9",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-23T17:05",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Chocolate",
-          "cantidad": 3
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Chocolate",
+        "cantidad": 3
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b6",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-23T19:20",
-      "tipo": "CAFETERIA",
       "propina": 10,
       "detalles": [
         {
@@ -480,14 +470,14 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l10",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-23T20:20",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -499,14 +489,14 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v9",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-24T07:35",
-      "tipo": "CAFETERIA",
       "propina": 10,
       "detalles": [
         {
@@ -518,29 +508,27 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-24T10:05",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Chocolate",
-          "cantidad": 3
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Chocolate",
+        "cantidad": 3
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b6",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-24T10:20",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -556,14 +544,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "h8",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-24T10:45",
-      "tipo": "TIENDA",
       "detalles": [
         {
           "producto": "Balón de fútbol",
@@ -574,14 +562,14 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "t3",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-24T12:05",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -593,44 +581,40 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v10",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-24T13:50",
-      "tipo": "CAFETERIA",
       "propina": 0,
-      "detalles": [
-        {
-          "producto": "Galleta de avena",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Galleta de avena",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j14",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-24T14:05",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Mix de frutos secos",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Mix de frutos secos",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b4",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-24T14:50",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -642,29 +626,27 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "h4",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-24T15:35",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Agua",
-          "cantidad": 2
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Agua",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v7",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-24T19:00",
-      "tipo": "TIENDA",
       "detalles": [
         {
           "producto": "Camiseta del club",
@@ -675,14 +657,14 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-25T08:05",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -694,59 +676,53 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l5",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-25T09:05",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Chocolate",
-          "cantidad": 2
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Chocolate",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "t2",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-25T16:05",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Galleta de avena",
-          "cantidad": 3
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Galleta de avena",
+        "cantidad": 3
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v4",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-25T16:20",
-      "tipo": "CAFETERIA",
       "propina": 0,
-      "detalles": [
-        {
-          "producto": "Café americano",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Café americano",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "h6",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-25T16:50",
-      "tipo": "CAFETERIA",
       "propina": 10,
       "detalles": [
         {
@@ -758,14 +734,14 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v8",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-25T17:30",
-      "tipo": "TIENDA",
       "detalles": [
         {
           "producto": "Balón de fútbol",
@@ -776,14 +752,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b3",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-25T17:50",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -799,14 +775,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b9",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-26T08:20",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -818,14 +794,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j12",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-26T08:50",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -837,14 +813,14 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b12",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-26T09:20",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -856,14 +832,14 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "f1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-26T11:20",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -879,43 +855,39 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "s3",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-26T12:05",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Agua",
-          "cantidad": 3
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Agua",
+        "cantidad": 3
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "h5",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-26T12:30",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Raqueta de tenis",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Raqueta de tenis",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "t5",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-26T14:30",
-      "tipo": "TIENDA",
       "detalles": [
         {
           "producto": "Balón de fútbol",
@@ -926,29 +898,27 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j2",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-26T15:35",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Limonada",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Limonada",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "t5",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-26T16:05",
-      "tipo": "CAFETERIA",
       "propina": 10,
       "detalles": [
         {
@@ -960,14 +930,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v2",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-26T20:35",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -983,44 +953,40 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j3",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-26T20:50",
-      "tipo": "CAFETERIA",
       "propina": 0,
-      "detalles": [
-        {
-          "producto": "Fruta picada",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Fruta picada",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v11",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-27T07:05",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Chocolate",
-          "cantidad": 2
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Chocolate",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "s9",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-27T09:05",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1032,14 +998,14 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b11",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-27T11:15",
-      "tipo": "TIENDA",
       "detalles": [
         {
           "producto": "Raqueta de tenis",
@@ -1050,14 +1016,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "t1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-27T11:20",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1073,58 +1039,52 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v5",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-27T12:35",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Fruta picada",
-          "cantidad": 3
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Fruta picada",
+        "cantidad": 3
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "e1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-27T12:50",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Café americano",
-          "cantidad": 3
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Café americano",
+        "cantidad": 3
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l10",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-27T13:15",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Camiseta del club",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Camiseta del club",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v7",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-27T14:05",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1136,14 +1096,14 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j9",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-27T16:20",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -1159,28 +1119,26 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "s8",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-27T17:15",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Raqueta de tenis",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Raqueta de tenis",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v7",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-27T18:05",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1196,29 +1154,27 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j7",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-28T08:05",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Fruta picada",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Fruta picada",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b11",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-28T08:35",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -1230,44 +1186,40 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v12",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-28T09:50",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Galleta de avena",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Galleta de avena",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "s7",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-28T11:20",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Fruta picada",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Fruta picada",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "h5",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-28T11:30",
-      "tipo": "TIENDA",
       "detalles": [
         {
           "producto": "Camiseta del club",
@@ -1278,28 +1230,26 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j4",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-28T14:00",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Balón de fútbol",
-          "cantidad": 2
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Balón de fútbol",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v12",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-28T16:35",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1315,29 +1265,27 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "s3",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-28T18:05",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Agua",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Agua",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b11",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-29T11:35",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -1349,14 +1297,14 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j10",
-      "fechaHora": "2026-11-29T13:00",
+      "codigo": null,
       "tipo": "TIENDA",
+      "fechaHora": "2026-11-29T13:00",
       "detalles": [
         {
           "producto": "Camiseta del club",
@@ -1367,14 +1315,14 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "f1",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-29T13:00",
-      "tipo": "TIENDA",
       "detalles": [
         {
           "producto": "Camiseta del club",
@@ -1385,29 +1333,27 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l5",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-29T14:05",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Limonada",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Limonada",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "h1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-29T15:20",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1419,14 +1365,14 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v3",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-29T17:35",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1438,29 +1384,27 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v12",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-29T18:20",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Café americano",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Café americano",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j10",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-30T07:50",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1472,14 +1416,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l6",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-30T09:50",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1491,14 +1435,14 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j5",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-30T12:35",
-      "tipo": "CAFETERIA",
       "propina": 0,
       "detalles": [
         {
@@ -1510,14 +1454,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j14",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-11-30T17:30",
-      "tipo": "TIENDA",
       "detalles": [
         {
           "producto": "Camiseta del club",
@@ -1528,58 +1472,52 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "s8",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-30T17:35",
-      "tipo": "CAFETERIA",
       "propina": 0,
-      "detalles": [
-        {
-          "producto": "Café americano",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Café americano",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v11",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-11-30T20:50",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Café americano",
-          "cantidad": 3
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Café americano",
+        "cantidad": 3
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "s1",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-12-01T09:30",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Balón de fútbol",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Balón de fútbol",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b9",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-12-01T09:35",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -1595,14 +1533,14 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "e1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-12-01T10:05",
-      "tipo": "CAFETERIA",
       "propina": 10,
       "detalles": [
         {
@@ -1618,14 +1556,14 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "e1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-12-01T16:05",
-      "tipo": "CAFETERIA",
       "propina": 10,
       "detalles": [
         {
@@ -1641,28 +1579,26 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j5",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-12-01T17:15",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Balón de fútbol",
-          "cantidad": 2
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Balón de fútbol",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b14",
-      "fechaHora": "2026-12-01T17:20",
+      "codigo": null,
       "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-01T17:20",
       "propina": 10,
       "detalles": [
         {
@@ -1674,14 +1610,14 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-12-01T17:20",
-      "tipo": "CAFETERIA",
       "propina": 5,
       "detalles": [
         {
@@ -1693,59 +1629,53 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v3",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-12-01T18:05",
-      "tipo": "CAFETERIA",
       "propina": 0,
-      "detalles": [
-        {
-          "producto": "Agua",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Agua",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l3",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-12-01T19:50",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Galleta de avena",
-          "cantidad": 3
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Galleta de avena",
+        "cantidad": 3
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "h5",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-12-01T20:05",
-      "tipo": "CAFETERIA",
       "propina": 5,
-      "detalles": [
-        {
-          "producto": "Café americano",
-          "cantidad": 2
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Café americano",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b5",
+      "codigo": null,
+      "tipo": "TIENDA",
       "fechaHora": "2026-12-02T09:15",
-      "tipo": "TIENDA",
       "detalles": [
         {
           "producto": "Balón de fútbol",
@@ -1756,29 +1686,27 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l8",
-      "fechaHora": "2026-12-02T09:35",
-      "tipo": "CAFETERIA",
-      "propina": 0,
-      "detalles": [
-        {
-          "producto": "Mix de frutos secos",
-          "cantidad": 1
-        }
-      ],
       "codigo": null,
-      "bono": null,
+      "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-02T09:35",
+      "propina": 0,
+      "detalles": [{
+        "producto": "Mix de frutos secos",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "t4",
-      "fechaHora": "2026-12-02T11:05",
+      "codigo": null,
       "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-02T11:05",
       "propina": 0,
       "detalles": [
         {
@@ -1790,29 +1718,27 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "t3",
-      "fechaHora": "2026-12-02T11:35",
-      "tipo": "CAFETERIA",
-      "propina": 5,
-      "detalles": [
-        {
-          "producto": "Galleta de avena",
-          "cantidad": 2
-        }
-      ],
       "codigo": null,
-      "bono": null,
+      "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-02T11:35",
+      "propina": 5,
+      "detalles": [{
+        "producto": "Galleta de avena",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j13",
-      "fechaHora": "2026-12-02T11:50",
+      "codigo": null,
       "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-02T11:50",
       "propina": 0,
       "detalles": [
         {
@@ -1824,14 +1750,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "t2",
-      "fechaHora": "2026-12-02T12:15",
+      "codigo": null,
       "tipo": "TIENDA",
+      "fechaHora": "2026-12-02T12:15",
       "detalles": [
         {
           "producto": "Balón de fútbol",
@@ -1842,43 +1768,39 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b8",
+      "codigo": null,
+      "tipo": "CAFETERIA",
       "fechaHora": "2026-12-02T14:35",
-      "tipo": "CAFETERIA",
       "propina": 10,
-      "detalles": [
-        {
-          "producto": "Agua",
-          "cantidad": 1
-        }
-      ],
-      "codigo": null,
-      "bono": null,
+      "detalles": [{
+        "producto": "Agua",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v8",
-      "fechaHora": "2026-12-02T19:30",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Balón de fútbol",
-          "cantidad": 2
-        }
-      ],
       "codigo": null,
-      "bono": null,
+      "tipo": "TIENDA",
+      "fechaHora": "2026-12-02T19:30",
+      "detalles": [{
+        "producto": "Balón de fútbol",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "l1",
-      "fechaHora": "2026-12-03T08:05",
+      "codigo": null,
       "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-03T08:05",
       "propina": 10,
       "detalles": [
         {
@@ -1890,29 +1812,27 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "j11",
-      "fechaHora": "2026-12-03T13:35",
-      "tipo": "CAFETERIA",
-      "propina": 5,
-      "detalles": [
-        {
-          "producto": "Chocolate",
-          "cantidad": 2
-        }
-      ],
       "codigo": null,
-      "bono": null,
+      "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-03T13:35",
+      "propina": 5,
+      "detalles": [{
+        "producto": "Chocolate",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "e2",
-      "fechaHora": "2026-12-03T13:50",
+      "codigo": null,
       "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-03T13:50",
       "propina": 0,
       "detalles": [
         {
@@ -1928,14 +1848,14 @@
           "cantidad": 1
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "v6",
-      "fechaHora": "2026-12-03T14:05",
+      "codigo": null,
       "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-03T14:05",
       "propina": 0,
       "detalles": [
         {
@@ -1951,14 +1871,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b6",
-      "fechaHora": "2026-12-03T15:20",
+      "codigo": null,
       "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-03T15:20",
       "propina": 0,
       "detalles": [
         {
@@ -1970,14 +1890,14 @@
           "cantidad": 3
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "h2",
-      "fechaHora": "2026-12-03T15:30",
+      "codigo": null,
       "tipo": "TIENDA",
+      "fechaHora": "2026-12-03T15:30",
       "detalles": [
         {
           "producto": "Raqueta de tenis",
@@ -1988,14 +1908,14 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "b12",
-      "fechaHora": "2026-12-03T16:45",
+      "codigo": null,
       "tipo": "TIENDA",
+      "fechaHora": "2026-12-03T16:45",
       "detalles": [
         {
           "producto": "Camiseta del club",
@@ -2006,37 +1926,70 @@
           "cantidad": 2
         }
       ],
-      "codigo": null,
-      "bono": null,
       "puntosRedimidos": 0
     },
     {
+      "bono": null,
       "cliente": "s4",
-      "fechaHora": "2026-12-03T19:45",
-      "tipo": "TIENDA",
-      "detalles": [
-        {
-          "producto": "Camiseta del club",
-          "cantidad": 2
-        }
-      ],
       "codigo": null,
-      "bono": null,
+      "tipo": "TIENDA",
+      "fechaHora": "2026-12-03T19:45",
+      "detalles": [{
+        "producto": "Camiseta del club",
+        "cantidad": 2
+      }],
       "puntosRedimidos": 0
     },
     {
-      "cliente": "h2",
-      "fechaHora": "2026-12-03T20:50",
-      "tipo": "CAFETERIA",
-      "propina": 0,
-      "detalles": [
-        {
-          "producto": "Limonada",
-          "cantidad": 2
-        }
-      ],
-      "codigo": null,
       "bono": null,
+      "cliente": "h2",
+      "codigo": null,
+      "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-03T20:50",
+      "propina": 0,
+      "detalles": [{
+        "producto": "Limonada",
+        "cantidad": 2
+      }],
+      "puntosRedimidos": 0
+    },
+    {
+      "bono": null,
+      "cliente": "v7",
+      "codigo": null,
+      "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-04T11:43:13.305123400",
+      "propina": 10,
+      "detalles": [{
+        "producto": "Mix de frutos secos",
+        "cantidad": 1
+      }],
+      "puntosRedimidos": 0
+    },
+    {
+      "bono": null,
+      "cliente": "e1",
+      "codigo": null,
+      "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-04T11:44:29.641124200",
+      "propina": 10,
+      "detalles": [{
+        "producto": "Galleta de avena",
+        "cantidad": 3
+      }],
+      "puntosRedimidos": 0
+    },
+    {
+      "bono": null,
+      "cliente": "e1",
+      "codigo": 1,
+      "tipo": "CAFETERIA",
+      "fechaHora": "2026-12-04T11:45:10.194164900",
+      "propina": 10,
+      "detalles": [{
+        "producto": "Limonada",
+        "cantidad": 1
+      }],
       "puntosRedimidos": 0
     }
   ],
@@ -2104,9 +2057,7 @@
     {
       "precio": 4000,
       "tipo": "SNACK",
-      "alergenos": [
-        "gluten"
-      ],
+      "alergenos": ["gluten"],
       "nombre": "Galleta de avena"
     },
     {

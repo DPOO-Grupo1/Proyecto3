@@ -10,7 +10,7 @@
       "tipo": "Entrenador",
       "socioID": null,
       "idEmpleado": 1,
-      "puntosFidelidad": 0,
+      "puntosFidelidad": 384,
       "login": "e1",
       "nombre": "Marta"
     },
@@ -716,7 +716,7 @@
       "password": "pass",
       "socioID": "V7",
       "fechaNacimiento": "2000-06-06",
-      "puntosFidelidad": 0,
+      "puntosFidelidad": 141,
       "login": "v7",
       "nombre": "Jugadora7"
     },

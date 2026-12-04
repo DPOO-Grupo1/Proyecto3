@@ -30,8 +30,8 @@ fontsize=16</panel_attributes>
     <coordinates>
       <x>6100</x>
       <y>1250</y>
-      <w>3212</w>
-      <h>2084</h>
+      <w>3480</w>
+      <h>2300</h>
     </coordinates>
     <panel_attributes>logica
 fontsize=16</panel_attributes>
@@ -41,18 +41,22 @@ fontsize=16</panel_attributes>
     <id>UMLNote</id>
     <coordinates>
       <x>0</x>
-      <y>-230</y>
-      <w>500</w>
-      <h>200</h>
+      <y>-290</y>
+      <w>555</w>
+      <h>217</h>
     </coordinates>
-    <panel_attributes>Diagrama de clases de diseño (Proyecto 2)
+    <panel_attributes>Diagrama de clases de diseño (Proyecto 3)
 --
-Sale del código de Proyecto 2/Entrega única/src (paquetes modelo,
-logica, persistencia, excepciones y consola). No se muestran
+Sale del código de src (paquetes modelo, logica, persistencia,
+excepciones, controlador y presentacion). No se muestran
 constructores ni getters/setters simples. Club guarda las listas
-de todo el dominio (ver diagrama de alto nivel), por eso sus
-colecciones son atributos y no líneas. Clases en gris: núcleo común.
-Clases en azul: nuevas del Proyecto 2.
+de todo el dominio y Controlador un gestor por área: por eso
+esas referencias son atributos y no líneas.
+Las clases de Java que se heredan o implementan (JFrame, JPanel,
+DefaultTableModel, Observer, ActionListener...) van entre llaves.
+Clases en gris: núcleo común. Azul: nuevas del Proyecto 2.
+Verde: nuevas del Proyecto 3 (interfaz gráfica, controlador y CambioELO).
+La interfaz Swing reemplaza las consolas del Proyecto 2.
 bg=yellow</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
@@ -62,11 +66,12 @@ bg=yellow</panel_attributes>
       <x>3007</x>
       <y>860</y>
       <w>370</w>
-      <h>50</h>
+      <h>63</h>
     </coordinates>
     <panel_attributes>Entrenador
 --
 --
++setSocio(Socio): void
 bg=light_gray</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
@@ -169,8 +174,8 @@ bg=light_gray</panel_attributes>
     <coordinates>
       <x>4286</x>
       <y>396</y>
-      <w>280</w>
-      <h>160</h>
+      <w>290</w>
+      <h>182</h>
     </coordinates>
     <panel_attributes>Categoria
 --
@@ -181,7 +186,8 @@ _+SIN_EDAD_MAXIMA: int_
 --
 +tieneEdadMaxima(): boolean
 +admiteEdad(int): boolean
-+admite(Socio, LocalDate): boolean</panel_attributes>
++admite(Socio, LocalDate): boolean
++toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
   <element>
@@ -189,8 +195,8 @@ _+SIN_EDAD_MAXIMA: int_
     <coordinates>
       <x>4266</x>
       <y>860</y>
-      <w>320</w>
-      <h>210</h>
+      <w>344</w>
+      <h>267</h>
     </coordinates>
     <panel_attributes>DeporteEquipo
 --
@@ -201,8 +207,11 @@ _+SIN_EDAD_MAXIMA: int_
 -puntosDerrota: int
 -admiteEmpate: boolean
 -marcadorPorSets: boolean
+-posiciones: List&lt;String&gt;
 --
 +puntosPara(int, int): int
++motivoMarcadorInvalido(int, int): String
++admitePosicion(String): boolean
 +admiteEstadistica(Estadistica): boolean
 +toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
@@ -212,14 +221,19 @@ _+SIN_EDAD_MAXIMA: int_
     <coordinates>
       <x>5086</x>
       <y>70</y>
-      <w>260</w>
-      <h>120</h>
+      <w>313</w>
+      <h>199</h>
     </coordinates>
     <panel_attributes>PartidoInterno
 --
 -proposito: String
 --
++estaEnNomina(JugadorEquipo): boolean
++getDeporte(): DeporteEquipo
++getNombreLocal(): String
++getNombreVisitante(): String
 +participa(Equipo): boolean
++esLocal(Equipo): boolean
 +mismoContexto(Partido): boolean
 +toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
@@ -229,8 +243,8 @@ _+SIN_EDAD_MAXIMA: int_
     <coordinates>
       <x>4896</x>
       <y>396</y>
-      <w>640</w>
-      <h>290</h>
+      <w>672</w>
+      <h>318</h>
     </coordinates>
     <panel_attributes>Competencia
 --
@@ -244,6 +258,7 @@ _+SIN_EDAD_MAXIMA: int_
 +tieneParticipante(String): boolean
 +buscarParticipante(String): ParticipanteCompetencia
 +getParticipanteDe(Equipo): ParticipanteCompetencia
++estaEnCurso(): boolean
 +agregarPartido(PartidoCompetencia): void
 +calcularTabla(String): List&lt;FilaTabla&gt;
 -buscarFila(List&lt;FilaTabla&gt;, ParticipanteCompetencia): FilaTabla
@@ -349,8 +364,8 @@ _+CRITERIO_POR_DEFECTO: String_
     <coordinates>
       <x>5632</x>
       <y>1308</y>
-      <w>410</w>
-      <h>150</h>
+      <w>422</w>
+      <h>233</h>
     </coordinates>
     <panel_attributes>PartidoCompetencia
 --
@@ -358,7 +373,12 @@ _+CRITERIO_POR_DEFECTO: String_
 -fase: String
 --
 +getParticipanteDe(Equipo): ParticipanteCompetencia
++estaEnNomina(JugadorEquipo): boolean
++getDeporte(): DeporteEquipo
++getNombreLocal(): String
++getNombreVisitante(): String
 +participa(Equipo): boolean
++esLocal(Equipo): boolean
 +mismoContexto(Partido): boolean
 +toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
@@ -368,8 +388,8 @@ _+CRITERIO_POR_DEFECTO: String_
     <coordinates>
       <x>5657</x>
       <y>1770</y>
-      <w>360</w>
-      <h>240</h>
+      <w>438</w>
+      <h>420</h>
     </coordinates>
     <panel_attributes>&lt;&lt;abstract&gt;&gt;
 /Partido/
@@ -384,7 +404,17 @@ _+CRITERIO_POR_DEFECTO: String_
 +agregarEstadistica(Estadistica): void
 +tieneEstadisticaDe(JugadorEquipo): boolean
 +getEstadisticaDe(JugadorEquipo): Estadistica
++definirAlineacion(Equipo, List&lt;JugadorEquipo&gt;): void
++getAlineacion(Equipo): List&lt;JugadorEquipo&gt;
++estaAlineado(JugadorEquipo): boolean
+/+estaEnNomina(JugadorEquipo): boolean/
 /+participa(Equipo): boolean/
+/+getDeporte(): DeporteEquipo/
+/+getNombreLocal(): String/
+/+getNombreVisitante(): String/
+/+esLocal(Equipo): boolean/
++getMarcadorDe(Equipo): int
++getMarcadorRivalDe(Equipo): int
 /+mismoContexto(Partido): boolean/</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
@@ -393,15 +423,17 @@ _+CRITERIO_POR_DEFECTO: String_
     <coordinates>
       <x>4626</x>
       <y>1770</y>
-      <w>230</w>
-      <h>100</h>
+      <w>235</w>
+      <h>131</h>
     </coordinates>
     <panel_attributes>&lt;&lt;abstract&gt;&gt;
 /Estadistica/
 --
 --
 /+getNombreDeporte(): String/
-/+valorDestacado(): int/</panel_attributes>
+/+valorDestacado(): int/
+/+getDato(int): int/
+/+getCantidadDatos(): int/</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
   <element>
@@ -409,20 +441,22 @@ _+CRITERIO_POR_DEFECTO: String_
     <coordinates>
       <x>4311</x>
       <y>2176</y>
-      <w>230</w>
-      <h>190</h>
+      <w>235</w>
+      <h>233</h>
     </coordinates>
     <panel_attributes>EstadisticaFutbol
 --
 _+DEPORTE: String_
+_+DATOS: String[]_
 -goles: int
 -asistencias: int
 -amarillas: int
 -rojas: int
 --
 +motivoSuspension(): String
-+getNombreDeporte(): String
 +valorDestacado(): int
++getCantidadDatos(): int
++getDato(int): int
 +toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
@@ -432,16 +466,18 @@ _+DEPORTE: String_
       <x>4626</x>
       <y>2176</y>
       <w>230</w>
-      <h>150</h>
+      <h>182</h>
     </coordinates>
     <panel_attributes>EstadisticaBaloncesto
 --
 _+DEPORTE: String_
+_+DATOS: String[]_
 -puntos: int
 -rebotes: int
 --
-+getNombreDeporte(): String
 +valorDestacado(): int
++getCantidadDatos(): int
++getDato(int): int
 +toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
@@ -451,16 +487,18 @@ _+DEPORTE: String_
       <x>5101</x>
       <y>2176</y>
       <w>230</w>
-      <h>150</h>
+      <h>182</h>
     </coordinates>
     <panel_attributes>EstadisticaVoleibol
 --
 _+DEPORTE: String_
+_+DATOS: String[]_
 -aces: int
 -bloqueos: int
 --
-+getNombreDeporte(): String
 +valorDestacado(): int
++getCantidadDatos(): int
++getDato(int): int
 +toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
@@ -561,8 +599,8 @@ bg=light_gray</panel_attributes>
     <coordinates>
       <x>841</x>
       <y>1243</y>
-      <w>305</w>
-      <h>325</h>
+      <w>313</w>
+      <h>335</h>
     </coordinates>
     <panel_attributes>&lt;&lt;abstract&gt;&gt;
 /Venta/
@@ -575,15 +613,15 @@ bg=light_gray</panel_attributes>
 --
 +agregarDetalle(Producto, int): void
 +aplicarCodigo(CodigoDescuento): void
++aplicarBono(int, int): void
++tieneBono(): boolean
 +redimirPuntos(int): void
 +getSubtotal(): double
 /+calcularImpuesto(): double/
 +getDescuento(): double
 +calcularPropina(): double
 +calcularTotal(): double
-+calcularPuntosGenerados(): int
-+aplicarBono(int, int): void
-+tieneBono(): boolean</panel_attributes>
++calcularPuntosGenerados(): int</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
   <element>
@@ -831,8 +869,8 @@ bg=light_gray</panel_attributes>
     <coordinates>
       <x>3037</x>
       <y>2526</y>
-      <w>310</w>
-      <h>160</h>
+      <w>438</w>
+      <h>216</h>
     </coordinates>
     <panel_attributes>Inscripcion
 --
@@ -842,6 +880,9 @@ _+FACTOR_K: int_
 -puntajeELO: int
 --
 +actualizarELO(int, boolean): void
++actualizarELO(int, boolean, LocalDate, String): void
++agregarCambioELO(CambioELO): void
++getEloInicial(): int
 +agregarPartido(PartidoPractica): void
 +toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
@@ -939,8 +980,8 @@ _+FACTOR_K: int_
     <coordinates>
       <x>2168</x>
       <y>3628</y>
-      <w>520</w>
-      <h>230</h>
+      <w>547</w>
+      <h>250</h>
     </coordinates>
     <panel_attributes>PartidoPractica
 --
@@ -954,6 +995,7 @@ _+FACTOR_K: int_
 +getEstadistica(Socio): EstadisticaPractica
 +cancelar(): void
 +registrarResultado(Usuario, Map&lt;Socio, EstadisticaPractica&gt;): void
+-verificarMarcador(Disciplina, int, int): void
 +agregarEstadistica(Socio, EstadisticaPractica): void
 +toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
@@ -1011,8 +1053,8 @@ _+FACTOR_K: int_
     <coordinates>
       <x>2238</x>
       <y>4242</y>
-      <w>380</w>
-      <h>150</h>
+      <w>399</w>
+      <h>165</h>
     </coordinates>
     <panel_attributes>Disciplina
 --
@@ -1022,6 +1064,7 @@ _+FACTOR_K: int_
 +agregarInscripcion(Inscripcion): void
 +getRanking(): List&lt;Inscripcion&gt;
 +admiteEstadistica(EstadisticaPractica): boolean
++getSetsParaGanar(): int
 +toString(): String</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
@@ -1121,7 +1164,7 @@ _+FACTOR_K: int_
     <coordinates>
       <x>1766</x>
       <y>1770</y>
-      <w>290</w>
+      <w>298</w>
       <h>137</h>
     </coordinates>
     <panel_attributes>&lt;&lt;abstract&gt;&gt;
@@ -1131,7 +1174,7 @@ _+FACTOR_K: int_
 #password: String
 --
 +verificarPassword(String): boolean
-+getNombreCompleto(): String
++toString(): String
 bg=light_gray</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
@@ -1565,19 +1608,19 @@ bg=#FFF8E1</panel_attributes>
     <coordinates>
       <x>4670</x>
       <y>3928</y>
-      <w>366</w>
-      <h>163</h>
+      <w>376</w>
+      <h>165</h>
     </coordinates>
     <panel_attributes>CentralPersistencia
 --
--archivos: List&lt;String&gt;
 _+CARPETA_DATOS: String_
+-archivos: List&lt;String&gt;
 --
 -agregarArea(IPersistenciaArea, String): void
+_+carpetaPorDefecto(): String_
 +cargarClub(String): Club
 +guardarClub(Club, String): void
--verificarIdsPartidos(Club): void
-_+carpetaPorDefecto(): String_</panel_attributes>
+-verificarIdsPartidos(Club): void</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
   <element>
@@ -1618,8 +1661,8 @@ _+carpetaPorDefecto(): String_</panel_attributes>
     <coordinates>
       <x>5070</x>
       <y>4176</y>
-      <w>600</w>
-      <h>240</h>
+      <w>625</w>
+      <h>267</h>
     </coordinates>
     <panel_attributes>&lt;&lt;abstract&gt;&gt;
 /PersistenciaPartidos/
@@ -1631,6 +1674,7 @@ _+carpetaPorDefecto(): String_</panel_attributes>
 #verificarIdNuevo(int, Club, String): void
 #leerFecha(JSONObject, String): LocalDate
 #cargarResultadoYEstadisticas(JSONObject, Partido, DeporteEquipo, Club): void
+-cargarEntrenadorYAlineacion(JSONObject, Partido, Club): void
 -crearEstadistica(JSONObject, JugadorEquipo, DeporteEquipo): Estadistica
 #cargarSuspensiones(JSONObject, Partido, Club): void
 #buscarJugador(JSONObject, Club): JugadorEquipo
@@ -1643,13 +1687,14 @@ _+carpetaPorDefecto(): String_</panel_attributes>
     <coordinates>
       <x>5710</x>
       <y>4176</y>
-      <w>400</w>
-      <h>120</h>
+      <w>415</w>
+      <h>131</h>
     </coordinates>
     <panel_attributes>PersistenciaAcademias
 --
 --
 +cargar(String, Club): void
+-cargarHistorialELO(JSONObject, Inscripcion): void
 -cargarInstalacion(JSONObject, Club, String): void
 -cargarPartidoPractica(JSONObject, Club): void
 +guardar(String, Club): void</panel_attributes>
@@ -1759,8 +1804,8 @@ _+carpetaPorDefecto(): String_</panel_attributes>
     <coordinates>
       <x>7120</x>
       <y>1370</y>
-      <w>310</w>
-      <h>130</h>
+      <w>524</w>
+      <h>182</h>
     </coordinates>
     <panel_attributes>&lt;&lt;abstract&gt;&gt;
 /Gestor/
@@ -1769,6 +1814,9 @@ _+carpetaPorDefecto(): String_</panel_attributes>
 #verificarAdministrador(Usuario): void
 #verificarEntrenador(Usuario): void
 #verificarSocio(Usuario): void
+#notificar(String): void
+#verificarYaDisputado(Partido): void
+#verificarEstadistica(Partido, JugadorEquipo, Estadistica): void
 -nombreDe(Usuario): String</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
@@ -1777,11 +1825,15 @@ _+carpetaPorDefecto(): String_</panel_attributes>
     <coordinates>
       <x>6175</x>
       <y>1632</y>
-      <w>650</w>
-      <h>260</h>
+      <w>727</w>
+      <h>505</h>
     </coordinates>
     <panel_attributes>GestorDeportes
 --
+_+RESUMEN: String[]_
+_+VICTORIAS: String_
+_+EMPATES: String_
+_+DERROTAS: String_
 --
 +crearEquipo(Usuario, String, DeporteEquipo, Categoria, int): Equipo
 +asignarEntrenador(Usuario, String, int): void
@@ -1791,20 +1843,30 @@ _+carpetaPorDefecto(): String_</panel_attributes>
 +programarPartidoInterno(Usuario, String, String, LocalDate, String): PartidoInterno
 +registrarResultadoInterno(Usuario, PartidoInterno, int, int): void
 +registrarEstadistica(Usuario, PartidoInterno, JugadorEquipo, Estadistica): void
++definirAlineacion(Usuario, Partido, Equipo, List&lt;JugadorEquipo&gt;): void
 +consultarInformacion(Usuario): List&lt;JugadorEquipo&gt;
 +consultarPartidosDe(Usuario, JugadorEquipo): List&lt;Partido&gt;
++consultarResumenEquipo(Usuario, JugadorEquipo): Map&lt;String, Integer&gt;
++consultarMisEstadisticas(Usuario, JugadorEquipo): Map&lt;String, Integer&gt;
+-verificarPropia(Usuario, JugadorEquipo): void
 -verificarMinimoHabilitados(Equipo, Partido): void
 -cumplirSuspensiones(PartidoInterno): void
++consultarResultados(Usuario, Equipo, Competencia, boolean): Map&lt;String, Integer&gt;
++consultarNombresDatos(Equipo): String[]
++consultarDatoPorJugador(Usuario, Equipo, int, Competencia, boolean): Map&lt;String, Integer&gt;
+-nombreEnGrafica(JugadorEquipo): String
+-partidosDe(Equipo, Competencia, boolean): List&lt;Partido&gt;
+-competenciasEnCursoDe(Equipo, JugadorEquipo): List&lt;String&gt;
 -tieneCompromisosPendientes(Equipo): boolean</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>6870</x>
+      <x>6952</x>
       <y>1632</y>
-      <w>810</w>
-      <h>320</h>
+      <w>914</w>
+      <h>420</h>
     </coordinates>
     <panel_attributes>GestorCompetencias
 --
@@ -1812,9 +1874,11 @@ _+carpetaPorDefecto(): String_</panel_attributes>
 +crearCompetencia(Usuario, String, String, int, DeporteEquipo, Categoria, int, int, Formato): Competencia
 +agregarRival(Usuario, Competencia, String, String, String): EquipoExterno
 +inscribirEquipo(Usuario, Competencia, String, List&lt;Integer&gt;, String): EquipoInscrito
-+programarPartido(Usuario, Competencia, String, String, LocalDate, String, String): PartidoCompetencia
++programarPartido(Usuario, Competencia, String, String, LocalDate, String, String, Entrenador): PartidoCompetencia
 +registrarResultado(Usuario, PartidoCompetencia, int, int): void
 +registrarEstadistica(Usuario, PartidoCompetencia, JugadorEquipo, Estadistica): void
+-verificarAdministradorOResponsable(Usuario, PartidoCompetencia): void
+-vacio(String): boolean
 +consultarCompetencias(Usuario, String, String): List&lt;Competencia&gt;
 +consultarCompetencia(Usuario, String, int): Competencia
 +consultarTabla(Usuario, Competencia, String): List&lt;FilaTabla&gt;
@@ -1825,16 +1889,19 @@ _+carpetaPorDefecto(): String_</panel_attributes>
 -acumularAmarillas(Competencia, JugadorEquipo, PartidoCompetencia): void
 -cumplirSuspensiones(PartidoCompetencia): void
 -filaDe(List&lt;FilaClasificacion&gt;, JugadorEquipo): FilaClasificacion
--ordenarDeMayorAMenor(List&lt;FilaClasificacion&gt;): List&lt;FilaClasificacion&gt;</panel_attributes>
+-ordenarDeMayorAMenor(List&lt;FilaClasificacion&gt;): List&lt;FilaClasificacion&gt;
++consultarEvolucionPuntos(Usuario, Competencia): Map&lt;String, Map&lt;String, Integer&gt;&gt;
+-sumarPuntos(Map&lt;String, Integer&gt;, String, int): void
+-insertarEnOrden(List&lt;LocalDate&gt;, LocalDate): void</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>7732</x>
+      <x>7916</x>
       <y>1632</y>
-      <w>690</w>
-      <h>240</h>
+      <w>719</w>
+      <h>335</h>
     </coordinates>
     <panel_attributes>GestorAcademias
 --
@@ -1849,6 +1916,11 @@ _+carpetaPorDefecto(): String_</panel_attributes>
 +registrarResultadoPractica(Usuario, String, Map&lt;Socio, EstadisticaPractica&gt;): void
 +consultarHistorial(Usuario, String, String, LocalDate, LocalDate): List&lt;PartidoPractica&gt;
 +consultarRanking(Usuario, String): List&lt;Inscripcion&gt;
++consultarPartidosDe(Usuario, String): List&lt;PartidoPractica&gt;
++consultarPartidosSinResultado(Usuario): List&lt;PartidoPractica&gt;
++consultarEvolucionELO(Usuario, String, String): Map&lt;String, Integer&gt;
+-verificarSocioPropioOAdministrador(Usuario, Socio): void
++consultarPosicionRanking(Usuario, String, String): int
 +consultarReservas(Usuario, LocalDate): List&lt;Reserva&gt;
 +consultarInstalaciones(Usuario, String): List&lt;Instalacion&gt;</panel_attributes>
     <additional_attributes></additional_attributes>
@@ -1856,10 +1928,10 @@ _+carpetaPorDefecto(): String_</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>8462</x>
+      <x>8685</x>
       <y>1632</y>
-      <w>780</w>
-      <h>210</h>
+      <w>812</w>
+      <h>233</h>
     </coordinates>
     <panel_attributes>GestorEntrenamiento
 --
@@ -1870,6 +1942,7 @@ _+carpetaPorDefecto(): String_</panel_attributes>
 +registrarEvaluacion(Usuario, String, String, int, String): void
 +finalizarSesion(Usuario, String): void
 +consultarSesiones(Usuario, LocalDate): List&lt;SesionEntrenamiento&gt;
++consultarMisSesiones(Usuario): List&lt;SesionEntrenamiento&gt;
 +consultarConvocatoriasSocio(Usuario, String): List&lt;Convocatoria&gt;
 -determinarEntrenador(Usuario): Entrenador
 -verificarResponsableSesion(Usuario, SesionEntrenamiento): void
@@ -1879,33 +1952,33 @@ _+carpetaPorDefecto(): String_</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>6170</x>
-      <y>2084</y>
-      <w>738</w>
-      <h>245</h>
+      <x>6175</x>
+      <y>2200</y>
+      <w>758</w>
+      <h>250</h>
     </coordinates>
     <panel_attributes>GestorTienda
 --
 --
 +comprarEnTienda(Usuario, Map&lt;String, Integer&gt;, Integer, int): VentaTienda
-+comprarEnCafeteria(Usuario, Map&lt;String, Integer&gt;, Integer, int, int): VentaCafeteria
 +comprarEnTienda(Usuario, Map&lt;String, Integer&gt;, Integer, int, Integer): VentaTienda
++comprarEnCafeteria(Usuario, Map&lt;String, Integer&gt;, Integer, int, int): VentaCafeteria
 +comprarEnCafeteria(Usuario, Map&lt;String, Integer&gt;, Integer, int, int, Integer): VentaCafeteria
 +consultarAlergenos(Usuario, Map&lt;String, Integer&gt;): List&lt;String&gt;
 +reabastecer(Usuario, String, String, int): void
 +registrarProducto(Usuario, Producto, String, int): void
 +consultarInventario(Usuario, String): Map&lt;Producto, Integer&gt;
 +moverProductos(Usuario, String, String, String, int): void
--estaEnInstalacionRestringida(Cliente): boolean
+-ahora(): LocalDateTime
 -validarBono(Cliente, Integer, Integer): BonoDescuento
--ahora(): LocalDateTime</panel_attributes>
+-estaEnInstalacionRestringida(Cliente): boolean</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>6940</x>
-      <y>2084</y>
+      <x>6983</x>
+      <y>2200</y>
       <w>670</w>
       <h>190</h>
     </coordinates>
@@ -1926,10 +1999,10 @@ _+carpetaPorDefecto(): String_</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>7792</x>
-      <y>2084</y>
-      <w>578</w>
-      <h>147</h>
+      <x>7703</x>
+      <y>2200</y>
+      <w>633</w>
+      <h>165</h>
     </coordinates>
     <panel_attributes>GestorReportes
 --
@@ -1938,17 +2011,18 @@ _+carpetaPorDefecto(): String_</panel_attributes>
 +consultarHistorial(Usuario, FiltroHistorial): Historial
 +generarReporteFinanciero(Usuario, Periodo, LocalDate): ReporteFinanciero
 +generarReporteDeportivo(Usuario, Periodo, LocalDate): ReporteDeportivo
+-rankingDe(Disciplina): List&lt;Inscripcion&gt;
 -enRango(LocalDate, LocalDate, LocalDate): boolean
--rankingDe(Disciplina): List&lt;Inscripcion&gt;</panel_attributes>
++consultarIngresosPorRubro(Usuario, LocalDate, LocalDate): Map&lt;String, Double&gt;</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
     <coordinates>
       <x>8557</x>
-      <y>2084</y>
-      <w>601</w>
-      <h>1184</h>
+      <y>2200</y>
+      <w>617</w>
+      <h>1287</h>
     </coordinates>
     <panel_attributes>Club
 --
@@ -1977,6 +2051,7 @@ _+carpetaPorDefecto(): String_</panel_attributes>
 --
 +agregarUsuario(Usuario): void
 +existeUsuario(String): boolean
++getUsuarios(): List&lt;Usuario&gt;
 +buscarUsuario(String): Usuario
 +buscarSocio(String): Socio
 +buscarEmpleado(int): Empleado
@@ -2141,56 +2216,56 @@ _+carpetaPorDefecto(): String_</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>4724</x>
-      <y>1860</y>
-      <w>30</w>
-      <h>336</h>
+      <y>1891</y>
+      <w>20</w>
+      <h>295</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;243.0;10.0;316.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;212.0;10.0;285.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>4409</x>
-      <y>1860</y>
-      <w>345</w>
-      <h>336</h>
+      <y>1891</y>
+      <w>335</w>
+      <h>295</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>325.0;10.0;325.0;243.0;10.0;243.0;10.0;316.0</additional_attributes>
+    <additional_attributes>325.0;10.0;325.0;212.0;10.0;212.0;10.0;285.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>4724</x>
-      <y>1860</y>
-      <w>505</w>
-      <h>336</h>
+      <y>1891</y>
+      <w>495</w>
+      <h>295</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;243.0;485.0;243.0;485.0;316.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;212.0;485.0;212.0;485.0;285.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>5820</x>
-      <y>1448</y>
-      <w>95</w>
-      <h>342</h>
+      <y>1531</y>
+      <w>85</w>
+      <h>249</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>75.3;322.0;75.3;179.0;10.0;179.0;10.0;10.0</additional_attributes>
+    <additional_attributes>75.3;239.0;75.3;96.0;10.0;96.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>5272</x>
-      <y>180</y>
-      <w>643</w>
-      <h>1610</h>
+      <y>259</y>
+      <w>633</w>
+      <h>1521</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>623.3;1590.0;623.3;1461.0;283.0;1461.0;283.0;129.0;10.0;129.0;10.0;10.0</additional_attributes>
+    <additional_attributes>623.3;1511.0;623.3;1382.0;283.0;1382.0;283.0;50.0;10.0;50.0;10.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2240,23 +2315,23 @@ _+carpetaPorDefecto(): String_</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>974</x>
-      <y>1558</y>
-      <w>30</w>
-      <h>232</h>
+      <y>1568</y>
+      <w>20</w>
+      <h>212</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;111.0;10.0;212.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;101.0;10.0;202.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>974</x>
-      <y>1558</y>
-      <w>560</w>
-      <h>232</h>
+      <y>1568</y>
+      <w>550</w>
+      <h>212</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;540.0;69.0;540.0;212.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;59.0;540.0;59.0;540.0;202.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2342,28 +2417,28 @@ r2=-categoria</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>3807</x>
-      <y>546</y>
-      <w>652</w>
-      <h>334</h>
+      <y>568</y>
+      <w>642</w>
+      <h>302</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m1=*
 m2=1
 r2=-categoria</panel_attributes>
-    <additional_attributes>10.0;314.0;10.0;199.0;632.5;199.0;632.5;10.0</additional_attributes>
+    <additional_attributes>10.0;292.0;10.0;177.0;632.5;177.0;632.5;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>1023</x>
-      <y>546</y>
-      <w>3312</w>
-      <h>3102</h>
+      <y>568</y>
+      <w>3301</w>
+      <h>3070</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=-categoria</panel_attributes>
-    <additional_attributes>10.0;3082.0;10.0;3009.0;222.3;3009.0;222.3;227.0;3291.7;227.0;3291.7;10.0</additional_attributes>
+    <additional_attributes>10.0;3060.0;10.0;2987.0;222.3;2987.0;222.3;205.0;3291.7;205.0;3291.7;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2412,15 +2487,15 @@ r2=#codigo</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>4441</x>
-      <y>676</y>
-      <w>591</w>
-      <h>204</h>
+      <y>704</y>
+      <w>581</w>
+      <h>166</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m1=*
 m2=1
 r2=-deporte</panel_attributes>
-    <additional_attributes>571.3;10.0;571.3;83.0;10.0;83.0;10.0;184.0</additional_attributes>
+    <additional_attributes>571.3;10.0;571.3;55.0;10.0;55.0;10.0;156.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2440,30 +2515,30 @@ r2=-formato</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>4866</x>
-      <y>676</y>
-      <w>314</w>
-      <h>652</h>
+      <y>704</y>
+      <w>303</w>
+      <h>614</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m1=1
 m2=2..*
 r2=-participantes</panel_attributes>
-    <additional_attributes>293.6;10.0;293.6;69.0;10.0;69.0;10.0;531.0;136.6;531.0;136.6;632.0</additional_attributes>
+    <additional_attributes>293.6;10.0;293.6;41.0;10.0;41.0;10.0;503.0;136.6;503.0;136.6;604.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>5297</x>
-      <y>676</y>
-      <w>420</w>
-      <h>652</h>
+      <y>704</y>
+      <w>410</w>
+      <h>614</h>
     </coordinates>
     <panel_attributes>lt=&lt;-&gt;
 m1=1
 m2=0..*
 r1=-competencia
 r2=-partidos</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;272.4;69.0;272.4;559.0;400.0;559.0;400.0;632.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;41.0;272.4;41.0;272.4;531.0;400.0;531.0;400.0;604.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2525,14 +2600,14 @@ r2=-deporte</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>1076</x>
-      <y>1060</y>
-      <w>3328</w>
-      <h>2588</h>
+      <y>1117</y>
+      <w>3318</w>
+      <h>2521</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=-deporte</panel_attributes>
-    <additional_attributes>10.0;2568.0;10.0;2509.0;210.7;2509.0;210.7;189.0;3308.1;189.0;3308.1;10.0</additional_attributes>
+    <additional_attributes>10.0;2511.0;10.0;2452.0;210.7;2452.0;210.7;132.0;3308.1;132.0;3308.1;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2566,16 +2641,16 @@ r2=#detalles</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>2486</x>
-      <y>2676</y>
-      <w>624</w>
-      <h>1586</h>
+      <y>2732</y>
+      <w>614</w>
+      <h>1520</h>
     </coordinates>
     <panel_attributes>lt=&lt;-&gt;
 m1=1
 m2=0..*
 r1=-disciplina
 r2=-inscripciones</panel_attributes>
-    <additional_attributes>10.0;1566.0;10.0;1479.0;262.8;1479.0;262.8;209.0;604.0;209.0;604.0;10.0</additional_attributes>
+    <additional_attributes>10.0;1510.0;10.0;1423.0;262.8;1423.0;262.8;153.0;604.0;153.0;604.0;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2651,42 +2726,42 @@ r2=-entrenador</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>862</x>
-      <y>900</y>
-      <w>2179</w>
-      <h>2748</h>
+      <y>913</y>
+      <w>2169</w>
+      <h>2725</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=-entrenador</panel_attributes>
-    <additional_attributes>10.0;2728.0;10.0;2599.0;439.3;2599.0;439.3;293.0;2159.3;293.0;2159.3;10.0</additional_attributes>
+    <additional_attributes>10.0;2715.0;10.0;2586.0;439.3;2586.0;439.3;280.0;2159.3;280.0;2159.3;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>951</x>
-      <y>900</y>
-      <w>2208</w>
-      <h>1646</h>
+      <y>913</y>
+      <w>2198</w>
+      <h>1623</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=-entrenador</panel_attributes>
-    <additional_attributes>10.0;1626.0;10.0;1539.0;308.1;1539.0;308.1;307.0;2188.4;307.0;2188.4;10.0</additional_attributes>
+    <additional_attributes>10.0;1613.0;10.0;1526.0;308.1;1526.0;308.1;294.0;2188.4;294.0;2188.4;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>3248</x>
-      <y>900</y>
-      <w>60</w>
-      <h>428</h>
+      <y>913</y>
+      <w>49</w>
+      <h>405</h>
     </coordinates>
     <panel_attributes>lt=&lt;-&gt;
 m1=1
 m2=1
 r1=-entrenador
 r2=-socio</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;279.0;39.8;279.0;39.8;408.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;266.0;39.8;266.0;39.8;395.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2734,27 +2809,27 @@ r2=-jugadores</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>3906</x>
-      <y>180</y>
-      <w>1250</w>
-      <h>700</h>
+      <y>259</y>
+      <w>1240</w>
+      <h>611</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=-local</panel_attributes>
-    <additional_attributes>1230.2;10.0;1230.2;129.0;327.2;129.0;327.2;607.0;10.0;607.0;10.0;680.0</additional_attributes>
+    <additional_attributes>1230.2;10.0;1230.2;50.0;327.2;50.0;327.2;528.0;10.0;528.0;10.0;601.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>3992</x>
-      <y>180</y>
-      <w>1237</w>
-      <h>700</h>
+      <y>259</y>
+      <w>1226</w>
+      <h>611</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=-visitante</panel_attributes>
-    <additional_attributes>1216.9;10.0;1216.9;143.0;254.9;143.0;254.9;621.0;10.0;621.0;10.0;680.0</additional_attributes>
+    <additional_attributes>1216.9;10.0;1216.9;64.0;254.9;64.0;254.9;542.0;10.0;542.0;10.0;601.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2895,14 +2970,14 @@ r2=-socio</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>601</x>
-      <y>2000</y>
-      <w>5099</w>
-      <h>1648</h>
+      <y>2180</y>
+      <w>5088</w>
+      <h>1458</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=0..*
 r2=-partidos</panel_attributes>
-    <additional_attributes>10.0;1628.0;10.0;1541.0;108.4;1541.0;108.4;89.0;5078.9;89.0;5078.9;10.0</additional_attributes>
+    <additional_attributes>10.0;1448.0;10.0;1361.0;108.4;1361.0;108.4;89.0;5078.9;89.0;5078.9;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -2947,14 +3022,14 @@ r2=-sesiones</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>2489</x>
-      <y>2676</y>
-      <w>801</w>
-      <h>972</h>
+      <y>2732</y>
+      <w>790</w>
+      <h>906</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=0..*
 r2=-partidos</panel_attributes>
-    <additional_attributes>780.8;10.0;780.8;223.0;217.9;223.0;217.9;837.0;10.0;837.0;10.0;952.0</additional_attributes>
+    <additional_attributes>780.8;10.0;780.8;167.0;217.9;167.0;217.9;781.0;10.0;781.0;10.0;896.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -3075,27 +3150,27 @@ r2=-visitante</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>5242</x>
-      <y>2000</y>
-      <w>570</w>
-      <h>992</h>
+      <y>2180</y>
+      <w>559</w>
+      <h>802</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=-origen</panel_attributes>
-    <additional_attributes>10.0;972.0;10.0;885.0;312.9;885.0;312.9;103.0;549.6;103.0;549.6;10.0</additional_attributes>
+    <additional_attributes>10.0;792.0;10.0;705.0;312.9;705.0;312.9;103.0;549.6;103.0;549.6;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>5284</x>
-      <y>2000</y>
-      <w>626</w>
-      <h>992</h>
+      <y>2180</y>
+      <w>615</w>
+      <h>802</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=-cumplidaEn</panel_attributes>
-    <additional_attributes>10.0;972.0;10.0;899.0;285.4;899.0;285.4;117.0;605.5;117.0;605.5;10.0</additional_attributes>
+    <additional_attributes>10.0;792.0;10.0;719.0;285.4;719.0;285.4;117.0;605.5;117.0;605.5;10.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -3339,23 +3414,23 @@ r2=-turno</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>5248</x>
-      <y>4406</y>
-      <w>135</w>
-      <h>162</h>
+      <y>4433</y>
+      <w>125</w>
+      <h>125</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;115.3;69.0;115.3;142.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;42.0;115.3;42.0;115.3;115.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>4833</x>
-      <y>4406</y>
-      <w>445</w>
-      <h>162</h>
+      <y>4433</y>
+      <w>434</w>
+      <h>125</h>
     </coordinates>
     <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>424.7;10.0;424.7;83.0;10.0;83.0;10.0;142.0</additional_attributes>
+    <additional_attributes>424.7;10.0;424.7;56.0;10.0;56.0;10.0;115.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -3416,14 +3491,14 @@ r2=-turno</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>5888</x>
-      <y>4286</y>
-      <w>560</w>
-      <h>602</h>
+      <y>4297</y>
+      <w>549</w>
+      <h>581</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=-archivoJSON</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;189.0;241.0;189.0;241.0;509.0;539.7;509.0;539.7;582.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;178.0;241.0;178.0;241.0;498.0;539.7;498.0;539.7;571.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -3442,14 +3517,14 @@ r2=-archivoJSON</panel_attributes>
     <id>Relation</id>
     <coordinates>
       <x>5448</x>
-      <y>4406</y>
-      <w>874</w>
-      <h>482</h>
+      <y>4433</y>
+      <w>863</w>
+      <h>445</h>
     </coordinates>
     <panel_attributes>lt=-&gt;
 m2=1
 r2=#archivoJSON</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;241.7;69.0;241.7;375.0;853.5;375.0;853.5;462.0</additional_attributes>
+    <additional_attributes>10.0;10.0;10.0;42.0;241.7;42.0;241.7;348.0;853.5;348.0;853.5;435.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
@@ -3502,96 +3577,6 @@ r2=-archivoJSON</panel_attributes>
 m2=0..*
 r2=-areas</panel_attributes>
     <additional_attributes>10.0;69.0;10.0;10.0;1047.8;10.0;1047.8;69.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>7201</x>
-      <y>1490</y>
-      <w>889</w>
-      <h>162</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;869.0;69.0;869.0;142.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>7201</x>
-      <y>1490</y>
-      <w>87</w>
-      <h>162</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;67.0;69.0;67.0;142.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>6483</x>
-      <y>1490</y>
-      <w>748</w>
-      <h>162</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>728.0;10.0;728.0;69.0;10.0;69.0;10.0;142.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>7201</x>
-      <y>1490</y>
-      <w>1664</w>
-      <h>162</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;1644.0;69.0;1644.0;142.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>6840</x>
-      <y>1490</y>
-      <w>448</w>
-      <h>614</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>371.0;10.0;371.0;69.0;10.0;69.0;10.0;521.0;428.0;521.0;428.0;594.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>7201</x>
-      <y>1490</y>
-      <w>889</w>
-      <h>614</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;498.0;69.0;498.0;521.0;869.0;521.0;869.0;594.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>6483</x>
-      <y>1490</y>
-      <w>748</w>
-      <h>614</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>728.0;10.0;728.0;69.0;367.0;69.0;367.0;521.0;10.0;521.0;10.0;594.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>7305</x>
-      <y>1490</y>
-      <w>1536</w>
-      <h>614</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-m2=1
-r2=#club</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;83.0;408.0;83.0;408.0;535.0;1516.5;535.0;1516.5;594.0</additional_attributes>
   </element>
   <element>
     <id>UMLPackage</id>
@@ -3673,13 +3658,13 @@ bg=#E3F2FD</panel_attributes>
       <x>7210</x>
       <y>420</y>
       <w>230</w>
-      <h>164</h>
+      <h>165</h>
     </coordinates>
     <panel_attributes>TorneoIndividual
 --
+-disciplina: Disciplina
 -nivel: Nivel
 -modalidad: Modalidad
--disciplina: Disciplina
 --
 +esDobles(): boolean
 +puntosPara(int, int): int
@@ -4051,15 +4036,15 @@ bg=#E3F2FD</panel_attributes>
       <x>8560</x>
       <y>840</y>
       <w>280</w>
-      <h>196</h>
+      <h>199</h>
     </coordinates>
     <panel_attributes>BonoDescuento
 --
 -id: int
+-dueno: Usuario
 -porcentaje: int
 -torneo: String
 -usado: boolean
--dueno: Usuario
 --
 +getFraccion(): double
 +puedeUsar(Usuario): boolean
@@ -4194,7 +4179,7 @@ bg=light_gray</panel_attributes>
     <id>UMLClass</id>
     <coordinates>
       <x>6175</x>
-      <y>2420</y>
+      <y>2540</y>
       <w>1020</w>
       <h>464</h>
     </coordinates>
@@ -4233,39 +4218,18 @@ bg=#E3F2FD</panel_attributes>
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>7260</x>
-      <y>2420</y>
-      <w>300</w>
-      <h>69</h>
+      <x>7245</x>
+      <y>2540</y>
+      <w>664</w>
+      <h>80</h>
     </coordinates>
     <panel_attributes>GestorUsuarios
 --
 --
 +autenticar(String, String): Usuario
++registrarSocio(Usuario, String, String, String, LocalDate, String, String): Socio
 bg=#E3F2FD</panel_attributes>
     <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>6675</x>
-      <y>1490</y>
-      <w>1034</w>
-      <h>940</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>536.0;10.0;536.0;69.0;1024.0;69.0;1024.0;890.0;10.0;890.0;10.0;930.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>7201</x>
-      <y>1490</y>
-      <w>508</w>
-      <h>940</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;498.0;69.0;498.0;890.0;209.0;890.0;209.0;930.0</additional_attributes>
   </element>
   <element>
     <id>UMLClass</id>
@@ -4314,666 +4278,6 @@ r2=-archivoJSON</panel_attributes>
     <additional_attributes>1003.0;10.0;1003.0;562.0;10.0;562.0</additional_attributes>
   </element>
   <element>
-    <id>UMLPackage</id>
-    <coordinates>
-      <x>9440</x>
-      <y>1250</y>
-      <w>1640</w>
-      <h>1580</h>
-    </coordinates>
-    <panel_attributes>consola
-fontsize=16</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>9480</x>
-      <y>1310</y>
-      <w>385</w>
-      <h>480</h>
-    </coordinates>
-    <panel_attributes>&lt;&lt;abstract&gt;&gt;
-/Consola/
---
-_-INTENTOS_LOGIN: int_
--scanner: Scanner
--carpetaDatos: String
--persistencia: CentralPersistencia
-#club: Club
-#usuario: Usuario
---
-/#getTitulo(): String/
-/#getNombreRol(): String/
-/#rolValido(Usuario): boolean/
-/#crearMenus(): List&lt;Menu&gt;/
-+ejecutar(): void
--cargar(): boolean
--iniciarSesion(): boolean
--menuPrincipal(): void
--guardar(): void
-+leerTexto(String): String
-+leerTextoOpcional(String): String
-+leerEntero(String, int, int): int
-+leerEnteros(String): List&lt;Integer&gt;
-+leerDecimal(String, double): double
-+leerFecha(String): LocalDate
-+leerHora(String): LocalTime
-+confirmar(String): boolean
-+leerOpcion(String, List&lt;String&gt;, String): int
-+elegir(String, List&lt;T&gt;): T
-+mostrarLista(String, List&lt;?&gt;): void
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10300</x>
-      <y>1310</y>
-      <w>265</w>
-      <h>164</h>
-    </coordinates>
-    <panel_attributes>&lt;&lt;abstract&gt;&gt;
-/Menu/
---
-#club: Club
-#usuario: Usuario
---
-/+getTitulo(): String/
-/+getOpciones(): List&lt;String&gt;/
-/+ejecutar(int): void/
-+mostrar(): void
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>9855</x>
-      <y>1360</y>
-      <w>455</w>
-      <h>20</h>
-    </coordinates>
-    <panel_attributes>lt=-&gt;
-m2=1
-r2=#consola</panel_attributes>
-    <additional_attributes>445.0;10.0;10.0;10.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>9470</x>
-      <y>1880</y>
-      <w>250</w>
-      <h>132</h>
-    </coordinates>
-    <panel_attributes>ConsolaSocio
---
---
-_+main(String[]): void_
-#getTitulo(): String
-#getNombreRol(): String
-#rolValido(Usuario): boolean
-#crearMenus(): List&lt;Menu&gt;
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>9735</x>
-      <y>1880</y>
-      <w>250</w>
-      <h>132</h>
-    </coordinates>
-    <panel_attributes>ConsolaEmpleado
---
---
-_+main(String[]): void_
-#getTitulo(): String
-#getNombreRol(): String
-#rolValido(Usuario): boolean
-#crearMenus(): List&lt;Menu&gt;
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10000</x>
-      <y>1880</y>
-      <w>250</w>
-      <h>132</h>
-    </coordinates>
-    <panel_attributes>ConsolaAdministrador
---
---
-_+main(String[]): void_
-#getTitulo(): String
-#getNombreRol(): String
-#rolValido(Usuario): boolean
-#crearMenus(): List&lt;Menu&gt;
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>9585</x>
-      <y>1780</y>
-      <w>97</w>
-      <h>110</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>87.0;10.0;87.0;60.0;10.0;60.0;10.0;100.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>9662</x>
-      <y>1780</y>
-      <w>208</w>
-      <h>110</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;60.0;198.0;60.0;198.0;100.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>9662</x>
-      <y>1780</y>
-      <w>473</w>
-      <h>110</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;60.0;463.0;60.0;463.0;100.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>9500</x>
-      <y>2150</y>
-      <w>345</w>
-      <h>132</h>
-    </coordinates>
-    <panel_attributes>&lt;&lt;abstract&gt;&gt;
-/MenuConsultaCompetencias/
---
-#gestorCompetencias: GestorCompetencias
---
-#verTabla(): void
-#verClasificaciones(): void
-#elegirCompetencia(): Competencia
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>9470</x>
-      <y>1464</y>
-      <w>972</w>
-      <h>762</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>962.0;10.0;962.0;621.0;10.0;621.0;10.0;752.0;30.0;752.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>9550</x>
-      <y>2307</y>
-      <w>330</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuDeportesSocio
---
--gestorDeportes: GestorDeportes
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>9550</x>
-      <y>2391</y>
-      <w>330</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuCompetenciasAdministrador
---
--lector: LectorEstadistica
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>9515</x>
-      <y>2272</y>
-      <w>45</w>
-      <h>79</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;69.0;35.0;69.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>9515</x>
-      <y>2272</y>
-      <w>45</w>
-      <h>163</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;153.0;35.0;153.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>9500</x>
-      <y>2485</y>
-      <w>345</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuEquiposAdministrador
---
--gestor: GestorDeportes
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>9470</x>
-      <y>1464</y>
-      <w>972</w>
-      <h>1065</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>962.0;10.0;962.0;621.0;10.0;621.0;10.0;1055.0;30.0;1055.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>9500</x>
-      <y>2569</y>
-      <w>345</w>
-      <h>85</h>
-    </coordinates>
-    <panel_attributes>MenuDeportesEntrenador
---
--gestor: GestorDeportes
--lector: LectorEstadistica
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>9470</x>
-      <y>1464</y>
-      <w>972</w>
-      <h>1157</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>962.0;10.0;962.0;621.0;10.0;621.0;10.0;1147.0;30.0;1147.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>9500</x>
-      <y>2669</y>
-      <w>530</w>
-      <h>101</h>
-    </coordinates>
-    <panel_attributes>LectorEstadistica
---
--consola: Consola
---
-_+habilitados(List&lt;JugadorEquipo&gt;, Partido): List&lt;JugadorEquipo&gt;_
-+leer(JugadorEquipo): Estadistica
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10095</x>
-      <y>2150</y>
-      <w>450</w>
-      <h>148</h>
-    </coordinates>
-    <panel_attributes>&lt;&lt;abstract&gt;&gt;
-/MenuTorneos/
---
-#gestor: GestorTorneos
---
-+getTitulo(): String
-#verTorneos(): void
-#verHistorial(): void
-#mostrarEncuentros(String, List&lt;EncuentroTorneo&gt;): void
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10065</x>
-      <y>1464</y>
-      <w>377</w>
-      <h>770</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>367.0;10.0;367.0;621.0;10.0;621.0;10.0;760.0;30.0;760.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10145</x>
-      <y>2323</y>
-      <w>330</w>
-      <h>53</h>
-    </coordinates>
-    <panel_attributes>MenuTorneosJugador
---
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10145</x>
-      <y>2391</y>
-      <w>330</w>
-      <h>53</h>
-    </coordinates>
-    <panel_attributes>MenuTorneosAdministrador
---
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10110</x>
-      <y>2288</y>
-      <w>45</w>
-      <h>71</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;61.0;35.0;61.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10110</x>
-      <y>2288</y>
-      <w>45</w>
-      <h>139</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;129.0;35.0;129.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10095</x>
-      <y>2469</y>
-      <w>345</w>
-      <h>85</h>
-    </coordinates>
-    <panel_attributes>MenuAcademiasSocio
---
--gestor: GestorAcademias
--gestorEntrenamiento: GestorEntrenamiento
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10065</x>
-      <y>1464</y>
-      <w>377</w>
-      <h>1057</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>367.0;10.0;367.0;621.0;10.0;621.0;10.0;1047.0;30.0;1047.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10095</x>
-      <y>2569</y>
-      <w>345</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuAcademiasAdministrador
---
--gestor: GestorAcademias
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10065</x>
-      <y>1464</y>
-      <w>377</w>
-      <h>1149</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>367.0;10.0;367.0;621.0;10.0;621.0;10.0;1139.0;30.0;1139.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10095</x>
-      <y>2653</y>
-      <w>345</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuEntrenamientoEntrenador
---
--gestor: GestorEntrenamiento
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10065</x>
-      <y>1464</y>
-      <w>377</w>
-      <h>1233</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>367.0;10.0;367.0;621.0;10.0;621.0;10.0;1223.0;30.0;1223.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10620</x>
-      <y>2150</y>
-      <w>345</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuTiendaSocio
---
--gestor: GestorTienda
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10422</x>
-      <y>1464</y>
-      <w>208</w>
-      <h>730</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;621.0;178.0;621.0;178.0;720.0;198.0;720.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10670</x>
-      <y>2244</y>
-      <w>330</w>
-      <h>53</h>
-    </coordinates>
-    <panel_attributes>MenuTiendaEmpleado
---
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10635</x>
-      <y>2209</y>
-      <w>45</w>
-      <h>71</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;61.0;35.0;61.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10620</x>
-      <y>2322</y>
-      <w>345</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuTiendaAdministrador
---
--gestor: GestorTienda
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10422</x>
-      <y>1464</y>
-      <w>208</w>
-      <h>902</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;621.0;178.0;621.0;178.0;892.0;198.0;892.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10620</x>
-      <y>2406</y>
-      <w>345</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuTurnosEmpleado
---
--gestor: GestorPersonal
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10422</x>
-      <y>1464</y>
-      <w>208</w>
-      <h>986</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;621.0;178.0;621.0;178.0;976.0;198.0;976.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10620</x>
-      <y>2490</y>
-      <w>345</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuPersonalAdministrador
---
--gestor: GestorPersonal
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10422</x>
-      <y>1464</y>
-      <w>208</w>
-      <h>1070</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;621.0;178.0;621.0;178.0;1060.0;198.0;1060.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLClass</id>
-    <coordinates>
-      <x>10620</x>
-      <y>2574</y>
-      <w>345</w>
-      <h>69</h>
-    </coordinates>
-    <panel_attributes>MenuReportesAdministrador
---
--gestor: GestorReportes
---
-bg=#E3F2FD</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>10422</x>
-      <y>1464</y>
-      <w>208</w>
-      <h>1154</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
-    <additional_attributes>10.0;10.0;10.0;621.0;178.0;621.0;178.0;1144.0;198.0;1144.0</additional_attributes>
-  </element>
-  <element>
-    <id>UMLNote</id>
-    <coordinates>
-      <x>10620</x>
-      <y>1310</y>
-      <w>440</w>
-      <h>150</h>
-    </coordinates>
-    <panel_attributes>Cada consola arma su lista de menús en
-crearMenus(). Hay un subpaquete por área
-(deportes, torneos, academias, entrenamiento,
-tienda, personal, reportes). De los menús de
-área solo se muestra el gestor que usan.
-bg=yellow</panel_attributes>
-    <additional_attributes></additional_attributes>
-  </element>
-  <element>
     <id>UMLNote</id>
     <coordinates>
       <x>9000</x>
@@ -4988,6 +4292,3152 @@ del diagrama (Usuario, Equipo, DeporteEquipo,
 Categoria, Disciplina) se muestran como
 atributos para no cruzar todo el diagrama.
 bg=yellow</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6528</x>
+      <y>1542</y>
+      <w>863</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>854.0;10.0;854.0;58.0;10.5;58.0;10.5;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7372</x>
+      <y>1542</y>
+      <w>47</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;58.0;37.0;58.0;37.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7372</x>
+      <y>1542</y>
+      <w>913</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;58.0;903.5;58.0;903.5;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7372</x>
+      <y>1542</y>
+      <w>1729</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;58.0;1719.0;58.0;1719.0;90.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6544</x>
+      <y>1542</y>
+      <w>848</w>
+      <h>668</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>838.0;10.0;838.0;58.0;383.0;58.0;383.0;628.0;10.0;628.0;10.0;658.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6917</x>
+      <y>1542</y>
+      <w>475</w>
+      <h>668</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>465.0;10.0;465.0;58.0;10.0;58.0;10.0;628.0;401.0;628.0;401.0;658.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6917</x>
+      <y>1542</y>
+      <w>1112</w>
+      <h>668</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>465.0;10.0;465.0;58.0;10.0;58.0;10.0;628.0;1102.5;628.0;1102.5;658.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6675</x>
+      <y>1542</y>
+      <w>717</w>
+      <h>1008</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>707.0;10.0;707.0;58.0;252.0;58.0;252.0;628.0;283.0;628.0;283.0;958.0;10.0;958.0;10.0;998.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6917</x>
+      <y>1542</y>
+      <w>670</w>
+      <h>1008</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>465.0;10.0;465.0;58.0;10.0;58.0;10.0;628.0;41.0;628.0;41.0;958.0;660.0;958.0;660.0;998.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7634</x>
+      <y>1440</y>
+      <w>1233</w>
+      <h>770</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=#club</panel_attributes>
+    <additional_attributes>10.0;10.0;1026.0;10.0;1026.0;710.0;1223.0;710.0;1223.0;760.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3595</x>
+      <y>2526</y>
+      <w>188</w>
+      <h>148</h>
+    </coordinates>
+    <panel_attributes>CambioELO
+--
+-fecha: LocalDate
+-idPartido: String
+-eloAntes: int
+-eloDespues: int
+--
++getDiferencia(): int
++toString(): String
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3465</x>
+      <y>2531</y>
+      <w>140</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=0..*
+r2=-historialELO</panel_attributes>
+    <additional_attributes>10.0;10.0;130.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>9730</x>
+      <y>2180</y>
+      <w>404</w>
+      <h>391</h>
+    </coordinates>
+    <panel_attributes>controlador
+fontsize=16</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>9760</x>
+      <y>2240</y>
+      <w>344</w>
+      <h>301</h>
+    </coordinates>
+    <panel_attributes>Controlador
+--
+-persistencia: CentralPersistencia
+-carpetaDatos: String
+-usuario: Usuario
+-gestorUsuarios: GestorUsuarios
+-gestorDeportes: GestorDeportes
+-gestorCompetencias: GestorCompetencias
+-gestorTorneos: GestorTorneos
+-gestorAcademias: GestorAcademias
+-gestorEntrenamiento: GestorEntrenamiento
+-gestorTienda: GestorTienda
+-gestorPersonal: GestorPersonal
+-gestorReportes: GestorReportes
+--
++iniciarSesion(String, String): Usuario
++cerrarSesion(): void
++guardar(): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>9164</x>
+      <y>2270</y>
+      <w>606</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=-club</panel_attributes>
+    <additional_attributes>596.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>0</x>
+      <y>5248</y>
+      <w>11100</w>
+      <h>3401</h>
+    </coordinates>
+    <panel_attributes>presentacion
+fontsize=16</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>40</x>
+      <y>5408</y>
+      <w>4757</w>
+      <h>1045</h>
+    </coordinates>
+    <panel_attributes>presentacion.deportes
+fontsize=14</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>70</x>
+      <y>5502</y>
+      <w>539</w>
+      <h>250</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+/FConsultaCompetencias/
+--
+#gestorCompetencias: GestorCompetencias
+--
++getNombresDeportes(): List&lt;String&gt;
++getNombresCategorias(): List&lt;String&gt;
++consultarCompetencias(String, String): List&lt;Competencia&gt;
++consultarTabla(Competencia, String): List&lt;FilaTabla&gt;
++consultarClasificados(Competencia): List&lt;ParticipanteCompetencia&gt;
++consultarGoleadores(Competencia): List&lt;FilaClasificacion&gt;
++consultarDestacados(Competencia): List&lt;FilaClasificacion&gt;
++cambiarCompetencia(Competencia): void
++getCompetenciaSeleccionada(): Competencia
++getPartidoSeleccionado(): PartidoCompetencia
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>659</x>
+      <y>5502</y>
+      <w>844</w>
+      <h>284</h>
+    </coordinates>
+    <panel_attributes>FCompetenciasAdministrador
+--
+--
++getDeportes(): List&lt;DeporteEquipo&gt;
++getCategorias(): List&lt;Categoria&gt;
++getFechaActual(): LocalDate
++getEquiposPara(Competencia): List&lt;Equipo&gt;
++getEntrenadores(): List&lt;Entrenador&gt;
++getEquiposDelClubEn(PartidoCompetencia): List&lt;Equipo&gt;
++getJugadoresParaEstadistica(PartidoCompetencia): List&lt;JugadorEquipo&gt;
++crearCompetencia(String, String, int, DeporteEquipo, Categoria, int, int, Formato): Competencia
++agregarRival(Competencia, String, String, String): EquipoExterno
++inscribirEquipo(Competencia, Equipo, List&lt;Integer&gt;, String): EquipoInscrito
++programarPartido(Competencia, String, String, LocalDate, String, String, Entrenador): PartidoCompetencia
++definirAlineacion(PartidoCompetencia, Equipo, List&lt;JugadorEquipo&gt;): void
++registrarResultado(PartidoCompetencia, int, int): void
++registrarEstadistica(PartidoCompetencia, Estadistica): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1553</x>
+      <y>5502</y>
+      <w>508</w>
+      <h>114</h>
+    </coordinates>
+    <panel_attributes>FDeportesSocio
+--
+--
++consultarInformacion(): List&lt;JugadorEquipo&gt;
++consultarPartidosDe(JugadorEquipo): List&lt;Partido&gt;
++consultarResumenEquipo(JugadorEquipo): Map&lt;String, Integer&gt;
++consultarMisEstadisticas(JugadorEquipo): Map&lt;String, Integer&gt;
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2111</x>
+      <y>5502</y>
+      <w>337</w>
+      <h>148</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+/FEquipos/
+--
+#gestor: GestorDeportes
+--
+/+getEquipos(): List&lt;Equipo&gt;/
++getEquipoSeleccionado(): Equipo
++getJugadorSeleccionado(): JugadorEquipo
++cambiarEquipo(Equipo): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2498</x>
+      <y>5502</y>
+      <w>500</w>
+      <h>216</h>
+    </coordinates>
+    <panel_attributes>FEquiposAdministrador
+--
+--
++getEquipos(): List&lt;Equipo&gt;
++getDeportes(): List&lt;DeporteEquipo&gt;
++getCategorias(): List&lt;Categoria&gt;
++getEntrenadores(): List&lt;Entrenador&gt;
++cambiarEquipo(Equipo): void
++crearEquipo(String, DeporteEquipo, Categoria, int): Equipo
++asignarEntrenador(Equipo, Entrenador): void
++inscribirJugador(Equipo, String, int, String): JugadorEquipo
++retirarJugador(JugadorEquipo): void
++darDeBaja(Equipo): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3048</x>
+      <y>5502</y>
+      <w>555</w>
+      <h>233</h>
+    </coordinates>
+    <panel_attributes>FEquiposEntrenador
+--
+--
++getEquipos(): List&lt;Equipo&gt;
++getEquiposActivos(): List&lt;Equipo&gt;
++getPartidos(): List&lt;Partido&gt;
++getPartidoSeleccionado(): Partido
++getFechaActual(): LocalDate
++getEquiposParaAlineacion(Partido): List&lt;Equipo&gt;
++getJugadoresParaEstadistica(Partido): List&lt;JugadorEquipo&gt;
++programarPartido(Equipo, Equipo, LocalDate, String): PartidoInterno
++definirAlineacion(Partido, Equipo, List&lt;JugadorEquipo&gt;): void
++registrarResultado(Partido, int, int): void
++registrarEstadistica(Partido, Estadistica): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3653</x>
+      <y>5502</y>
+      <w>337</w>
+      <h>199</h>
+    </coordinates>
+    <panel_attributes>PAlineacion
+{implements ActionListener}
+--
+-partido: Partido
+-cEquipo: JComboBox&lt;Equipo&gt;
+-modelo: DefaultListModel&lt;JugadorEquipo&gt;
+-liJugadores: JList&lt;JugadorEquipo&gt;
+--
+-cargarJugadores(): void
++getEquipo(): Equipo
++getJugadores(): List&lt;JugadorEquipo&gt;
++actionPerformed(ActionEvent): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4040</x>
+      <y>5502</y>
+      <w>298</w>
+      <h>216</h>
+    </coordinates>
+    <panel_attributes>PEstadistica
+--
+-deporte: String
+-cJugador: JComboBox&lt;JugadorEquipo&gt;
+-tDato1: JTextField
+-tDato2: JTextField
+-tAmarillas: JTextField
+-tRojas: JTextField
+--
+-esFutbol(): boolean
++getJugador(): JugadorEquipo
++crearEstadistica(): Estadistica
+-leerNoNegativo(JTextField): int
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>70</x>
+      <y>5976</y>
+      <w>477</w>
+      <h>420</h>
+    </coordinates>
+    <panel_attributes>PDetalleCompetencia
+{extends JPanel; implements Observer, ActionListener}
+--
+_-TODOS: String_
+_-SIN_INFORMACION: String_
+-competencia: Competencia
+-lInfo: JLabel
+-cGrupo: JComboBox&lt;String&gt;
+-mTabla: ModeloTabla
+-tTabla: JTable
+-lClasificados: JLabel
+-mPartidos: DefaultListModel&lt;PartidoCompetencia&gt;
+-liPartidos: JList&lt;PartidoCompetencia&gt;
+-mParticipantes: DefaultListModel&lt;ParticipanteCompetencia&gt;
+-mGoleadores: DefaultListModel&lt;String&gt;
+-mDestacados: DefaultListModel&lt;String&gt;
+--
+-crearSeccion(String, JList&lt;?&gt;): JScrollPane
++mostrar(Competencia): void
+-cargarGrupos(): void
+-llenarTabla(): void
+-llenarClasificaciones(): void
++getPartidoSeleccionado(): PartidoCompetencia
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>597</x>
+      <y>5976</y>
+      <w>617</w>
+      <h>267</h>
+    </coordinates>
+    <panel_attributes>PListaCompetencias
+{extends JPanel; implements Observer, ActionListener, ListSelectionListener}
+--
+_-TODOS: String_
+-cDeporte: JComboBox&lt;String&gt;
+-cCategoria: JComboBox&lt;String&gt;
+-modelo: DefaultListModel&lt;Competencia&gt;
+-liCompetencias: JList&lt;Competencia&gt;
+--
++actualizar(): void
+-filtro(JComboBox&lt;String&gt;): String
++getSeleccionada(): Competencia
++seleccionar(Competencia): void
++actionPerformed(ActionEvent): void
++valueChanged(ListSelectionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1264</x>
+      <y>5976</y>
+      <w>407</w>
+      <h>437</h>
+    </coordinates>
+    <panel_attributes>PBotonesCompetencias
+{extends JPanel; implements ActionListener}
+--
+_-LIGA: String_
+_-LIGA_IDA_VUELTA: String_
+_-GRUPOS: String_
+_-SIN_RESPONSABLE: String_
+-bCrear: JButton
+-bRival: JButton
+-bInscribir: JButton
+-bProgramar: JButton
+-bResultado: JButton
+-bEstadistica: JButton
+-bAlineacion: JButton
+--
+-crearBoton(String): JButton
++actionPerformed(ActionEvent): void
+-crearCompetencia(): void
+-crearComboGrupos(Competencia): JComboBox&lt;String&gt;
+-agregarRival(Competencia): void
+-inscribirEquipo(Competencia): void
+-programarPartido(Competencia): void
+-partidoSeleccionado(): PartidoCompetencia
+-registrarResultado(): void
+-definirAlineacion(): void
+-registrarEstadistica(): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1721</x>
+      <y>5976</y>
+      <w>493</w>
+      <h>216</h>
+    </coordinates>
+    <panel_attributes>PMiInformacion
+{extends JPanel; implements Observer, ListSelectionListener}
+--
+-mEquipos: DefaultListModel&lt;JugadorEquipo&gt;
+-liEquipos: JList&lt;JugadorEquipo&gt;
+-mPartidos: DefaultListModel&lt;String&gt;
+-mResumen: DefaultListModel&lt;String&gt;
+--
++actualizar(): void
+-mostrarPartidos(): void
+-mostrarResumen(JugadorEquipo): void
++valueChanged(ListSelectionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2264</x>
+      <y>5976</y>
+      <w>337</w>
+      <h>250</h>
+    </coordinates>
+    <panel_attributes>PDetalleEquipo
+{extends JPanel; implements Observer}
+--
+-equipo: Equipo
+-lEquipo: JLabel
+-lEstado: JLabel
+-lEntrenador: JLabel
+-lCupo: JLabel
+-modelo: DefaultListModel&lt;JugadorEquipo&gt;
+-liJugadores: JList&lt;JugadorEquipo&gt;
+--
+-crearFila(String, JLabel): JPanel
++mostrar(Equipo): void
++getJugadorSeleccionado(): JugadorEquipo
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2651</x>
+      <y>5976</y>
+      <w>493</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>PListaEquipos
+{extends JPanel; implements Observer, ListSelectionListener}
+--
+-modelo: DefaultListModel&lt;Equipo&gt;
+-liEquipos: JList&lt;Equipo&gt;
+--
++actualizar(): void
++getSeleccionado(): Equipo
++seleccionar(Equipo): void
++valueChanged(ListSelectionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3194</x>
+      <y>5976</y>
+      <w>360</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>PBotonesEquipo
+{extends JPanel; implements ActionListener}
+--
+-bEntrenador: JButton
+-bRetirar: JButton
+-bBaja: JButton
+--
++actionPerformed(ActionEvent): void
+-asignarEntrenador(Equipo): void
+-retirarJugador(): void
+-darDeBaja(Equipo): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3604</x>
+      <y>5976</y>
+      <w>360</w>
+      <h>284</h>
+    </coordinates>
+    <panel_attributes>PFormulariosEquipo
+{extends JPanel; implements ActionListener}
+--
+-tNombre: JTextField
+-cDeporte: JComboBox&lt;DeporteEquipo&gt;
+-cCategoria: JComboBox&lt;Categoria&gt;
+-tCupo: JTextField
+-bCrear: JButton
+-tSocio: JTextField
+-tNumero: JTextField
+-cPosicion: JComboBox&lt;String&gt;
+-bInscribir: JButton
+--
++cambiarEquipo(Equipo): void
++actionPerformed(ActionEvent): void
+-crear(): void
+-inscribir(): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4014</x>
+      <y>5976</y>
+      <w>360</w>
+      <h>250</h>
+    </coordinates>
+    <panel_attributes>PBotonesEntrenador
+{extends JPanel; implements ActionListener}
+--
+-bProgramar: JButton
+-bAlineacion: JButton
+-bResultado: JButton
+-bEstadistica: JButton
+--
+-crearBoton(String): JButton
++actionPerformed(ActionEvent): void
+-programar(): void
+-partidoSeleccionado(): Partido
+-definirAlineacion(): void
+-registrarResultado(): void
+-registrarEstadistica(): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4424</x>
+      <y>5976</y>
+      <w>313</w>
+      <h>148</h>
+    </coordinates>
+    <panel_attributes>PPartidosEntrenador
+{extends JPanel; implements Observer}
+--
+-modelo: DefaultListModel&lt;Partido&gt;
+-liPartidos: JList&lt;Partido&gt;
+--
++actualizar(): void
++getSeleccionado(): Partido
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>329</x>
+      <y>5472</y>
+      <w>761</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.5;30.0;10.5;10.0;752.0;10.0;752.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>329</x>
+      <y>5472</y>
+      <w>1487</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.5;30.0;10.5;10.0;1478.0;10.0;1478.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2269</x>
+      <y>5460</y>
+      <w>488</w>
+      <h>52</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.5;42.0;10.5;10.0;479.0;10.0;479.0;42.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2269</x>
+      <y>5460</y>
+      <w>1066</w>
+      <h>52</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.5;42.0;10.5;10.0;1056.5;10.0;1056.5;42.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>239</x>
+      <y>5742</y>
+      <w>78</w>
+      <h>244</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=#pDetalle
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.7;10.0;10.7;69.0;69.5;69.0;69.5;234.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>419</x>
+      <y>5742</y>
+      <w>496</w>
+      <h>244</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=#pLista
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.3;10.0;10.3;83.0;486.5;83.0;486.5;234.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1071</x>
+      <y>5776</y>
+      <w>406</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pBotones
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;63.0;396.5;63.0;396.5;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1797</x>
+      <y>5606</y>
+      <w>180</w>
+      <h>380</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pInformacion
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;247.0;170.5;247.0;170.5;370.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2213</x>
+      <y>5640</y>
+      <w>229</w>
+      <h>346</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=#pDetalle</panel_attributes>
+    <additional_attributes>10.3;10.0;10.3;227.0;219.5;227.0;219.5;336.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2325</x>
+      <y>5640</y>
+      <w>581</w>
+      <h>346</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=#pLista
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.7;10.0;10.7;241.0;572.5;241.0;572.5;336.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2654</x>
+      <y>5708</y>
+      <w>729</w>
+      <h>278</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pBotones
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.7;10.0;10.7;187.0;720.0;187.0;720.0;268.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2821</x>
+      <y>5708</y>
+      <w>972</w>
+      <h>278</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pFormularios
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.3;10.0;10.3;201.0;963.0;201.0;963.0;268.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3223</x>
+      <y>5725</y>
+      <w>981</w>
+      <h>261</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pBotones
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;198.0;971.0;198.0;971.0;251.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3408</x>
+      <y>5725</y>
+      <w>1182</w>
+      <h>261</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pPartidos
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;212.0;1172.5;212.0;1172.5;251.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>4857</x>
+      <y>5408</y>
+      <w>2046</w>
+      <h>1085</h>
+    </coordinates>
+    <panel_attributes>presentacion.torneos
+fontsize=14</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4887</x>
+      <y>5490</y>
+      <w>399</w>
+      <h>233</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+/FTorneos/
+--
+_+TODOS: String_
+_+MIS_TORNEOS: String_
+#gestorTorneos: GestorTorneos
+--
+-crearFiltros(boolean): List&lt;String&gt;
++consultarTorneos(String): List&lt;Torneo&gt;
++consultarPosiciones(Torneo): List&lt;FilaTorneo&gt;
++cambiarTorneo(Torneo): void
++getTorneoSeleccionado(): Torneo
++getInscripcionSeleccionada(): InscripcionTorneo
++getEncuentroSeleccionado(): EncuentroTorneo
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>5336</x>
+      <y>5490</y>
+      <w>890</w>
+      <h>267</h>
+    </coordinates>
+    <panel_attributes>FTorneosAdministrador
+--
+--
++getDeportes(): List&lt;DeporteEquipo&gt;
++getCategorias(): List&lt;Categoria&gt;
++getDisciplinas(): List&lt;Disciplina&gt;
++getFechaActual(): LocalDate
++getEquiposPara(TorneoConjunto): List&lt;Equipo&gt;
++crearTorneoConjunto(String, LocalDate, int, DeporteEquipo, Categoria, TipoTorneo, FormatoTorneo): Torneo
++crearTorneoIndividual(String, LocalDate, int, Disciplina, Nivel, Modalidad, TipoTorneo, FormatoTorneo): Torneo
++registrarExterno(String, String, String, String, String, boolean): ParticipanteExterno
++inscribirEquipo(Torneo, Equipo): InscripcionEquipo
++retirarInscripcion(Torneo, InscripcionTorneo): void
++liberarCupos(Torneo): void
++iniciar(Torneo): List&lt;EncuentroTorneo&gt;
++registrarResultado(Torneo, EncuentroTorneo, int, int): List&lt;BonoDescuento&gt;
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>6276</x>
+      <y>5490</y>
+      <w>508</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>FTorneosJugador
+--
+--
++getUsuario(): Usuario
++buscarUsuario(String): Usuario
++getMisEquiposPara(TorneoConjunto): List&lt;Equipo&gt;
++getInscripcionesDeMisEquipos(Torneo): List&lt;InscripcionTorneo&gt;
++inscribirme(Torneo, Usuario): InscripcionIndividual
++inscribirEquipo(Torneo, Equipo): InscripcionEquipo
++retirar(Torneo, InscripcionTorneo): void
++consultarBonos(): List&lt;BonoDescuento&gt;
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4887</x>
+      <y>5863</y>
+      <w>430</w>
+      <h>301</h>
+    </coordinates>
+    <panel_attributes>PDetalleTorneo
+{extends JPanel; implements Observer}
+--
+-torneo: Torneo
+-lDescripcion: JLabel
+-lCupos: JLabel
+-lPremio: JLabel
+-mInscripciones: DefaultListModel&lt;InscripcionTorneo&gt;
+-liInscripciones: JList&lt;InscripcionTorneo&gt;
+-mEncuentros: DefaultListModel&lt;EncuentroTorneo&gt;
+-liEncuentros: JList&lt;EncuentroTorneo&gt;
+-mPosiciones: ModeloTabla
+--
+-crearSeccion(String, JList&lt;?&gt;): JScrollPane
++mostrar(Torneo): void
++getInscripcionSeleccionada(): InscripcionTorneo
++getEncuentroSeleccionado(): EncuentroTorneo
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>5367</x>
+      <y>5863</y>
+      <w>617</w>
+      <h>216</h>
+    </coordinates>
+    <panel_attributes>PListaTorneos
+{extends JPanel; implements Observer, ActionListener, ListSelectionListener}
+--
+-cFiltro: JComboBox&lt;String&gt;
+-modelo: DefaultListModel&lt;Torneo&gt;
+-liTorneos: JList&lt;Torneo&gt;
+--
++actualizar(): void
++getSeleccionado(): Torneo
++seleccionar(Torneo): void
++actionPerformed(ActionEvent): void
++valueChanged(ListSelectionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>6034</x>
+      <y>5863</y>
+      <w>399</w>
+      <h>590</h>
+    </coordinates>
+    <panel_attributes>PBotonesTorneosAdministrador
+{extends JPanel; implements ActionListener}
+--
+_-RECREATIVO: String_
+_-COMPETITIVO: String_
+_-TODOS_CONTRA_TODOS: String_
+_-ELIMINACION: String_
+-bCrearConjunto: JButton
+-bCrearIndividual: JButton
+-bExterno: JButton
+-bInscribirEquipo: JButton
+-bRetirar: JButton
+-bLiberar: JButton
+-bIniciar: JButton
+-bResultado: JButton
+-tNombre: JTextField
+-tFecha: JTextField
+-tCupos: JTextField
+-cTipo: JComboBox&lt;String&gt;
+-tBono: JTextField
+-tTarifa: JTextField
+-cFormato: JComboBox&lt;String&gt;
+--
+-crearBoton(String): JButton
++actionPerformed(ActionEvent): void
+-agregarCamposComunes(PFormulario, String): void
+-leerTipo(): TipoTorneo
+-leerFormato(): FormatoTorneo
+-crearConjunto(): void
+-crearIndividual(): void
+-registrarExterno(): void
+-inscribirEquipo(Torneo): void
+-retirar(Torneo): void
+-iniciar(Torneo): void
+-registrarResultado(Torneo): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>6483</x>
+      <y>5863</y>
+      <w>360</w>
+      <h>267</h>
+    </coordinates>
+    <panel_attributes>PBotonesTorneosJugador
+{extends JPanel; implements ActionListener}
+--
+-bInscribirme: JButton
+-bSalirme: JButton
+-bBonos: JButton
+-bInscribirEquipo: JButton
+-bRetirarEquipo: JButton
+--
+-crearBoton(String): JButton
++actionPerformed(ActionEvent): void
+-inscribirme(Torneo): void
+-salirme(Torneo): void
+-verBonos(): void
+-inscribirEquipo(Torneo): void
+-retirarEquipo(Torneo): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5076</x>
+      <y>5460</y>
+      <w>714</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.5;30.0;10.5;10.0;705.0;10.0;705.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5076</x>
+      <y>5460</y>
+      <w>1463</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.5;30.0;10.5;10.0;1454.0;10.0;1454.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5010</x>
+      <y>5713</y>
+      <w>102</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=#pDetalle
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;69.0;92.0;69.0;92.0;150.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5143</x>
+      <y>5713</y>
+      <w>542</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=#pLista
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;83.0;532.5;83.0;532.5;150.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5771</x>
+      <y>5747</y>
+      <w>472</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pBotones
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;63.0;462.5;63.0;462.5;116.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6520</x>
+      <y>5662</y>
+      <w>153</w>
+      <h>211</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pBotones
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;162.0;143.0;162.0;143.0;201.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>6963</x>
+      <y>5408</y>
+      <w>1992</w>
+      <h>1132</h>
+    </coordinates>
+    <panel_attributes>presentacion.graficas
+fontsize=14</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>6993</x>
+      <y>5478</y>
+      <w>656</w>
+      <h>335</h>
+    </coordinates>
+    <panel_attributes>FGraficas
+--
+-gestorDeportes: GestorDeportes
+-gestorCompetencias: GestorCompetencias
+-gestorTienda: GestorTienda
+-gestorReportes: GestorReportes
+-pestanas: JTabbedPane
+--
++getEquipos(): List&lt;Equipo&gt;
++getCompetencias(): List&lt;Competencia&gt;
++getCompetenciasPara(Equipo): List&lt;Competencia&gt;
++consultarResultados(Equipo, Competencia, boolean): Map&lt;String, Integer&gt;
++consultarNombresDatos(Equipo): String[]
++consultarDatoPorJugador(Equipo, int, Competencia, boolean): Map&lt;String, Integer&gt;
++getDisciplinas(): List&lt;Disciplina&gt;
++getInscritos(Disciplina): List&lt;Socio&gt;
++consultarEvolucionELO(Socio, Disciplina): Map&lt;String, Integer&gt;
++consultarEvolucionPuntos(Competencia): Map&lt;String, Map&lt;String, Integer&gt;&gt;
++getFechaActual(): LocalDate
++consultarIngresosPorRubro(LocalDate, LocalDate): Map&lt;String, Double&gt;
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>6993</x>
+      <y>5947</y>
+      <w>438</w>
+      <h>199</h>
+    </coordinates>
+    <panel_attributes>PGraficaELO
+{extends JPanel; implements Observer, ActionListener}
+--
+-cDisciplina: JComboBox&lt;Disciplina&gt;
+-cJugador: JComboBox&lt;Socio&gt;
+-datos: DefaultCategoryDataset
+-grafica: JFreeChart
+--
++actualizar(): void
+-actualizarGrafica(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>7481</x>
+      <y>5947</y>
+      <w>438</w>
+      <h>352</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+/PGraficaEquipo/
+{extends JPanel; implements Observer, ActionListener}
+--
+_#TODOS: String_
+_#INTERNOS: String_
+#pFiltros: JPanel
+#cEquipo: JComboBox&lt;Equipo&gt;
+#cPartidos: JComboBox&lt;Object&gt;
+--
++actualizar(): void
+-cargarPartidos(): void
+-escucharFiltros(boolean): void
+#cargarOtrosFiltros(): void
+/#actualizarGrafica(): void/
+#getEquipo(): Equipo
+#getCompetencia(): Competencia
+#isSoloInternos(): boolean
+#describirPartidos(): String
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>7969</x>
+      <y>5947</y>
+      <w>438</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>PGraficaEvolucion
+{extends JPanel; implements Observer, ActionListener}
+--
+-cCompetencia: JComboBox&lt;Competencia&gt;
+-datos: DefaultCategoryDataset
+-grafica: JFreeChart
+--
++actualizar(): void
+-actualizarGrafica(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>8457</x>
+      <y>5947</y>
+      <w>438</w>
+      <h>267</h>
+    </coordinates>
+    <panel_attributes>PGraficaIngresos
+{extends JPanel; implements Observer, ActionListener}
+--
+_+DIAS: int_
+_-POR_DIA: String_
+_-TOTAL: String_
+-tDesde: JTextField
+-lHasta: JLabel
+-cVista: JComboBox&lt;String&gt;
+-bVer: JButton
+-datos: DefaultCategoryDataset
+-grafica: JFreeChart
+--
++update(Observable, Object): void
++actionPerformed(ActionEvent): void
+-actualizarGrafica(): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>7404</x>
+      <y>6369</y>
+      <w>259</w>
+      <h>131</h>
+    </coordinates>
+    <panel_attributes>PGraficaEstadisticas
+--
+-cDato: JComboBox&lt;String&gt;
+-datos: DefaultCategoryDataset
+-grafica: JFreeChart
+--
+#cargarOtrosFiltros(): void
+#actualizarGrafica(): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>7713</x>
+      <y>6369</y>
+      <w>282</w>
+      <h>97</h>
+    </coordinates>
+    <panel_attributes>PGraficaResultados
+--
+-datos: DefaultPieDataset&lt;String&gt;
+-grafica: JFreeChart
+--
+#actualizarGrafica(): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7523</x>
+      <y>6289</y>
+      <w>186</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>177.0;10.0;177.0;45.0;10.5;45.0;10.5;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7690</x>
+      <y>6289</y>
+      <w>174</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;45.0;164.0;45.0;164.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7076</x>
+      <y>5803</y>
+      <w>145</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pELO
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.7;10.0;10.7;35.0;136.0;35.0;136.0;144.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7170</x>
+      <y>5803</y>
+      <w>373</w>
+      <h>576</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=-pEstadisticas</panel_attributes>
+    <additional_attributes>10.4;10.0;10.4;49.0;291.0;49.0;291.0;551.0;363.5;551.0;363.5;566.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7264</x>
+      <y>5803</y>
+      <w>599</w>
+      <h>576</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=-pResultados</panel_attributes>
+    <additional_attributes>10.1;10.0;10.1;63.0;197.0;63.0;197.0;551.0;590.0;551.0;590.0;566.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7357</x>
+      <y>5803</y>
+      <w>840</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pEvolucion
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.9;10.0;10.9;77.0;831.0;77.0;831.0;144.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7451</x>
+      <y>5803</y>
+      <w>1234</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pIngresos
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.6;10.0;10.6;91.0;1225.0;91.0;1225.0;144.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7545</x>
+      <y>5803</y>
+      <w>164</w>
+      <h>154</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1
+r1=#ventana</panel_attributes>
+    <additional_attributes>10.3;10.0;10.3;105.0;155.0;105.0;155.0;144.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>40</x>
+      <y>6690</y>
+      <w>3920</w>
+      <h>982</h>
+    </coordinates>
+    <panel_attributes>presentacion.academias
+fontsize=14</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>70</x>
+      <y>6772</y>
+      <w>446</w>
+      <h>216</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+/FAcademias/
+--
+#gestor: GestorAcademias
+#pestanas: JTabbedPane
+--
+#terminar(): void
++getDisciplinas(): List&lt;Disciplina&gt;
++getNiveles(): Nivel[]
++getSocios(): List&lt;Socio&gt;
++consultarInstalaciones(Disciplina): List&lt;Instalacion&gt;
++consultarRanking(Disciplina): List&lt;Inscripcion&gt;
++inscribir(Socio, Disciplina, Nivel): Inscripcion
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>566</x>
+      <y>6772</y>
+      <w>368</w>
+      <h>63</h>
+    </coordinates>
+    <panel_attributes>FAcademiasAdministrador
+--
+--
++consultarReservas(LocalDate): List&lt;Reserva&gt;
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>984</x>
+      <y>6772</y>
+      <w>649</w>
+      <h>301</h>
+    </coordinates>
+    <panel_attributes>FAcademiasSocio
+--
+--
++getSocio(): Socio
++getHoy(): LocalDate
++consultarPerfil(): List&lt;Inscripcion&gt;
++consultarPosicion(Disciplina): int
++getEloActual(Disciplina): Integer
++getMisReservas(): List&lt;Reserva&gt;
++getInscritos(Disciplina): List&lt;Socio&gt;
++consultarMisPartidos(): List&lt;PartidoPractica&gt;
++consultarHistorial(Disciplina, LocalDate, LocalDate): List&lt;PartidoPractica&gt;
++consultarConvocatorias(): List&lt;Convocatoria&gt;
++inscribirme(Disciplina, Nivel): Inscripcion
++reservar(Instalacion, LocalDate, LocalTime, LocalTime, int, Modalidad): Reserva
++registrarIngreso(Reserva, boolean): void
++cancelarReserva(Reserva): void
++programarPartido(Reserva, List&lt;Socio&gt;): PartidoPractica
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>70</x>
+      <y>7263</y>
+      <w>438</w>
+      <h>199</h>
+    </coordinates>
+    <panel_attributes>PInscribirSocio
+{extends JPanel; implements Observer, ActionListener}
+--
+-cSocio: JComboBox&lt;Socio&gt;
+-cDisciplina: JComboBox&lt;Disciplina&gt;
+-cNivel: JComboBox&lt;Nivel&gt;
+-bInscribir: JButton
+-modelo: ModeloTabla
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>558</x>
+      <y>7263</y>
+      <w>360</w>
+      <h>148</h>
+    </coordinates>
+    <panel_attributes>PInstalaciones
+{extends JPanel; implements ActionListener}
+--
+_-TODAS: String_
+-cDisciplina: JComboBox&lt;Object&gt;
+-modelo: ModeloTabla
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>968</x>
+      <y>7263</y>
+      <w>438</w>
+      <h>148</h>
+    </coordinates>
+    <panel_attributes>PRanking
+{extends JPanel; implements Observer, ActionListener}
+--
+-cDisciplina: JComboBox&lt;Disciplina&gt;
+-modelo: ModeloTabla
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1456</x>
+      <y>7263</y>
+      <w>438</w>
+      <h>165</h>
+    </coordinates>
+    <panel_attributes>PReservasClub
+{extends JPanel; implements Observer, ActionListener}
+--
+-tFecha: JTextField
+-bFiltrar: JButton
+-modelo: ModeloTabla
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1944</x>
+      <y>7263</y>
+      <w>438</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>PMisAcademias
+{extends JPanel; implements Observer, ActionListener}
+--
+-cDisciplina: JComboBox&lt;Disciplina&gt;
+-cNivel: JComboBox&lt;Nivel&gt;
+-bInscribirme: JButton
+-modelo: ModeloTabla
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2432</x>
+      <y>7263</y>
+      <w>313</w>
+      <h>131</h>
+    </coordinates>
+    <panel_attributes>PMisEntrenamientos
+{extends JPanel; implements Observer}
+--
+-modelo: ModeloTabla
+-lMensaje: JLabel
+--
++actualizar(): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2795</x>
+      <y>7263</y>
+      <w>617</w>
+      <h>369</h>
+    </coordinates>
+    <panel_attributes>PMisPartidos
+{extends JPanel; implements Observer, ActionListener, ListSelectionListener}
+--
+_-TODAS: String_
+-cDisciplina: JComboBox&lt;Object&gt;
+-tDesde: JTextField
+-tHasta: JTextField
+-bFiltrar: JButton
+-partidos: List&lt;PartidoPractica&gt;
+-modelo: ModeloTabla
+-tabla: JTable
+-taDetalle: JTextArea
+-lEloActual: JLabel
+--
++actualizar(): void
+-leerFechaOpcional(JTextField, String): LocalDate
+-describirParticipantes(PartidoPractica): String
+-describirEstado(PartidoPractica): String
+-mostrarDetalle(PartidoPractica): void
++actionPerformed(ActionEvent): void
++valueChanged(ListSelectionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3462</x>
+      <y>7263</y>
+      <w>438</w>
+      <h>318</h>
+    </coordinates>
+    <panel_attributes>PMisReservas
+{extends JPanel; implements Observer, ActionListener}
+--
+-reservas: List&lt;Reserva&gt;
+-modelo: ModeloTabla
+-tabla: JTable
+-bReservar: JButton
+-bIngreso: JButton
+-bCancelar: JButton
+-bProgramar: JButton
+--
++actualizar(): void
+-getSeleccionada(): Reserva
++actionPerformed(ActionEvent): void
+-reservar(): void
+-registrarIngreso(Reserva): void
+-cancelar(Reserva): void
+-programarPartido(Reserva): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>283</x>
+      <y>6742</y>
+      <w>477</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;30.0;10.0;10.0;467.0;10.0;467.0;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>283</x>
+      <y>6742</y>
+      <w>1035</w>
+      <h>40</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;30.0;10.0;10.0;1025.5;10.0;1025.5;30.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>171</x>
+      <y>6978</y>
+      <w>1025</w>
+      <h>295</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=#pRanking
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.5;10.0;10.5;120.0;1016.0;120.0;1016.0;285.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>206</x>
+      <y>6825</y>
+      <w>462</w>
+      <h>448</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=-pInscribir</panel_attributes>
+    <additional_attributes>452.0;10.0;452.0;287.0;10.0;287.0;10.0;438.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>668</x>
+      <y>6825</y>
+      <w>92</w>
+      <h>448</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=-pInstalaciones</panel_attributes>
+    <additional_attributes>82.0;10.0;82.0;301.0;10.0;301.0;10.0;438.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>832</x>
+      <y>6825</y>
+      <w>853</w>
+      <h>448</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pReservas
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;315.0;843.0;315.0;843.0;438.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1103</x>
+      <y>7063</y>
+      <w>1069</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pAcademias
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.8;10.0;10.8;91.0;1060.0;91.0;1060.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1233</x>
+      <y>7063</y>
+      <w>1364</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pEntrenamientos
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.6;10.0;10.6;105.0;1355.5;105.0;1355.5;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1363</x>
+      <y>7063</y>
+      <w>1750</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pPartidos
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.4;10.0;10.4;119.0;1740.5;119.0;1740.5;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1493</x>
+      <y>7063</y>
+      <w>2197</w>
+      <h>210</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pReservas
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.2;10.0;10.2;133.0;2188.0;133.0;2188.0;200.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>283</x>
+      <y>6978</y>
+      <w>89</w>
+      <h>295</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;232.0;79.0;232.0;79.0;285.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>394</x>
+      <y>6978</y>
+      <w>413</w>
+      <h>295</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.5;10.0;10.5;246.0;404.0;246.0;404.0;285.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>4020</x>
+      <y>6690</y>
+      <w>1195</w>
+      <h>960</h>
+    </coordinates>
+    <panel_attributes>presentacion.entrenamiento
+fontsize=14</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4050</x>
+      <y>6760</y>
+      <w>805</w>
+      <h>335</h>
+    </coordinates>
+    <panel_attributes>FEntrenamientos
+--
+-gestor: GestorEntrenamiento
+-gestorAcademias: GestorAcademias
+-pestanas: JTabbedPane
+--
++getHoy(): LocalDate
++consultarMisSesiones(): List&lt;SesionEntrenamiento&gt;
++getDisciplinas(): List&lt;Disciplina&gt;
++getInstalacionesDe(Disciplina): List&lt;Instalacion&gt;
++getEscenariosConjunto(): List&lt;Instalacion&gt;
++getMisEquipos(): List&lt;Equipo&gt;
++getInscritos(Disciplina): List&lt;Socio&gt;
++consultarPartidosSinResultado(): List&lt;PartidoPractica&gt;
++planearSesion(Disciplina, Instalacion, LocalDate, LocalTime, int, List&lt;Socio&gt;): SesionEntrenamiento
++planearSesionEquipo(Equipo, Instalacion, LocalDate, LocalTime, int): SesionEntrenamiento
++finalizarSesion(SesionEntrenamiento): void
++registrarAsistencia(SesionEntrenamiento, Convocatoria, EstadoAsistencia): void
++registrarEvaluacion(SesionEntrenamiento, Convocatoria, int, String): void
++registrarResultadoPractica(PartidoPractica, Map&lt;Socio, EstadisticaPractica&gt;): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4050</x>
+      <y>7173</y>
+      <w>438</w>
+      <h>199</h>
+    </coordinates>
+    <panel_attributes>PPracticasSinResultado
+{extends JPanel; implements Observer, ActionListener}
+--
+-partidos: List&lt;PartidoPractica&gt;
+-modelo: ModeloTabla
+-tabla: JTable
+-bRegistrar: JButton
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
+-registrarResultado(PartidoPractica): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>4538</x>
+      <y>7173</y>
+      <w>617</w>
+      <h>437</h>
+    </coordinates>
+    <panel_attributes>PSesiones
+{extends JPanel; implements Observer, ActionListener, ListSelectionListener}
+--
+-sesiones: List&lt;SesionEntrenamiento&gt;
+-convocatorias: List&lt;Convocatoria&gt;
+-modeloSesiones: ModeloTabla
+-modeloConvocados: ModeloTabla
+-tSesiones: JTable
+-tConvocados: JTable
+-bPlanear: JButton
+-bPlanearEquipo: JButton
+-bFinalizar: JButton
+-bAsistencia: JButton
+-bEvaluacion: JButton
+--
++actualizar(): void
+-mostrarConvocados(): void
+-getSesionSeleccionada(): SesionEntrenamiento
+-getConvocatoriaSeleccionada(): Convocatoria
++actionPerformed(ActionEvent): void
+-planearSesion(): void
+-planearSesionEquipo(): void
+-registrarAsistencia(SesionEntrenamiento): void
+-registrarEvaluacion(SesionEntrenamiento): void
++valueChanged(ListSelectionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>4259</x>
+      <y>7085</y>
+      <w>69</w>
+      <h>98</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pPracticas
+r1=-ventana</panel_attributes>
+    <additional_attributes>59.3;10.0;59.3;35.0;10.0;35.0;10.0;88.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>4576</x>
+      <y>7085</y>
+      <w>279</w>
+      <h>98</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pSesiones
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.7;10.0;10.7;49.0;270.5;49.0;270.5;88.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>5275</x>
+      <y>6690</y>
+      <w>1910</w>
+      <h>628</h>
+    </coordinates>
+    <panel_attributes>presentacion.tienda
+fontsize=14</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>5305</x>
+      <y>6760</y>
+      <w>477</w>
+      <h>165</h>
+    </coordinates>
+    <panel_attributes>FInventario
+--
+--
++getUbicaciones(): List&lt;Ubicacion&gt;
++consultarInventario(Ubicacion): Map&lt;Producto, Integer&gt;
++getInstalaciones(): List&lt;Instalacion&gt;
++getProductos(): List&lt;Producto&gt;
++reabastecer(Producto, Ubicacion, int): void
++moverProductos(Producto, Ubicacion, Ubicacion, int): void
++registrarProducto(Producto, Ubicacion, int): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>5832</x>
+      <y>6760</y>
+      <w>688</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>FTienda
+--
+--
++getCliente(): Cliente
++getProductosTienda(): List&lt;Producto&gt;
++getProductosCafeteria(): List&lt;Producto&gt;
++getBonos(): List&lt;BonoDescuento&gt;
++getBonosDisponibles(): List&lt;BonoDescuento&gt;
++consultarAlergenos(Map&lt;String, Integer&gt;): List&lt;String&gt;
++comprarEnTienda(Map&lt;String, Integer&gt;, Integer, int, Integer): VentaTienda
++comprarEnCafeteria(Map&lt;String, Integer&gt;, Integer, int, int, Integer): VentaCafeteria
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>5305</x>
+      <y>7062</y>
+      <w>360</w>
+      <h>216</h>
+    </coordinates>
+    <panel_attributes>PBotonesInventario
+{extends JPanel; implements ActionListener}
+--
+-bReabastecer: JButton
+-bMover: JButton
+-bRegistrar: JButton
+--
++actionPerformed(ActionEvent): void
+-reabastecer(): void
+-mover(): void
+-registrar(): void
+-comboProductos(): JComboBox&lt;Producto&gt;
+-comboUbicaciones(): JComboBox&lt;Ubicacion&gt;
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>5715</x>
+      <y>7062</y>
+      <w>149</w>
+      <h>63</h>
+    </coordinates>
+    <panel_attributes>PInstalaciones
+{extends JPanel}
+--
+--
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>5914</x>
+      <y>7062</y>
+      <w>438</w>
+      <h>165</h>
+    </coordinates>
+    <panel_attributes>PTablaInventario
+{extends JPanel; implements Observer, ActionListener}
+--
+-cUbicacion: JComboBox&lt;Ubicacion&gt;
+-modelo: ModeloTabla
+--
++actualizar(): void
++getUbicacionSeleccionada(): Ubicacion
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>6402</x>
+      <y>7062</y>
+      <w>360</w>
+      <h>199</h>
+    </coordinates>
+    <panel_attributes>PBotonesTienda
+{extends JPanel; implements ActionListener}
+--
+_-SIN_BONO: String_
+-bTienda: JButton
+-bCafeteria: JButton
+-bBonos: JButton
+--
++actionPerformed(ActionEvent): void
+-comprar(boolean): void
+-resumen(Venta): String
+-verBonos(): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>6812</x>
+      <y>7062</y>
+      <w>313</w>
+      <h>148</h>
+    </coordinates>
+    <panel_attributes>PMisCompras
+{extends JPanel; implements Observer}
+--
+-lPuntos: JLabel
+-modelo: ModeloTabla
+--
++actualizar(): void
+-textoProductos(Venta): String
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5414</x>
+      <y>6915</y>
+      <w>80</w>
+      <h>157</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pBotones
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.2;10.0;10.2;52.0;71.0;52.0;71.0;147.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5533</x>
+      <y>6915</y>
+      <w>266</w>
+      <h>157</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=-pInstalaciones</panel_attributes>
+    <additional_attributes>10.5;10.0;10.5;66.0;256.5;66.0;256.5;147.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5652</x>
+      <y>6915</y>
+      <w>490</w>
+      <h>157</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pTabla
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.8;10.0;10.8;80.0;481.0;80.0;481.0;147.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6051</x>
+      <y>6932</y>
+      <w>540</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pBotones
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.3;10.0;10.3;77.0;531.0;77.0;531.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6280</x>
+      <y>6932</y>
+      <w>697</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pCompras
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.7;10.0;10.7;91.0;688.5;91.0;688.5;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>40</x>
+      <y>7822</y>
+      <w>2519</w>
+      <h>645</h>
+    </coordinates>
+    <panel_attributes>presentacion.personal
+fontsize=14</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>70</x>
+      <y>7892</y>
+      <w>454</w>
+      <h>199</h>
+    </coordinates>
+    <panel_attributes>FPersonal
+--
+-pestanas: JTabbedPane
+--
++getTurnos(): List&lt;Turno&gt;
++getEmpleados(): List&lt;Empleado&gt;
++getSolicitudes(): List&lt;SolicitudCambioTurno&gt;
++getSugerencias(): List&lt;Sugerencia&gt;
++siguienteIdTurno(): int
++publicarTurnos(List&lt;Turno&gt;): void
++resolverSolicitud(SolicitudCambioTurno, boolean): void
++resolverSugerencia(Sugerencia, boolean, String): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>574</x>
+      <y>7892</y>
+      <w>633</w>
+      <h>165</h>
+    </coordinates>
+    <panel_attributes>FTurnosEmpleado
+--
+-pestanas: JTabbedPane
+--
++getEmpleado(): Empleado
++getMisTurnos(): List&lt;Turno&gt;
++getMisSugerencias(): List&lt;Sugerencia&gt;
++consultarMisSolicitudes(): List&lt;SolicitudCambioTurno&gt;
++solicitarCambio(Turno, DayOfWeek, LocalTime, LocalTime): SolicitudCambioTurno
++sugerirProducto(String, String, String): Sugerencia
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>70</x>
+      <y>8211</y>
+      <w>438</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>PSolicitudes
+{extends JPanel; implements Observer, ActionListener}
+--
+-modelo: DefaultListModel&lt;SolicitudCambioTurno&gt;
+-liSolicitudes: JList&lt;SolicitudCambioTurno&gt;
+-bAprobar: JButton
+-bRechazar: JButton
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>558</x>
+      <y>8211</y>
+      <w>438</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>PSugerencias
+{extends JPanel; implements Observer, ActionListener}
+--
+-modelo: DefaultListModel&lt;Sugerencia&gt;
+-liSugerencias: JList&lt;Sugerencia&gt;
+-bAprobar: JButton
+-bRechazar: JButton
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1046</x>
+      <y>8211</y>
+      <w>438</w>
+      <h>216</h>
+    </coordinates>
+    <panel_attributes>PTurnosPublicados
+{extends JPanel; implements Observer, ActionListener}
+--
+-modelo: DefaultListModel&lt;Turno&gt;
+-bAgregar: JButton
+-bPublicar: JButton
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
+-agregar(): void
+-publicarSemana(): void
+-leerTurno(int): Turno
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1534</x>
+      <y>8211</y>
+      <w>438</w>
+      <h>148</h>
+    </coordinates>
+    <panel_attributes>PMisSugerencias
+{extends JPanel; implements Observer, ActionListener}
+--
+-modelo: DefaultListModel&lt;Sugerencia&gt;
+-bSugerir: JButton
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2022</x>
+      <y>8211</y>
+      <w>477</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>PMisTurnos
+{extends JPanel; implements Observer, ActionListener}
+--
+-modeloTurnos: DefaultListModel&lt;Turno&gt;
+-liTurnos: JList&lt;Turno&gt;
+-modeloSolicitudes: DefaultListModel&lt;SolicitudCambioTurno&gt;
+-bSolicitar: JButton
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>173</x>
+      <y>8081</y>
+      <w>125</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pSolicitudes
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.5;10.0;10.5;35.0;116.0;35.0;116.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>287</x>
+      <y>8081</y>
+      <w>500</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pSugerencias
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;49.0;490.0;49.0;490.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>400</x>
+      <y>8081</y>
+      <w>874</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pTurnos
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.5;10.0;10.5;63.0;865.0;63.0;865.0;130.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>775</x>
+      <y>8047</y>
+      <w>988</w>
+      <h>174</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pSugerencias
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;111.0;978.0;111.0;978.0;164.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>986</x>
+      <y>8047</y>
+      <w>1284</w>
+      <h>174</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pTurnos
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;125.0;1274.5;125.0;1274.5;164.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>2619</x>
+      <y>7822</y>
+      <w>1836</w>
+      <h>767</h>
+    </coordinates>
+    <panel_attributes>presentacion.reportes
+fontsize=14</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2649</x>
+      <y>7892</y>
+      <w>594</w>
+      <h>250</h>
+    </coordinates>
+    <panel_attributes>FReportes
+--
+-pestanas: JTabbedPane
+--
++getFechaActual(): LocalDate
++getSocios(): List&lt;Socio&gt;
++getEntrenadores(): List&lt;Entrenador&gt;
++getEquipos(): List&lt;Equipo&gt;
++getDeportes(): List&lt;DeporteEquipo&gt;
++getCategorias(): List&lt;Categoria&gt;
++generarReporteFinanciero(Periodo, LocalDate): ReporteFinanciero
++generarReporteDeportivo(Periodo, LocalDate): ReporteDeportivo
++consultarHistorial(FiltroHistorial): Historial
++registrarSocio(String, String, String, LocalDate, String, String): Socio
++registrarPago(Socio, YearMonth, double): Mensualidad
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>2649</x>
+      <y>8248</y>
+      <w>360</w>
+      <h>301</h>
+    </coordinates>
+    <panel_attributes>PHistorial
+{extends JPanel; implements ActionListener}
+--
+_-TODOS: String_
+-tDesde: JTextField
+-tHasta: JTextField
+-cSocio: JComboBox&lt;Object&gt;
+-cEntrenador: JComboBox&lt;Object&gt;
+-cEquipo: JComboBox&lt;Object&gt;
+-cDeporte: JComboBox&lt;Object&gt;
+-cCategoria: JComboBox&lt;Object&gt;
+-bConsultar: JButton
+-taResultado: JTextArea
+--
+-combo(List&lt;?&gt;): JComboBox&lt;Object&gt;
+-valor(JComboBox&lt;Object&gt;): Object
++actionPerformed(ActionEvent): void
+-seccion(String, List&lt;?&gt;): String
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3059</x>
+      <y>8248</y>
+      <w>438</w>
+      <h>250</h>
+    </coordinates>
+    <panel_attributes>PMensualidades
+{extends JPanel; implements Observer, ActionListener}
+--
+-cSocio: JComboBox&lt;Socio&gt;
+-tPeriodo: JTextField
+-tValor: JTextField
+-bRegistrar: JButton
+-bNuevoSocio: JButton
+-modelo: ModeloTabla
+--
++actualizar(): void
++actionPerformed(ActionEvent): void
+-registrarSocio(): void
+-leerPeriodo(): YearMonth
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3547</x>
+      <y>8248</y>
+      <w>360</w>
+      <h>165</h>
+    </coordinates>
+    <panel_attributes>PReporteDeportivo
+{extends JPanel; implements ActionListener}
+--
+-cPeriodo: JComboBox&lt;Periodo&gt;
+-tDesde: JTextField
+-bGenerar: JButton
+-lRango: JLabel
+-modelo: DefaultListModel&lt;String&gt;
+--
++actionPerformed(ActionEvent): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>3957</x>
+      <y>8248</y>
+      <w>438</w>
+      <h>199</h>
+    </coordinates>
+    <panel_attributes>PReporteFinanciero
+{extends JPanel; implements Observer, ActionListener}
+--
+-cPeriodo: JComboBox&lt;Periodo&gt;
+-tDesde: JTextField
+-bGenerar: JButton
+-lRango: JLabel
+-modelo: ModeloTabla
+--
+-generar(): void
++actionPerformed(ActionEvent): void
++update(Observable, Object): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2757</x>
+      <y>8132</y>
+      <w>81</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pHistorial
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.8;10.0;10.8;35.0;72.0;35.0;72.0;116.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2876</x>
+      <y>8132</y>
+      <w>411</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pMensualidades
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.6;10.0;10.6;49.0;402.0;49.0;402.0;116.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2995</x>
+      <y>8132</y>
+      <w>741</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pDeportivo
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.4;10.0;10.4;63.0;732.0;63.0;732.0;116.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3114</x>
+      <y>8132</y>
+      <w>1071</w>
+      <h>126</h>
+    </coordinates>
+    <panel_attributes>lt=-
+m1=1
+m2=1
+r2=-pFinanciero
+r1=-ventana</panel_attributes>
+    <additional_attributes>10.2;10.0;10.2;77.0;1062.0;77.0;1062.0;116.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>9550</x>
+      <y>5328</y>
+      <w>360</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>FLogin
+{extends JFrame; implements ActionListener}
+--
+-tLogin: JTextField
+-tPassword: JPasswordField
+-bIngresar: JButton
+--
++actionPerformed(ActionEvent): void
+-ingresar(): void
+-abrirVentanaDelRol(Usuario): void
+_+main(String[]): void_
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>9550</x>
+      <y>5570</y>
+      <w>360</w>
+      <h>267</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+/FRol/
+{extends JFrame; implements ActionListener}
+--
+-lBienvenida: JLabel
+-bCerrarSesion: JButton
+-pAreas: JPanel
+-bAreas: ArrayList&lt;JButton&gt;
+--
+/#crearAreas(): void/
+/#crearVentana(String): FArea/
+#agregarArea(String): void
++actionPerformed(ActionEvent): void
+-abrirArea(String): void
+-cerrarSesion(): void
+-guardar(): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>9550</x>
+      <y>6193</y>
+      <w>290</w>
+      <h>199</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;abstract&gt;&gt;
+/FArea/
+{extends JFrame}
+--
+-observados: ArrayList&lt;Gestor&gt;
+-observadores: ArrayList&lt;Observer&gt;
+--
+#observar(Gestor, Observer): void
+-dejarDeObservar(): void
+#mostrar(): void
++mostrarError(Exception): void
++mostrarMensaje(String): void
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>9550</x>
+      <y>6442</y>
+      <w>344</w>
+      <h>182</h>
+    </coordinates>
+    <panel_attributes>PFormulario
+{extends JPanel}
+--
+--
++agregar(String, JComponent): void
++mostrar(Component, String): boolean
+_+leerTexto(JTextField, String): String_
+_+leerEntero(JTextField, String): int_
+_+leerDecimal(JTextField, String): double_
+_+leerHora(JTextField, String): LocalTime_
+_+leerFecha(JTextField, String): LocalDate_
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>9550</x>
+      <y>6674</y>
+      <w>298</w>
+      <h>131</h>
+    </coordinates>
+    <panel_attributes>ModeloTabla
+{extends DefaultTableModel}
+--
+--
++limpiar(): void
++agregarFila(Object[]): void
+_+ajustarAnchos(JTable, int[]): void_
++isCellEditable(int, int): boolean
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>9550</x>
+      <y>5907</y>
+      <w>243</w>
+      <h>216</h>
+    </coordinates>
+    <panel_attributes>FAdministrador
+--
+_+EQUIPOS: String_
+_+COMPETENCIAS: String_
+_+ACADEMIAS: String_
+_+INVENTARIO: String_
+_+PERSONAL: String_
+_+REPORTES: String_
+_+TORNEOS: String_
+_+GRAFICAS: String_
+--
+#crearAreas(): void
+#crearVentana(String): FArea
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>9843</x>
+      <y>5907</y>
+      <w>243</w>
+      <h>165</h>
+    </coordinates>
+    <panel_attributes>FEmpleado
+--
+_+EQUIPOS: String_
+_+ENTRENAMIENTOS: String_
+_+TIENDA: String_
+_+TURNOS: String_
+_+TORNEOS: String_
+--
+#crearAreas(): void
+#crearVentana(String): FArea
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>10136</x>
+      <y>5907</y>
+      <w>243</w>
+      <h>148</h>
+    </coordinates>
+    <panel_attributes>FSocio
+--
+_+DEPORTES: String_
+_+ACADEMIAS: String_
+_+TIENDA: String_
+_+TORNEOS: String_
+--
+#crearAreas(): void
+#crearVentana(String): FArea
+bg=#E8F5E9</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>9661</x>
+      <y>5827</y>
+      <w>78</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>69.0;10.0;69.0;45.0;10.5;45.0;10.5;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>9720</x>
+      <y>5827</y>
+      <w>254</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;45.0;244.5;45.0;244.5;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>9720</x>
+      <y>5827</y>
+      <w>547</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;45.0;537.5;45.0;537.5;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>9500</x>
+      <y>5807</y>
+      <w>60</w>
+      <h>416</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=0..*
+r2=-ventanasAbiertas</panel_attributes>
+    <additional_attributes>50.0;10.0;10.0;10.0;10.0;406.0;50.0;406.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>283</x>
+      <y>6282</y>
+      <w>9277</w>
+      <h>499</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>9267.0;10.5;9177.0;10.5;9177.0;378.0;10.0;378.0;10.0;490.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>329</x>
+      <y>5368</y>
+      <w>9230</w>
+      <h>934</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>9221.0;924.5;9131.0;924.5;9131.0;10.0;10.5;10.0;10.5;134.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2269</x>
+      <y>5368</y>
+      <w>7290</w>
+      <h>934</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>7281.0;924.5;7191.0;924.5;7191.0;10.0;10.5;10.0;10.5;134.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>4442</x>
+      <y>6282</y>
+      <w>5117</w>
+      <h>487</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>5108.0;10.5;5018.0;10.5;5018.0;378.0;10.5;378.0;10.5;478.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>7311</x>
+      <y>5368</y>
+      <w>2249</w>
+      <h>934</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>2239.0;924.5;2149.0;924.5;2149.0;10.0;10.0;10.0;10.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>287</x>
+      <y>6282</y>
+      <w>9273</w>
+      <h>1619</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>9263.0;10.5;9173.0;10.5;9173.0;1510.0;10.0;1510.0;10.0;1610.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>880</x>
+      <y>6282</y>
+      <w>8679</w>
+      <h>1619</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>8670.0;10.5;8580.0;10.5;8580.0;1510.0;10.5;1510.0;10.5;1610.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>2936</x>
+      <y>6282</y>
+      <w>6624</w>
+      <h>1619</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>6614.0;10.5;6524.0;10.5;6524.0;1510.0;10.0;1510.0;10.0;1610.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5533</x>
+      <y>6282</y>
+      <w>4026</w>
+      <h>487</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>4017.0;10.5;3927.0;10.5;3927.0;378.0;10.5;378.0;10.5;478.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>6166</x>
+      <y>6282</y>
+      <w>3394</w>
+      <h>487</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>3384.0;10.5;3294.0;10.5;3294.0;378.0;10.0;378.0;10.0;478.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>5076</x>
+      <y>5368</y>
+      <w>4483</w>
+      <h>934</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>4474.0;924.5;4384.0;924.5;4384.0;10.0;10.5;10.0;10.5;122.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3833</x>
+      <y>5346</y>
+      <w>5726</w>
+      <h>1197</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>5717.0;1187.0;5605.0;1187.0;5605.0;10.0;10.5;10.0;10.5;156.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>4201</x>
+      <y>5346</y>
+      <w>5359</w>
+      <h>1197</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>5349.0;1187.0;5237.0;1187.0;5237.0;10.0;10.0;10.0;10.0;156.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>9900</x>
+      <y>2501</y>
+      <w>549</w>
+      <h>2862</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=-controlador</panel_attributes>
+    <additional_attributes>10.0;2852.0;539.0;2852.0;539.0;10.0;204.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>9900</x>
+      <y>2476</y>
+      <w>579</w>
+      <h>3129</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=-controlador</panel_attributes>
+    <additional_attributes>10.0;3119.0;569.0;3119.0;569.0;10.0;204.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>9830</x>
+      <y>2451</y>
+      <w>679</w>
+      <h>3777</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=1
+r2=#controlador</panel_attributes>
+    <additional_attributes>10.0;3767.0;669.0;3767.0;669.0;10.0;274.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>4204</x>
+      <y>2000</y>
+      <w>1463</w>
+      <h>20</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=0..*
+r2=#alineados</panel_attributes>
+    <additional_attributes>1453.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>3367</x>
+      <y>885</y>
+      <w>2333</w>
+      <h>895</h>
+    </coordinates>
+    <panel_attributes>lt=-&gt;
+m2=0..1
+r2=#entrenador</panel_attributes>
+    <additional_attributes>2323.0;885.0;2323.0;805.0;313.0;805.0;313.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>9550</x>
+      <y>6855</y>
+      <w>498</w>
+      <h>265</h>
+    </coordinates>
+    <panel_attributes>Interfaz (MVC con Observer)
+--
+FLogin autentica y abre la ventana del rol (FAdministrador,
+FEmpleado o FSocio). FRol es un método plantilla: cada rol
+define sus áreas y crea la ventana de cada una en crearVentana.
+Cada ventana de área extiende FArea y se arma con paneles (P*).
+Los paneles no llaman a los gestores: le piden todo a su ventana,
+y la ventana llama al gestor del Controlador.
+Gestor extiende Observable: después de cada cambio llama
+notificar() y los paneles registrados con FArea.observar(gestor,
+panel) se actualizan en update(). Al cerrar la ventana se
+quitan los observadores (dejarDeObservar).
+PFormulario es el panel base de los formularios (se muestra en un
+diálogo modal) y sus métodos leer* lanzan DatoInvalidoException.
+ModeloTabla es el modelo de las tablas: no deja editar celdas.
+bg=#FFFDE7</panel_attributes>
     <additional_attributes></additional_attributes>
   </element>
 </diagram>

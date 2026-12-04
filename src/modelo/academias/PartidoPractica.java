@@ -1,5 +1,6 @@
 package modelo.academias;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -9,6 +10,7 @@ import excepciones.DatoInvalidoException;
 import excepciones.EstadoInvalidoException;
 import excepciones.PermisoDenegadoException;
 import excepciones.ReglaDeportivaException;
+import modelo.usuarios.Entrenador;
 import modelo.usuarios.Socio;
 import modelo.usuarios.Usuario;
 
@@ -93,8 +95,8 @@ public class PartidoPractica {
 	}
 
 	/**
-	 * Registra el resultado y estadísticas del partido de práctica (RF10).
-	 * Valida permisos, disciplina, coherencia de marcador y actualiza el ELO de los participantes.
+	 * Registra el resultado y estadísticas del partido de práctica (RF10 y HU-T10).
+	 * Solo lo registra un entrenador. Valida permisos, disciplina, coherencia de marcador y actualiza el ELO de los participantes.
 	 */
 	public void registrarResultado(Usuario quienRegistra, Map<Socio, EstadisticaPractica> stats)
 			throws EstadoInvalidoException, PermisoDenegadoException, ReglaDeportivaException, DatoInvalidoException {
@@ -104,8 +106,9 @@ public class PartidoPractica {
 		if (jugado) {
 			throw new EstadoInvalidoException("El resultado del partido ya fue registrado previamente: solo se registra una vez");
 		}
-		if (!(quienRegistra instanceof Socio) || !tieneParticipante((Socio) quienRegistra)) {
-			throw new PermisoDenegadoException("Solo un socio participante del partido puede registrar su resultado");
+		// HU-T10: el resultado es un dato oficial, lo registra el entrenador y no los jugadores
+		if (!(quienRegistra instanceof Entrenador)) {
+			throw new PermisoDenegadoException("Solo un entrenador puede registrar el resultado de un partido de práctica");
 		}
 		if (stats == null || stats.isEmpty()) {
 			throw new DatoInvalidoException("Debe ingresar las estadísticas de los participantes");
@@ -170,6 +173,7 @@ public class PartidoPractica {
 						"Marcador incoherente: en partidos de academia debe haber una pareja ganadora y no puede haber empate en sets");
 			}
 			posibleGanador = setsP1 > setsP2 ? p0 : p2;
+			verificarMarcador(disciplina, Math.max(setsP1, setsP2), Math.min(setsP1, setsP2));
 		} else {
 			for (Socio socio : stats.keySet()) {
 				int sets = stats.get(socio).getSetsGanados();
@@ -185,6 +189,14 @@ public class PartidoPractica {
 				throw new ReglaDeportivaException(
 						"Marcador incoherente: en partidos de academia debe haber un ganador y no puede haber empate en sets");
 			}
+			// El segundo con más sets es el máximo de los demás
+			int setsSegundo = 0;
+			for (Socio socio : stats.keySet()) {
+				if (socio != posibleGanador) {
+					setsSegundo = Math.max(setsSegundo, stats.get(socio).getSetsGanados());
+				}
+			}
+			verificarMarcador(disciplina, maxSets, setsSegundo);
 		}
 
 		this.ganador = posibleGanador;
@@ -195,7 +207,8 @@ public class PartidoPractica {
 			reserva.setEstado(EstadoReserva.FINALIZADA);
 		}
 
-		// Actualizar ELO de los participantes en la disciplina (RF10, EP10.1)
+		// Actualizar ELO de los participantes en la disciplina (RF10, EP10.1) y guardar el cambio en su historial
+		LocalDate fecha = reserva != null ? reserva.getFecha() : null;
 		if (disciplina != null && participantes.size() == 2) {
 			Socio s1 = participantes.get(0);
 			Socio s2 = participantes.get(1);
@@ -204,8 +217,8 @@ public class PartidoPractica {
 			if (ins1 != null && ins2 != null) {
 				int eloPrevio1 = ins1.getPuntajeELO();
 				int eloPrevio2 = ins2.getPuntajeELO();
-				ins1.actualizarELO(eloPrevio2, s1 == ganador);
-				ins2.actualizarELO(eloPrevio1, s2 == ganador);
+				ins1.actualizarELO(eloPrevio2, s1 == ganador, fecha, id);
+				ins2.actualizarELO(eloPrevio1, s2 == ganador, fecha, id);
 			}
 		} else if (disciplina != null && participantes.size() == 4) {
 			// En dobles se usa el promedio ELO de la pareja rival
@@ -217,10 +230,10 @@ public class PartidoPractica {
 				int eloPareja1 = (int) Math.round((ins0.getPuntajeELO() + ins1.getPuntajeELO()) / 2.0);
 				int eloPareja2 = (int) Math.round((ins2.getPuntajeELO() + ins3.getPuntajeELO()) / 2.0);
 				boolean ganoPareja1 = (ganador == participantes.get(0));
-				ins0.actualizarELO(eloPareja2, ganoPareja1);
-				ins1.actualizarELO(eloPareja2, ganoPareja1);
-				ins2.actualizarELO(eloPareja1, !ganoPareja1);
-				ins3.actualizarELO(eloPareja1, !ganoPareja1);
+				ins0.actualizarELO(eloPareja2, ganoPareja1, fecha, id);
+				ins1.actualizarELO(eloPareja2, ganoPareja1, fecha, id);
+				ins2.actualizarELO(eloPareja1, !ganoPareja1, fecha, id);
+				ins3.actualizarELO(eloPareja1, !ganoPareja1, fecha, id);
 			}
 		}
 
@@ -232,6 +245,23 @@ public class PartidoPractica {
 					ins.agregarPartido(this);
 				}
 			}
+		}
+	}
+
+	/**
+	 * HU-T10: el ganador llega exactamente a los sets para ganar y el perdedor se queda por debajo.
+	 * Por ejemplo, en tenis (al mejor de 3) sirven 2-0 y 2-1, pero no 1-0, 3-0 ni 2-2.
+	 */
+	private void verificarMarcador(Disciplina disciplina, int setsGanador, int setsPerdedor)
+			throws ReglaDeportivaException {
+		if (disciplina == null) {
+			return;
+		}
+		int paraGanar = disciplina.getSetsParaGanar();
+		if (setsGanador != paraGanar || setsPerdedor >= paraGanar) {
+			throw new ReglaDeportivaException("Marcador imposible " + setsGanador + "-" + setsPerdedor + ": en "
+					+ disciplina.getNombre() + " se juega al mejor de " + (2 * paraGanar - 1) + " y el ganador llega a "
+					+ paraGanar + " sets");
 		}
 	}
 

@@ -68,6 +68,16 @@ public class Disciplina {
 		return false;
 	}
 
+	/**
+	 * Sets que necesita el ganador (HU-T10): tenis y pádel se juegan al mejor de 3 y tenis de mesa al mejor de 5.
+	 */
+	public int getSetsParaGanar() {
+		if (nombre.equalsIgnoreCase("Tenis de mesa")) {
+			return 3;
+		}
+		return 2;
+	}
+
 	@Override
 	public String toString() {
 		return nombre;

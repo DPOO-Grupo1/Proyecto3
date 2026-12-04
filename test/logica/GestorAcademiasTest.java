@@ -1,12 +1,14 @@
 package logica;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -171,7 +173,9 @@ public class GestorAcademiasTest {
 		stats.put(datos.s1, new EstadisticaTenisPadel(2, 12, 4, 2));
 		stats.put(datos.s2, new EstadisticaTenisPadel(0, 4, 1, 5));
 
-		gestor.registrarResultadoPractica(datos.s1, p.getId(), stats);
+		// HU-T10: el entrenador lo registra el día del partido
+		datos.club.setFechaActual(MANANA);
+		gestor.registrarResultadoPractica(datos.e1, p.getId(), stats);
 		assertTrue(p.isJugado());
 		assertEquals(datos.s1, p.getGanador());
 		assertTrue(datos.s1.getInscripcion(datos.tenis).getPuntajeELO() > 1000);
@@ -187,10 +191,11 @@ public class GestorAcademiasTest {
 		empate.put(datos.s1, new EstadisticaTenisPadel(1, 6, 1, 1));
 		empate.put(datos.s2, new EstadisticaTenisPadel(1, 6, 1, 1));
 
+		datos.club.setFechaActual(MANANA);
 		assertThrows(PermisoDenegadoException.class,
-				() -> gestor.registrarResultadoPractica(datos.s3, p.getId(), empate));
-		assertThrows(ReglaDeportivaException.class,
 				() -> gestor.registrarResultadoPractica(datos.s1, p.getId(), empate));
+		assertThrows(ReglaDeportivaException.class,
+				() -> gestor.registrarResultadoPractica(datos.e1, p.getId(), empate));
 	}
 
 	// RF11: consultar perfil, historial y ranking
@@ -203,7 +208,8 @@ public class GestorAcademiasTest {
 		Map<Socio, EstadisticaPractica> stats = new HashMap<Socio, EstadisticaPractica>();
 		stats.put(datos.s1, new EstadisticaTenisPadel(2, 12, 3, 1));
 		stats.put(datos.s2, new EstadisticaTenisPadel(1, 9, 2, 2));
-		gestor.registrarResultadoPractica(datos.s1, p.getId(), stats);
+		datos.club.setFechaActual(MANANA);
+		gestor.registrarResultadoPractica(datos.e1, p.getId(), stats);
 
 		List<Inscripcion> perfil = gestor.consultarPerfil(datos.s1, "S1");
 		assertEquals(1, perfil.size());
@@ -247,5 +253,181 @@ public class GestorAcademiasTest {
 				() -> gestor.reservar(datos.s1, "I1", MANANA, LocalTime.of(11, 0), LocalTime.of(10, 0),
 						2, Modalidad.SENCILLOS));
 	}
-}
 
+	// HU-T10: el entrenador registra el resultado de un partido de práctica
+
+	@Test
+	public void huT10PracticaElSocioNoRegistraYElEntrenadorNoRegistraAntesDeJugar() throws Exception {
+		Reserva r = gestor.reservar(datos.s1, "I1", MANANA, LocalTime.of(9, 0), LocalTime.of(10, 0),
+				2, Modalidad.SENCILLOS);
+		PartidoPractica p = gestor.programarPartidoPractica(datos.s1, r.getId(), Arrays.asList("S1", "S2"));
+		Map<Socio, EstadisticaPractica> stats = new HashMap<Socio, EstadisticaPractica>();
+		stats.put(datos.s1, new EstadisticaTenisPadel(2, 12, 4, 2));
+		stats.put(datos.s2, new EstadisticaTenisPadel(0, 4, 1, 5));
+
+		// Hoy es 1 de noviembre y el partido es el 2: todavía no se ha jugado
+		assertThrows(EstadoInvalidoException.class, () -> gestor.registrarResultadoPractica(datos.e1, p.getId(), stats));
+		// Un jugador del partido no puede registrar su propio resultado
+		datos.club.setFechaActual(MANANA);
+		assertThrows(PermisoDenegadoException.class, () -> gestor.registrarResultadoPractica(datos.s1, p.getId(), stats));
+		assertFalse(p.isJugado());
+	}
+
+	@Test
+	public void huT10PracticaEntrenadorVePartidosSinResultado() throws Exception {
+		Reserva r = gestor.reservar(datos.s1, "I1", MANANA, LocalTime.of(9, 0), LocalTime.of(10, 0),
+				2, Modalidad.SENCILLOS);
+		PartidoPractica p = gestor.programarPartidoPractica(datos.s1, r.getId(), Arrays.asList("S1", "S2"));
+		assertEquals(Arrays.asList(p), gestor.consultarPartidosSinResultado(datos.e1));
+
+		Map<Socio, EstadisticaPractica> stats = new HashMap<Socio, EstadisticaPractica>();
+		stats.put(datos.s1, new EstadisticaTenisPadel(2, 12, 4, 2));
+		stats.put(datos.s2, new EstadisticaTenisPadel(0, 4, 1, 5));
+		datos.club.setFechaActual(MANANA);
+		gestor.registrarResultadoPractica(datos.e1, p.getId(), stats);
+		assertTrue(gestor.consultarPartidosSinResultado(datos.e1).isEmpty());
+
+		assertThrows(PermisoDenegadoException.class, () -> gestor.consultarPartidosSinResultado(datos.s1));
+	}
+
+	@Test
+	public void consultaPartidosDeUnSocioSoloElMismoOElAdministrador() throws Exception {
+		Reserva r = gestor.reservar(datos.s1, "I1", MANANA, LocalTime.of(9, 0), LocalTime.of(10, 0),
+				2, Modalidad.SENCILLOS);
+		PartidoPractica p = gestor.programarPartidoPractica(datos.s1, r.getId(), Arrays.asList("S1", "S2"));
+
+		assertEquals(Arrays.asList(p), gestor.consultarPartidosDe(datos.s2, "S2"));
+		assertEquals(Arrays.asList(p), gestor.consultarPartidosDe(datos.admin, "S1"));
+		assertTrue(gestor.consultarPartidosDe(datos.s3, "S3").isEmpty());
+		assertThrows(PermisoDenegadoException.class, () -> gestor.consultarPartidosDe(datos.s3, "S1"));
+	}
+
+	// Gráfica de líneas: evolución del ELO
+
+	@Test
+	public void graficaEloGuardaUnPuntoPorPartidoEnOrden() throws Exception {
+		// Dos partidos de S1 contra S2 en días distintos: S1 gana el primero y pierde el segundo
+		jugarSencillos(MANANA, 9, datos.s1, datos.s2);
+		jugarSencillos(MANANA.plusDays(7), 9, datos.s2, datos.s1);
+
+		Map<String, Integer> evolucion = gestor.consultarEvolucionELO(datos.s1, "S1", "Tenis");
+		List<String> fechas = new ArrayList<String>(evolucion.keySet());
+		assertEquals(3, evolucion.size());
+		assertEquals("Inicio", fechas.get(0));
+		assertEquals(Integer.valueOf(1000), evolucion.get("Inicio"));
+		assertTrue(fechas.get(1).startsWith(MANANA.toString()));
+		assertTrue(fechas.get(2).startsWith(MANANA.plusDays(7).toString()));
+		assertTrue(evolucion.get(fechas.get(1)) > 1000);
+		assertTrue(evolucion.get(fechas.get(2)) < evolucion.get(fechas.get(1)));
+		// El último punto es el ELO actual
+		assertEquals(Integer.valueOf(datos.s1.getInscripcion(datos.tenis).getPuntajeELO()), evolucion.get(fechas.get(2)));
+	}
+
+	@Test
+	public void graficaEloSinPartidosSoloTieneElInicioYRechazaOtroSocioONoInscrito() throws Exception {
+		Map<String, Integer> evolucion = gestor.consultarEvolucionELO(datos.admin, "S3", "Tenis");
+		assertEquals(1, evolucion.size());
+		assertEquals(Integer.valueOf(1200), evolucion.get("Inicio"));
+
+		assertEquals(1, gestor.consultarEvolucionELO(datos.e1, "S3", "Tenis").size());
+		assertThrows(PermisoDenegadoException.class, () -> gestor.consultarEvolucionELO(datos.s1, "S3", "Tenis"));
+		assertThrows(ReglaDeportivaException.class, () -> gestor.consultarEvolucionELO(datos.admin, "S6", "Tenis"));
+	}
+
+	// Banco oficial: criterios que se agregaron en el Proyecto 3
+
+	@Test
+	public void huS04YA20SoloElTitularProgramaYElAdministradorNunca() throws Exception {
+		Reserva r = gestor.reservar(datos.s1, "I1", MANANA, LocalTime.of(9, 0), LocalTime.of(10, 0),
+				2, Modalidad.SENCILLOS);
+		assertThrows(PermisoDenegadoException.class,
+				() -> gestor.programarPartidoPractica(datos.s2, r.getId(), Arrays.asList("S1", "S2")));
+		assertThrows(PermisoDenegadoException.class,
+				() -> gestor.programarPartidoPractica(datos.admin, r.getId(), Arrays.asList("S1", "S2")));
+		assertEquals(null, r.getPartido());
+		// HU-A20: el administrador tampoco reserva
+		assertThrows(PermisoDenegadoException.class, () -> gestor.reservar(datos.admin, "I1", MANANA,
+				LocalTime.of(11, 0), LocalTime.of(12, 0), 2, Modalidad.SENCILLOS));
+	}
+
+	@Test
+	public void huS05SoloElTitularIniciaElUsoYEnTenisSePermiteBebidaCaliente() throws Exception {
+		Reserva r = gestor.reservar(datos.s1, "I1", MANANA, LocalTime.of(9, 0), LocalTime.of(10, 0),
+				2, Modalidad.SENCILLOS);
+		assertThrows(PermisoDenegadoException.class, () -> gestor.registrarIngreso(datos.s2, r.getId(), false));
+		assertTrue(gestor.registrarIngreso(datos.s1, r.getId(), true));
+	}
+
+	@Test
+	public void huS06PosicionEnElRankingYRechazoSiNoEstaInscrito() throws Exception {
+		// Tenis: S3 (1200), S2 (1050), S1 (1000)
+		assertEquals(1, gestor.consultarPosicionRanking(datos.s3, "S3", "Tenis"));
+		assertEquals(3, gestor.consultarPosicionRanking(datos.s1, "S1", "Tenis"));
+		// Sin partidos conserva su ELO inicial
+		assertTrue(datos.s1.getInscripcion(datos.tenis).getPartidos().isEmpty());
+		assertEquals(1000, datos.s1.getInscripcion(datos.tenis).getPuntajeELO());
+
+		assertThrows(ReglaDeportivaException.class, () -> gestor.consultarPosicionRanking(datos.s1, "S1", "Pádel"));
+		assertThrows(PermisoDenegadoException.class, () -> gestor.consultarPosicionRanking(datos.s2, "S1", "Tenis"));
+	}
+
+	@Test
+	public void huS07HistorialCronologicoVacioSinErrorYRechazaRangoInvertido() throws Exception {
+		assertTrue(gestor.consultarHistorial(datos.s1, "S1", "Tenis", null, null).isEmpty());
+		// Se juega primero el partido de la semana siguiente y luego el de mañana
+		jugarSencillos(MANANA.plusDays(7), 9, datos.s1, datos.s2);
+		datos.club.setFechaActual(ClubDePruebaAcademias.HOY);
+		jugarSencillos(MANANA, 9, datos.s2, datos.s1);
+
+		List<PartidoPractica> historial = gestor.consultarHistorial(datos.s1, "S1", "Tenis", null, null);
+		assertEquals(2, historial.size());
+		assertEquals(MANANA, historial.get(0).getReserva().getFecha());
+
+		assertThrows(DatoInvalidoException.class,
+				() -> gestor.consultarHistorial(datos.s1, "S1", "Tenis", MANANA, MANANA.minusDays(1)));
+	}
+
+	@Test
+	public void huT10PracticaRechazaMarcadorDeSetsImposible() throws Exception {
+		Reserva r = gestor.reservar(datos.s1, "I1", MANANA, LocalTime.of(9, 0), LocalTime.of(10, 0),
+				2, Modalidad.SENCILLOS);
+		PartidoPractica p = gestor.programarPartidoPractica(datos.s1, r.getId(), Arrays.asList("S1", "S2"));
+		datos.club.setFechaActual(MANANA);
+
+		// Tenis es al mejor de 3: 3-0 y 1-0 son imposibles
+		Map<Socio, EstadisticaPractica> tresCero = new HashMap<Socio, EstadisticaPractica>();
+		tresCero.put(datos.s1, new EstadisticaTenisPadel(3, 18, 2, 1));
+		tresCero.put(datos.s2, new EstadisticaTenisPadel(0, 6, 1, 4));
+		assertThrows(ReglaDeportivaException.class, () -> gestor.registrarResultadoPractica(datos.e1, p.getId(), tresCero));
+
+		Map<Socio, EstadisticaPractica> unoCero = new HashMap<Socio, EstadisticaPractica>();
+		unoCero.put(datos.s1, new EstadisticaTenisPadel(1, 6, 2, 1));
+		unoCero.put(datos.s2, new EstadisticaTenisPadel(0, 3, 1, 4));
+		assertThrows(ReglaDeportivaException.class, () -> gestor.registrarResultadoPractica(datos.e1, p.getId(), unoCero));
+		assertFalse(p.isJugado());
+
+		// 2-1 sí es válido
+		Map<Socio, EstadisticaPractica> dosUno = new HashMap<Socio, EstadisticaPractica>();
+		dosUno.put(datos.s1, new EstadisticaTenisPadel(2, 15, 2, 1));
+		dosUno.put(datos.s2, new EstadisticaTenisPadel(1, 13, 1, 4));
+		gestor.registrarResultadoPractica(datos.e1, p.getId(), dosUno);
+		assertTrue(p.isJugado());
+		// Un partido que ya tiene resultado no se registra otra vez
+		assertThrows(EstadoInvalidoException.class, () -> gestor.registrarResultadoPractica(datos.e1, p.getId(), dosUno));
+	}
+
+	/**
+	 * Reserva, programa y registra un partido de sencillos de tenis. El primer socio gana 2-0.
+	 */
+	private void jugarSencillos(LocalDate fecha, int hora, Socio ganador, Socio perdedor) throws Exception {
+		Reserva r = gestor.reservar(ganador, "I1", fecha, LocalTime.of(hora, 0), LocalTime.of(hora + 1, 0),
+				2, Modalidad.SENCILLOS);
+		PartidoPractica p = gestor.programarPartidoPractica(ganador, r.getId(),
+				Arrays.asList(ganador.getSocioID(), perdedor.getSocioID()));
+		Map<Socio, EstadisticaPractica> stats = new HashMap<Socio, EstadisticaPractica>();
+		stats.put(ganador, new EstadisticaTenisPadel(2, 12, 3, 1));
+		stats.put(perdedor, new EstadisticaTenisPadel(0, 5, 1, 4));
+		datos.club.setFechaActual(fecha);
+		gestor.registrarResultadoPractica(datos.e1, p.getId(), stats);
+	}
+}

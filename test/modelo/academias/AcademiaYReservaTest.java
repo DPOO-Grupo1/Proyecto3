@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 
 import excepciones.DatoInvalidoException;
 import excepciones.ReglaDeportivaException;
+import modelo.usuarios.Entrenador;
 import modelo.usuarios.Socio;
 
 /**
@@ -119,7 +120,9 @@ public class AcademiaYReservaTest {
 		stats.put(s3, new EstadisticaTenisPadel(0, 5, 1, 4));
 		stats.put(s4, new EstadisticaTenisPadel(0, 5, 0, 3));
 
-		partido.registrarResultado(s1, stats);
+		// HU-T10: el resultado lo registra un entrenador
+		Entrenador e1 = new Entrenador("e1", "pass", "Marta", "López", 1);
+		partido.registrarResultado(e1, stats);
 
 		assertTrue(partido.isJugado());
 		assertEquals(s1, partido.getGanador());
@@ -128,6 +131,13 @@ public class AcademiaYReservaTest {
 		assertEquals(1024, i2.getPuntajeELO());
 		assertEquals(1176, i3.getPuntajeELO());
 		assertEquals(1176, i4.getPuntajeELO());
+
+		// Cada jugador guarda el cambio en su historial, con la fecha y el partido
+		assertEquals(1, i1.getHistorialELO().size());
+		assertEquals(1000, i1.getEloInicial());
+		assertEquals(24, i1.getHistorialELO().get(0).getDiferencia());
+		assertEquals("PP1", i3.getHistorialELO().get(0).getIdPartido());
+		assertEquals(LocalDate.of(2026, 11, 2), i3.getHistorialELO().get(0).getFecha());
 	}
 
 	@Test
@@ -148,7 +158,8 @@ public class AcademiaYReservaTest {
 		stats.put(s3, new EstadisticaTenisPadel(0, 5, 0, 0));
 		stats.put(s4, new EstadisticaTenisPadel(0, 5, 0, 0));
 
-		assertThrows(ReglaDeportivaException.class, () -> partido.registrarResultado(s1, stats));
+		Entrenador e1 = new Entrenador("e1", "pass", "Marta", "López", 1);
+		assertThrows(ReglaDeportivaException.class, () -> partido.registrarResultado(e1, stats));
 	}
 }
 

@@ -3,6 +3,7 @@ package presentacion;
 import java.awt.Component;
 import java.awt.GridLayout;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 
 import javax.swing.BorderFactory;
@@ -64,6 +65,14 @@ public class PFormulario extends JPanel {
 			return Double.parseDouble(campo.getText().trim());
 		} catch (NumberFormatException e) {
 			throw new DatoInvalidoException(nombre + " debe ser un número");
+		}
+	}
+
+	public static LocalTime leerHora(JTextField campo, String nombre) throws DatoInvalidoException {
+		try {
+			return LocalTime.parse(campo.getText().trim());
+		} catch (DateTimeParseException e) {
+			throw new DatoInvalidoException(nombre + " debe tener el formato HH:MM, por ejemplo 07:30");
 		}
 	}
 

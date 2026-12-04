@@ -3,6 +3,7 @@ package presentacion;
 import controlador.Controlador;
 import modelo.usuarios.Entrenador;
 import presentacion.deportes.FEquiposEntrenador;
+import presentacion.entrenamiento.FEntrenamientos;
 import presentacion.torneos.FTorneosJugador;
 
 /**
@@ -36,6 +37,9 @@ public class FEmpleado extends FRol {
 	protected FArea crearVentana(String area) {
 		if (EQUIPOS.equals(area)) {
 			return new FEquiposEntrenador(this.controlador);
+		}
+		if (ENTRENAMIENTOS.equals(area)) {
+			return new FEntrenamientos(this.controlador);
 		}
 		if (TORNEOS.equals(area)) {
 			return new FTorneosJugador(this.controlador);

@@ -9,13 +9,17 @@ import java.util.Map;
 import javax.swing.JTabbedPane;
 
 import controlador.Controlador;
+import excepciones.ClubException;
 import excepciones.PermisoDenegadoException;
 import logica.GestorCompetencias;
 import logica.GestorDeportes;
 import logica.GestorReportes;
 import logica.GestorTienda;
+import modelo.academias.Disciplina;
+import modelo.academias.Inscripcion;
 import modelo.competencias.Competencia;
 import modelo.deportes.Equipo;
+import modelo.usuarios.Socio;
 import presentacion.FArea;
 
 /**
@@ -35,6 +39,7 @@ public class FGraficas extends FArea {
 	private PGraficaResultados pResultados;
 	private PGraficaEstadisticas pEstadisticas;
 	private PGraficaEvolucion pEvolucion;
+	private PGraficaELO pELO;
 	private PGraficaIngresos pIngresos;
 
 	public FGraficas(Controlador controlador) {
@@ -61,6 +66,11 @@ public class FGraficas extends FArea {
 		this.pEvolucion = new PGraficaEvolucion(this);
 		this.pestanas.addTab("Evolución de una competencia", this.pEvolucion);
 		this.observar(this.gestorCompetencias, this.pEvolucion);
+
+		// Líneas: evolución del ELO de un jugador de academia, partido por partido
+		this.pELO = new PGraficaELO(this);
+		this.pestanas.addTab("Evolución del ELO", this.pELO);
+		this.observar(this.controlador.getGestorAcademias(), this.pELO);
 
 		// Barras: ingresos de tienda, cafetería y mensualidades en 5 días.
 		// Cambian con cada venta (GestorTienda) y con cada mensualidad (GestorReportes)
@@ -111,6 +121,26 @@ public class FGraficas extends FArea {
 			boolean soloInternos) {
 		return this.gestorDeportes.consultarDatoPorJugador(this.controlador.getUsuario(), equipo, indiceDato,
 				competencia, soloInternos);
+	}
+
+	public List<Disciplina> getDisciplinas() {
+		return this.controlador.getClub().getDisciplinas();
+	}
+
+	/**
+	 * Socios inscritos en la disciplina, para el filtro de jugador de la gráfica del ELO.
+	 */
+	public List<Socio> getInscritos(Disciplina disciplina) {
+		List<Socio> inscritos = new ArrayList<Socio>();
+		for (Inscripcion inscripcion : disciplina.getInscripciones()) {
+			inscritos.add(inscripcion.getSocio());
+		}
+		return inscritos;
+	}
+
+	public Map<String, Integer> consultarEvolucionELO(Socio socio, Disciplina disciplina) throws ClubException {
+		return this.controlador.getGestorAcademias().consultarEvolucionELO(this.controlador.getUsuario(),
+				socio.getSocioID(), disciplina.getNombre());
 	}
 
 	public Map<String, Map<String, Integer>> consultarEvolucionPuntos(Competencia competencia) {

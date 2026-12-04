@@ -1,5 +1,6 @@
 package modelo.academias;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,12 +26,16 @@ public class Inscripcion {
 	private int puntajeELO;
 	private List<PartidoPractica> partidos;
 
+	// Cada cambio del ELO, en el orden en que se jugaron los partidos (para la gráfica de líneas)
+	private List<CambioELO> historialELO;
+
 	public Inscripcion(Socio socio, Disciplina disciplina, Nivel nivel, int puntajeELO) {
 		this.socio = socio;
 		this.disciplina = disciplina;
 		this.nivel = nivel;
 		this.puntajeELO = puntajeELO;
 		this.partidos = new ArrayList<PartidoPractica>();
+		this.historialELO = new ArrayList<CambioELO>();
 	}
 
 	public Socio getSocio() {
@@ -62,6 +67,37 @@ public class Inscripcion {
 		double esperado = 1.0 / (1.0 + Math.pow(10, (eloRival - puntajeELO) / 400.0));
 		double resultado = gano ? 1.0 : 0.0;
 		puntajeELO = (int) Math.round(puntajeELO + FACTOR_K * (resultado - esperado));
+	}
+
+	/**
+	 * Actualiza el ELO como el método anterior y además guarda el cambio en el historial,
+	 * con la fecha y el partido, para poder ver cómo evolucionó.
+	 */
+	public void actualizarELO(int eloRival, boolean gano, LocalDate fecha, String idPartido) {
+		int antes = puntajeELO;
+		actualizarELO(eloRival, gano);
+		historialELO.add(new CambioELO(fecha, idPartido, antes, puntajeELO));
+	}
+
+	public List<CambioELO> getHistorialELO() {
+		return historialELO;
+	}
+
+	/**
+	 * Lo usa la persistencia para cargar el historial guardado.
+	 */
+	public void agregarCambioELO(CambioELO cambio) {
+		historialELO.add(cambio);
+	}
+
+	/**
+	 * ELO antes del primer partido con historial. Si no hay historial, es el ELO actual.
+	 */
+	public int getEloInicial() {
+		if (historialELO.isEmpty()) {
+			return puntajeELO;
+		}
+		return historialELO.get(0).getEloAntes();
 	}
 
 	public List<PartidoPractica> getPartidos() {

@@ -50,9 +50,8 @@ public class PGraficaIngresos extends JPanel implements Observer, ActionListener
 		this.ventana = ventana;
 		this.setLayout(new BorderLayout());
 
-		// NORTH: filtros. Por defecto, los últimos 5 días hasta la fecha del club
-		LocalDate hoy = ventana.getFechaActual();
-		this.tDesde = new JTextField(hoy.minusDays(DIAS - 1).toString(), 10);
+		// NORTH: filtros. Por defecto, los 5 días que terminan en el último día con ingresos
+		this.tDesde = new JTextField(this.desdePorDefecto().toString(), 10);
 		this.lHasta = new JLabel();
 		this.cVista = new JComboBox<String>();
 		this.cVista.addItem(POR_DIA);
@@ -82,6 +81,31 @@ public class PGraficaIngresos extends JPanel implements Observer, ActionListener
 		this.add(new ChartPanel(this.grafica), BorderLayout.CENTER);
 
 		this.actualizarGrafica();
+	}
+
+	/**
+	 * Fecha inicial del filtro al abrir la gráfica. Si en los últimos 5 días no hubo ingresos,
+	 * busca hacia atrás (hasta un año) el último día con ingresos, para que la gráfica no abra vacía.
+	 * Los datos los sigue calculando el gestor: aquí solo se escoge qué rango mostrar.
+	 */
+	private LocalDate desdePorDefecto() {
+		LocalDate hoy = this.ventana.getFechaActual();
+		try {
+			for (int atras = 0; atras < 365; atras++) {
+				LocalDate dia = hoy.minusDays(atras);
+				Map<String, Double> ingresos = this.ventana.consultarIngresosPorRubro(dia, dia);
+				double total = 0;
+				for (Double valor : ingresos.values()) {
+					total += valor;
+				}
+				if (total > 0) {
+					return dia.minusDays(DIAS - 1);
+				}
+			}
+		} catch (ClubException e) {
+			// Sin permiso o sin datos: se queda con los últimos 5 días
+		}
+		return hoy.minusDays(DIAS - 1);
 	}
 
 	/**

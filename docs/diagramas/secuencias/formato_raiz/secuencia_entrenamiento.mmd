@@ -1,0 +1,60 @@
+sequenceDiagram
+    autonumber
+    actor Coach as Entrenador (E1)
+    participant Panel as PSesiones
+    participant Form as PFormulario
+    participant Ventana as FEntrenamientos
+    participant Gestor as GestorEntrenamiento
+    participant Club as Club
+    participant Inst as Instalacion (I1)
+
+    Note over Ventana,Gestor: La ventana usa el GestorEntrenamiento que le pidió al Controlador al abrirse
+
+    Coach->>Panel: Oprime "Planear sesión individual o grupal"
+    activate Panel
+    Panel->>Ventana: getDisciplinas()
+    Ventana-->>Panel: disciplinas
+    Coach->>Panel: Elige Tenis
+    Panel->>Ventana: getInstalacionesDe(tenis) y getInscritos(tenis)
+    Ventana-->>Panel: canchas de tenis y socios inscritos
+    Panel->>Form: mostrar(ventana, "Planear sesión")
+    Form-->>Panel: true (I1, fecha, 09:00, 90 min, S1, S2 y S3)
+    Panel->>Form: leerFecha, leerHora y leerEntero
+    Form-->>Panel: datos convertidos
+    Panel->>Ventana: planearSesion(tenis, i1, fecha, 09:00, 90, [S1, S2, S3])
+    activate Ventana
+    Ventana->>Gestor: planearSesion(e1, "Tenis", "I1", fecha, 09:00, 90, ["S1", "S2", "S3"])
+
+    activate Gestor
+    Gestor->>Gestor: determinarEntrenador(e1)
+    Note over Gestor: Valida duración mayor a 0, fecha no pasada y al menos un convocado
+    Gestor->>Club: buscarDisciplina("Tenis")
+    Club-->>Gestor: disciplina (Tenis)
+    Gestor->>Club: buscarInstalacion("I1")
+    Club-->>Gestor: instalacion (I1: cancha de tenis)
+    Note over Gestor: La instalación debe ser de la disciplina (no un escenario de conjunto)
+    Gestor->>Inst: estaLibre(fecha, 09:00, 10:30)
+    Inst-->>Gestor: true (sin choques)
+    Gestor->>Club: getSesiones()
+    Club-->>Gestor: sesiones
+    Note over Gestor: E1 no puede tener otra sesión en ese horario
+    loop Cada convocado
+        Gestor->>Club: buscarSocio(id) y tieneCompromiso(socio, fecha, 09:00, 10:30)
+        Club-->>Gestor: socio inscrito en Tenis y libre
+    end
+
+    create participant Sesion as SesionEntrenamiento
+    Gestor->>Sesion: new SesionEntrenamiento(id, e1, i1, fecha, 09:00, 90, tenis)
+    Gestor->>Sesion: agregarConvocatoria(new Convocatoria(socio, sesion)) por cada convocado
+    Gestor->>Inst: agregarSesion(sesion)
+    Gestor->>Club: agregarSesion(sesion)
+    Gestor->>Gestor: notificar("planearSesion")
+    Gestor->>Panel: update(...) y actualizar(): la sesión aparece en "Mis sesiones"
+    Gestor-->>Ventana: sesion
+    deactivate Gestor
+    Ventana-->>Panel: sesion
+    deactivate Ventana
+
+    Panel->>Ventana: mostrarMensaje("Sesión ... planeada con 3 convocados")
+    deactivate Panel
+    Note over Coach,Gestor: Después de la sesión, el entrenador usa "Finalizar sesión", "Registrar asistencia"<br/>y "Registrar evaluación" (nota de 1 a 5), que llegan a GestorEntrenamiento igual

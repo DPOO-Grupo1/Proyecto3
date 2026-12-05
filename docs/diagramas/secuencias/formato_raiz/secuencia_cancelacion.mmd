@@ -1,0 +1,49 @@
+sequenceDiagram
+    autonumber
+    actor Socio as Socio titular (S8)
+    participant Panel as PMisReservas
+    participant Ventana as FAcademiasSocio
+    participant Gestor as GestorAcademias
+    participant Club as Club
+    participant Reserva as Reserva (R1)
+    participant Partido as PartidoPractica (PP1)
+
+    Note over Ventana,Gestor: La ventana usa el GestorAcademias que le pidió al Controlador al abrirse
+
+    Socio->>Panel: Selecciona R1 en la tabla y oprime "Cancelar reserva"
+    activate Panel
+    Panel->>Socio: Confirmación: "Si tiene un partido de práctica también se cancela"
+    Socio-->>Panel: Sí
+    Panel->>Ventana: cancelarReserva(r1)
+    activate Ventana
+    Ventana->>Gestor: cancelarReserva(s8, "R1")
+    activate Gestor
+    Gestor->>Gestor: cancelarReserva(s8, "R1", hora actual)
+    Gestor->>Gestor: verificarSocio(s8)
+    Gestor->>Club: buscarReserva("R1")
+    Club-->>Gestor: reserva (R1)
+    Gestor->>Reserva: getTitular()
+    Reserva-->>Gestor: s8
+    Note over Gestor,Reserva: Solo el socio titular puede cancelar
+    Gestor->>Reserva: estaActiva()
+    Reserva-->>Gestor: true
+    Gestor->>Reserva: horasHastaInicio(fecha del club, hora actual)
+    Reserva-->>Gestor: 5 horas
+    Note over Gestor,Reserva: Deben faltar al menos 2 horas
+
+    Gestor->>Reserva: cancelar()
+    activate Reserva
+    Reserva->>Reserva: estado = CANCELADA
+    Reserva->>Partido: cancelar()
+    Note over Reserva,Partido: Efecto en cascada: el partido de práctica también se cancela
+    deactivate Reserva
+
+    Gestor->>Gestor: notificar("cancelarReserva")
+    Gestor->>Panel: update(...) y actualizar(): R1 aparece cancelada y la cancha queda libre
+    Gestor-->>Ventana: cancelación terminada
+    deactivate Gestor
+    Ventana-->>Panel: cancelación terminada
+    deactivate Ventana
+
+    Panel->>Ventana: mostrarMensaje("Reserva R1 cancelada")
+    deactivate Panel

@@ -1,0 +1,61 @@
+sequenceDiagram
+    autonumber
+    actor Socio as Socio (S1)
+    participant Panel as PBotonesTienda
+    participant Form as PFormulario
+    participant Ventana as FTienda
+    participant Ctrl as Controlador
+    participant Gestor as GestorTienda
+    participant Club as Club
+
+    Socio->>Panel: Oprime "Comprar en tienda"
+    activate Panel
+    Panel->>Ventana: getProductosTienda() y getBonosDisponibles()
+    Ventana-->>Panel: artículos y bonos sin usar
+    Panel->>Form: mostrar(ventana, "Comprar en tienda")
+    Form-->>Panel: true (cantidades, código o bono, puntos a redimir)
+    Panel->>Form: leerEntero(...) por cada dato
+    Form-->>Panel: carrito, código, puntos, idBono
+    Panel->>Ventana: comprarEnTienda(carrito, codigo, puntos, idBono)
+    activate Ventana
+    Ventana->>Ctrl: getGestorTienda() y getUsuario()
+    Ctrl-->>Ventana: gestor y s1
+    Ventana->>Gestor: comprarEnTienda(s1, carrito, codigo, puntos, idBono)
+
+    activate Gestor
+    Gestor->>Gestor: Validar que sea socio o empleado (Cliente)
+    loop Cada producto del carrito
+        Gestor->>Club: buscarProducto(nombre) y buscarExistencia(producto, tienda)
+        Club-->>Gestor: artículo con existencias suficientes
+    end
+    opt Usa un código de descuento
+        Gestor->>Club: buscarCodigo(codigo)
+        Club-->>Gestor: código activo
+    end
+    Gestor->>Gestor: Validar que los puntos no superen el saldo
+    opt Usa un bono de torneo (HU-TI10)
+        Gestor->>Gestor: validarBono(s1, codigo, idBono)
+        Note over Gestor: Se rechaza si viene con un código (no son acumulables),<br/>si no es suyo o si ya se usó
+    end
+
+    create participant Venta as VentaTienda
+    Gestor->>Venta: new VentaTienda(s1, fecha y hora del club)
+    Gestor->>Venta: agregarDetalle(...), aplicarCodigo o aplicarBono, redimirPuntos(puntos)
+    Gestor->>Venta: calcularTotal()
+    Note over Venta: Subtotal más IVA (19 %) menos el descuento y los puntos.<br/>Se rechaza si el total queda negativo
+    Venta-->>Gestor: total
+
+    Gestor->>Club: Descontar las existencias vendidas
+    Gestor->>Socio: restarPuntos(puntos), usar el bono y sumarPuntos(2 % de la compra)
+    Gestor->>Club: agregarVenta(venta)
+    Gestor->>Socio: agregarCompra(venta)
+    Gestor->>Gestor: notificar("comprarEnTienda")
+    Gestor->>Ventana: update(...) en PMisCompras: la compra aparece en la lista
+    Gestor-->>Ventana: venta
+    deactivate Gestor
+    Ventana-->>Panel: venta
+    deactivate Ventana
+
+    Panel->>Ventana: mostrarMensaje(comprobante con total y puntos)
+    deactivate Panel
+    Note over Panel,Gestor: Cualquier rechazo llega como ClubException (PermisoDenegado, NoEncontrado o VentaInvalida)<br/>y el panel lo muestra con ventana.mostrarError(ex). Nada cambia en el inventario ni en los puntos

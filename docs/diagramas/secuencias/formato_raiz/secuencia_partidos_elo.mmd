@@ -1,0 +1,51 @@
+sequenceDiagram
+    autonumber
+    actor Coach as Entrenador (E1)
+    participant Panel as PPracticasSinResultado
+    participant Ventana as FEntrenamientos
+    participant Ctrl as Controlador
+    participant Gestor as GestorAcademias
+    participant Club as Club
+    participant Partido as PartidoPractica (PP1)
+    participant Reserva as Reserva (R1)
+    participant Ins as Inscripcion (S3 y su rival)
+
+    Note over Ventana,Gestor: Al abrirse, la ventana le pidió al Controlador el GestorEntrenamiento y el GestorAcademias.<br/>Desde el Proyecto 3 el resultado lo registra el entrenador, no los jugadores (HU-T10)
+
+    Coach->>Panel: Selecciona PP1 y oprime "Registrar resultado del partido seleccionado"
+    activate Panel
+    Panel->>Panel: Formulario con sets (y games, aces y errores) por jugador
+    Panel->>Panel: PFormulario.leerEntero(...) y crea una EstadisticaPractica por jugador
+    Panel->>Ventana: registrarResultadoPractica(pp1, estadisticas)
+    activate Ventana
+    Ventana->>Ctrl: getUsuario()
+    Ctrl-->>Ventana: e1
+    Ventana->>Gestor: registrarResultadoPractica(e1, "PP1", estadisticas)
+
+    activate Gestor
+    Gestor->>Gestor: verificarEntrenador(e1)
+    Gestor->>Club: buscarPartidoPractica("PP1")
+    Club-->>Gestor: partido (PP1)
+    Note over Gestor: El partido no puede ser de una fecha futura
+    Gestor->>Partido: registrarResultado(e1, estadisticas)
+    activate Partido
+    Partido->>Partido: Validar que no esté cancelado ni jugado y que estén todos los participantes
+    Partido->>Partido: Determinar el ganador por sets y validar el marcador de la disciplina
+    Partido->>Reserva: setEstado(FINALIZADA)
+    loop Cada participante
+        Partido->>Ins: actualizarELO(eloRival, gano, fecha, "PP1")
+        Note over Partido,Ins: K = 32. En sencillos usa el ELO del rival y en dobles el promedio de la pareja rival
+        Ins->>Ins: historialELO.add(new CambioELO(fecha, "PP1", antes, después))
+    end
+    deactivate Partido
+
+    Gestor->>Gestor: notificar("registrarResultadoPractica")
+    Gestor->>Panel: update(...) y actualizar(): PP1 sale de los partidos sin resultado
+    Note over Gestor,Panel: También se actualiza la gráfica "Evolución del ELO" si está abierta
+    Gestor-->>Ventana: registro terminado
+    deactivate Gestor
+    Ventana-->>Panel: registro terminado
+    deactivate Ventana
+
+    Panel->>Ventana: mostrarMensaje("Resultado registrado. Ganó ...")
+    deactivate Panel

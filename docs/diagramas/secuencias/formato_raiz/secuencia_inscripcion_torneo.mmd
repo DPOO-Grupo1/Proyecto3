@@ -1,0 +1,77 @@
+sequenceDiagram
+    autonumber
+    actor Jugador as Jugador (socio, empleado o externo)
+    participant Lista as PListaTorneos
+    participant Panel as PBotonesTorneosJugador
+    participant Ventana as FTorneosJugador
+    participant Gestor as GestorTorneos
+    participant Club as Club
+    participant Torneo as TorneoIndividual
+    participant Tipo as TipoTorneo
+
+    Note over Ventana,Gestor: La ventana usa el GestorTorneos que le pidió al Controlador al abrirse.<br/>PListaTorneos y PDetalleTorneo observan a GestorTorneos
+
+    Jugador->>Lista: Filtra por "Inscripciones abiertas" y selecciona un torneo
+    Lista->>Ventana: consultarTorneos(filtro)
+    Ventana->>Gestor: consultarTorneos(jugador, INSCRIPCIONES_ABIERTAS)
+    Gestor-->>Ventana: torneos
+    Ventana-->>Lista: torneos
+
+    Jugador->>Panel: Oprime "Inscribirme en el torneo seleccionado"
+    activate Panel
+    Panel->>Ventana: getTorneoSeleccionado()
+    Ventana->>Lista: getSeleccionado()
+    Lista-->>Ventana: torneo
+    Ventana-->>Panel: torneo
+    opt El torneo es de dobles
+        Panel->>Jugador: Pide el login de su pareja
+        Jugador-->>Panel: login
+        Panel->>Ventana: buscarUsuario(login)
+        Ventana->>Club: buscarUsuario(login)
+        Club-->>Ventana: pareja
+        Ventana-->>Panel: pareja
+    end
+    Panel->>Ventana: inscribirme(torneo, pareja)
+    activate Ventana
+    Ventana->>Gestor: inscribirIndividual(jugador, torneo, pareja)
+
+    activate Gestor
+    Gestor->>Gestor: verificarJugador(jugador)
+    Note over Gestor: El administrador no juega torneos
+    Gestor->>Torneo: estaAbierto(), esDobles()
+    Torneo-->>Gestor: abierto, modalidad
+    Note over Gestor: La pareja va solo si el torneo es de dobles, y tiene que ser otra persona
+
+    loop Para el jugador y, en dobles, su pareja
+        Gestor->>Torneo: buscarInscripcionDe(persona)
+        Torneo-->>Gestor: null (no está inscrito)
+        alt Es empleado
+            Gestor->>Club: getTurnos()
+            Club-->>Gestor: turnos de la semana
+            Note over Gestor: Se rechaza si tiene turno ese día de la semana
+        else Es socio inscrito en la academia
+            Gestor->>Gestor: Revisar que su nivel sea el del torneo
+        end
+    end
+
+    Gestor->>Gestor: esPreferente(torneo, jugador) o esPreferente(torneo, pareja)
+    Note over Gestor: Preferente: socio con menos de N socios del mismo<br/>nivel con más ELO (N = 20 % de los cupos)
+    Gestor->>Gestor: asignarCupo(torneo, preferente)
+    Gestor->>Torneo: getCuposPreferencialesLibres(), getCuposRegularesLibres()
+    Torneo-->>Gestor: cupos libres
+
+    create participant Ins as InscripcionIndividual
+    Gestor->>Ins: new InscripcionIndividual(jugador, pareja, fecha del club, preferencial)
+    Gestor->>Tipo: tarifaPara(inscripcion)
+    Tipo-->>Gestor: 0 en recreativo, en competitivo la tarifa por cada jugador que no sea empleado
+    Gestor->>Ins: setValorPagado(valor)
+    Gestor->>Torneo: agregarInscripcion(inscripcion)
+    Gestor->>Gestor: notificar("inscribirIndividual")
+    Gestor->>Lista: update(...) y actualizar(): bajan los cupos libres del torneo
+    Gestor-->>Ventana: inscripcion
+    deactivate Gestor
+    Ventana-->>Panel: inscripcion
+    deactivate Ventana
+
+    Panel->>Ventana: mostrarMensaje("Quedó inscrito ... con un cupo preferencial o regular. Valor a pagar ...")
+    deactivate Panel

@@ -1,0 +1,59 @@
+sequenceDiagram
+    autonumber
+    actor Socio as Socio (S3)
+    participant Panel as PMisReservas
+    participant Form as PFormulario
+    participant Ventana as FAcademiasSocio
+    participant Gestor as GestorAcademias
+    participant Club as Club
+    participant Inst as Instalacion (I2)
+
+    Note over Ventana,Gestor: La ventana usa el GestorAcademias que le pidió al Controlador al abrirse
+
+    Socio->>Panel: Oprime "Nueva reserva"
+    activate Panel
+    Panel->>Ventana: consultarInstalaciones(null)
+    Ventana-->>Panel: instalaciones reservables
+    Panel->>Form: mostrar(ventana, "Nueva reserva")
+    Form-->>Panel: true (I2, 2026-12-10, 15:00 a 16:30, 2 jugadores, SENCILLOS)
+    Panel->>Form: leerFecha, leerHora (dos veces) y leerEntero
+    Form-->>Panel: datos convertidos
+    Panel->>Ventana: reservar(i2, fecha, 15:00, 16:30, 2, SENCILLOS)
+    activate Ventana
+    Ventana->>Gestor: reservar(s3, "I2", fecha, 15:00, 16:30, 2, SENCILLOS)
+
+    activate Gestor
+    Gestor->>Gestor: verificarSocio(s3)
+    Note over Gestor: El administrador no reserva canchas para jugar (RF36)
+    Gestor->>Club: buscarInstalacion("I2")
+    Club-->>Gestor: instalacion (I2: cancha de tenis)
+    Gestor->>Inst: esReservable()
+    Inst-->>Gestor: true
+    Gestor->>Socio: getInscripcion(tenis)
+    Note over Gestor,Socio: Debe estar inscrito en la disciplina de la cancha
+    Gestor->>Socio: estaAlDia(fecha)
+    Note over Gestor,Socio: La mensualidad no puede estar vencida
+    Gestor->>Inst: admite(2, SENCILLOS)
+    Inst-->>Gestor: true
+    Gestor->>Inst: estaLibre(fecha, 15:00, 16:30)
+    Inst-->>Gestor: true (sin choques)
+    Gestor->>Club: contarReservasSimultaneas(tenis, fecha, 15:00, 16:30)
+    Club-->>Gestor: menos que el cupo de la disciplina
+    Gestor->>Club: tieneCompromiso(s3, fecha, 15:00, 16:30)
+    Club-->>Gestor: false
+
+    create participant Res as Reserva
+    Gestor->>Res: new Reserva(id, s3, i2, fecha, 15:00, 16:30, 2, SENCILLOS)
+    Gestor->>Club: agregarReserva(reserva)
+    Gestor->>Inst: agregarReserva(reserva)
+    Gestor->>Socio: agregarReserva(reserva)
+    Gestor->>Gestor: notificar("reservar")
+    Gestor->>Panel: update(...) y actualizar(): la reserva aparece en la tabla
+    Gestor-->>Ventana: reserva
+    deactivate Gestor
+    Ventana-->>Panel: reserva
+    deactivate Ventana
+
+    Panel->>Ventana: mostrarMensaje("Reserva ... creada")
+    deactivate Panel
+    Note over Panel,Gestor: Si una regla falla, el gestor lanza la excepción antes de crear la reserva<br/>y el panel la muestra con ventana.mostrarError(ex)

@@ -1,0 +1,62 @@
+sequenceDiagram
+    autonumber
+    actor Ent as Entrenador (e1)
+    participant PB as PBotonesEntrenador
+    participant FE as FEquiposEntrenador
+    participant PE as PEstadistica
+    participant GD as GestorDeportes
+    participant P as PartidoInterno (3)
+    participant J as JugadorEquipo (camiseta 10)
+    participant D as DeporteEquipo (Fútbol)
+    participant EF as EstadisticaFutbol
+
+    Note over FE,GD: Al abrirse, FEquiposEntrenador le pidió GestorDeportes al Controlador<br/>y registró PListaEquipos, PDetalleEquipo y PPartidosEntrenador como observadores
+
+    Ent->>PB: Selecciona el partido 3 y oprime "Estadística en el partido"
+    activate PB
+    PB->>FE: getPartidoSeleccionado()
+    FE-->>PB: partido 3
+    PB->>FE: getJugadoresParaEstadistica(partido)
+    FE->>P: getAlineados() y tieneEstadisticaDe(jugador)
+    FE-->>PB: alineados que aún no tienen estadística
+    PB->>PE: new PEstadistica("Fútbol", jugadores)
+    PB->>PE: mostrar(ventana, "Estadística en el partido 3")
+    Ent->>PE: Elige al 10: 1 gol, 0 asistencias, 2 amarillas, 0 rojas
+    PE-->>PB: true
+    PB->>PE: crearEstadistica()
+    PE->>EF: new EstadisticaFutbol(jugador, 1, 0, 2, 0)
+    PE-->>PB: estadística (cada campo leído con leerNoNegativo)
+
+    PB->>FE: registrarEstadistica(partido, estadistica)
+    activate FE
+    FE->>GD: registrarEstadistica(e1, partido, jugador, estadistica)
+    activate GD
+    GD->>GD: verificarEntrenador(e1)
+    GD->>GD: verificarEstadistica(partido, jugador, estadistica)
+    Note right of GD: El partido ya tiene resultado, el jugador fue alineado<br/>y ningún dato es negativo (HU-T07)
+    GD->>P: participa(equipo del jugador)
+    P-->>GD: true
+    GD->>J: motivoNoHabilitadoPara(partido)
+    J-->>GD: null (habilitado)
+    GD->>D: admiteEstadistica(estadistica)
+    D-->>GD: true
+    GD->>P: tieneEstadisticaDe(jugador)
+    P-->>GD: false
+    GD->>P: agregarEstadistica(estadistica)
+    GD->>EF: motivoSuspension()
+    EF-->>GD: "2 amarillas"
+    opt Roja directa o dos amarillas (RF14, HU-T08)
+        GD->>J: agregarSuspension(new Suspension(motivo, partido))
+        Note right of J: Queda suspendido para el siguiente<br/>partido interno de su equipo
+    end
+    GD->>GD: notificar("registrarEstadistica")
+    GD-->>FE: update(...) en PPartidosEntrenador, PListaEquipos y PDetalleEquipo
+    deactivate GD
+    FE-->>PB: registro terminado
+    deactivate FE
+    PB->>J: getSuspensionPendiente()
+    J-->>PB: suspensión por 2 amarillas
+    PB->>FE: mostrarMensaje("Se registró la estadística ... Queda suspendido: ...")
+    deactivate PB
+
+    Note over PB,GD: Si una regla falla, el gestor lanza la ClubException antes de modificar el partido<br/>y PBotonesEntrenador la muestra con ventana.mostrarError(e)

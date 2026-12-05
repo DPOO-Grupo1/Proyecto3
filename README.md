@@ -64,7 +64,7 @@ Cada gráfica se calcula en un método del gestor con los datos del sistema y se
 | Ingresos por rubro | Barras | Fecha inicial de un rango de 5 días; por día o total | `GestorReportes.consultarIngresosPorRubro` |
 | Evolución de una competencia (complementaria) | Líneas | Competencia | `GestorCompetencias.consultarEvolucionPuntos` |
 
-Los datos de ejemplo de ventas y mensualidades van del 23 de noviembre al 4 de diciembre de 2026. Como la fecha del club es la del computador, para ver ingresos en una fecha posterior hay que escribir un "Desde" dentro de ese rango.
+Los datos de ejemplo de ventas y mensualidades van del 23 de noviembre al 4 de diciembre de 2026. La fecha del club es la del computador; si en los últimos 5 días no hubo ingresos, la gráfica de ingresos abre en los últimos 5 días que sí tienen.
 
 ## 4. Estructura
 
@@ -76,7 +76,8 @@ Proyecto3/
 │                               # torneos, academias, entrenamiento, tienda, personal)
 ├── docs/
 │   ├── documentacion_Diagramas_Secuencia_modelo.pdf   # Documento de diseño
-│   ├── historias-usuario.pdf                          # Historias de usuario
+│   ├── Historias de Usuario - Proyecto 3.pdf         # Historias de usuario (banco oficial y torneos HU-TI)
+│   ├── historias-usuario.pdf                          # Historias del Proyecto 2, como historial
 │   ├── diagrama-clases-diseno.pdf   (.png, .uxf)      # Diagrama de clases completo
 │   ├── diagrama-alto-nivel.pdf      (.png, .uxf)      # Alto nivel del sistema
 │   ├── diagrama-alto-nivel-interfaz.pdf (.png, .uxf)  # Alto nivel de la interfaz y su relación con el dominio
@@ -113,7 +114,7 @@ Las pruebas están en `test/`, con los mismos paquetes de `src/`. Para correrlas
 - **Unitarias** (`test/modelo`, `test/persistencia`): una clase del modelo o de persistencia sin gestor.
 - **De integración** (`test/logica`): llaman a los gestores, con al menos un caso aceptado y uno rechazado por regla.
 - Las pruebas no usan los archivos de `datos/`: cada `ClubDePrueba...` arma un club pequeño en memoria con una fecha fija, así dan lo mismo cualquier día.
-- El nombre de cada prueba empieza por la historia que verifica (por ejemplo `huS07...` o `rf10...`). El documento de historias dice qué pruebas cubren cada historia.
+- El nombre de cada prueba empieza por la historia que verifica (por ejemplo `huS07...` o `rf10...`). El documento de historias (`docs/Historias de Usuario - Proyecto 3.pdf`) dice qué pruebas cubren cada historia.
 
 ## 7. Persistencia
 
